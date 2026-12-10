@@ -7,9 +7,10 @@ from fastapi.testclient import TestClient
 
 from app.config import ConfigError, Settings
 from app.main import create_app
-from tests.conftest import API_KEY
+from tests.conftest import API_KEY, TOOL_NAMES
 
-TOOL_PATHS = {"/v1/mfds/compliance-check", "/v1/fda/aesthetic-radar", "/v1/sec/edgar"}
+TOOL_PATHS = {"/v1/mfds/compliance-check", "/v1/fda/aesthetic-radar", "/v1/sec/edgar",
+              "/v1/kr/food/recalls", "/v1/kr/food/test-failures", "/v1/kr/food/enforcement"}
 
 
 def test_healthz_is_open_and_reports_assets(anon_client: TestClient):
@@ -26,7 +27,7 @@ def test_root_lists_tools_without_auth(anon_client: TestClient):
     r = anon_client.get("/")
     assert r.status_code == 200
     names = {t["name"] for t in r.json()["tools"]}
-    assert names == {"mfds.compliance_check", "fda.aesthetic_radar", "sec.edgar"}
+    assert names == TOOL_NAMES
 
 
 def test_openapi_has_every_route_and_security_scheme(anon_client: TestClient):

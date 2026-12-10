@@ -11,9 +11,10 @@ from typing import Awaitable, Callable, Type
 
 from pydantic import BaseModel
 
-from .schemas import FdaRequest, MfdsRequest, SecRequest
+from .schemas import FdaRequest, KrEnforcementRequest, KrRecallsRequest, KrTestFailuresRequest, MfdsRequest, SecRequest
 from .services import Ctx
 from .services import fda as fda_service
+from .services import kr_food as kr_food_service
 from .services import mfds as mfds_service
 from .services import sec as sec_service
 
@@ -73,6 +74,49 @@ TOOLS: tuple[ToolSpec, ...] = (
         model=SecRequest,
         handler=sec_service.run,
         units_label=sec_service.UNITS_LABEL,
+    ),
+    ToolSpec(
+        name="kr.food_recalls",
+        title="Korea food recalls and sales suspensions (MFDS)",
+        path="/v1/kr/food/recalls",
+        description=(
+            "Korea's live recall and sales-suspension list for food, health-functional food and "
+            "food additives, straight from the MFDS 식품안전나라 portal: product, company, food type, "
+            "barcode, recall reason and grade, recall method, shelf life, and the order/publication "
+            "dates. Search by product, company, reason or food type, page through it, or ask for "
+            "everything since a date. Keyless public data — values stay in Korean, field names are English."
+        ),
+        model=KrRecallsRequest,
+        handler=kr_food_service.run_recalls,
+        units_label=kr_food_service.UNITS_LABEL,
+    ),
+    ToolSpec(
+        name="kr.food_test_failures",
+        title="Korea domestic food inspection failures (MFDS)",
+        path="/v1/kr/food/test-failures",
+        description=(
+            "Domestic inspection failures (검사부적합) published by MFDS: product, company, food type, "
+            "test category and item (pesticide residue, heavy metals, additives…), the standard it "
+            "broke, the measured result, the institution that tested it, and the published date. "
+            "Search by company, address, product, institution, test item or food type."
+        ),
+        model=KrTestFailuresRequest,
+        handler=kr_food_service.run_test_failures,
+        units_label=kr_food_service.UNITS_LABEL,
+    ),
+    ToolSpec(
+        name="kr.food_enforcement",
+        title="Korea food business administrative measures (MFDS)",
+        path="/v1/kr/food/enforcement",
+        description=(
+            "Administrative measures (행정처분) against Korean food businesses: company, representative, "
+            "the measure (business suspension, item manufacturing suspension, …), the date, the law "
+            "broken and the violation text. Useful for supplier due diligence on a Korean manufacturer "
+            "or seller."
+        ),
+        model=KrEnforcementRequest,
+        handler=kr_food_service.run_enforcement,
+        units_label=kr_food_service.UNITS_LABEL,
     ),
 )
 

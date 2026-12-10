@@ -2,6 +2,7 @@
 
 세 개의 Apify 액터(`mfds-compliance`, `fda-aesthetic-maude`, `sec-edgar-form-d`)를
 **하나의 FastAPI 서비스**로 감싸 REST와 MCP 양쪽에서 호출할 수 있게 한 패키지입니다.
+여기에 **한국 식약처 식품안전 집행 데이터 3종**(키 없이 라이브)이 더해졌습니다.
 RapidAPI / Render / Fly.io 배포를 전제로 만들었고, 액터 코어는 `app/vendor/`에 내장되어 있어
 **Apify 런타임 없이, 네트워크 없이(MFDS) 단독 실행**됩니다.
 
@@ -12,7 +13,10 @@ RapidAPI / Render / Fly.io 배포를 전제로 만들었고, 액터 코어는 `a
 | `POST /v1/mfds/compliance-check` | 화장품 성분 규제 판정 (오프라인·결정적) | `products_checked` |
 | `POST /v1/fda/aesthetic-radar` | 510(k)·PMA·MAUDE·리콜 (openFDA 실시간) | `records` |
 | `POST /v1/sec/edgar` | Form D · 공시 · XBRL (SEC 실시간) | `filings` |
-| `POST /mcp` | 위 3개를 MCP JSON-RPC 2.0으로 | `tools/call` 응답에 동일 |
+| `POST /v1/kr/food/recalls` | 식약처 **회수·판매중지** (실시간, 키 불필요) | `records` |
+| `POST /v1/kr/food/test-failures` | 식약처 **검사부적합(국내)** (실시간, 키 불필요) | `records` |
+| `POST /v1/kr/food/enforcement` | 식약처 **행정처분** (실시간, 키 불필요) | `records` |
+| `POST /mcp` | 위 6개를 MCP JSON-RPC 2.0으로 | `tools/call` 응답에 동일 |
 | `GET /mcp` | MCP SSE 세션(구형 클라이언트) | — |
 | `GET /healthz` · `GET /` · `GET /openapi.json` | 인증 없이 열림(게이트웨이 프로브용) | — |
 | `GET /.well-known/mcp/server-card.json` | MCP 서버 카드(정적 메타데이터, 스캔 없이 등재용) | — |
@@ -56,11 +60,11 @@ app/main.py          앱 팩토리, 라우트, 오류 봉투, 미들웨어
 app/auth.py          API 키 (헤더 2종 + 상수시간 비교)
 app/tools.py         도구 정의 1곳 → REST 라우트·/v1/actors·MCP tools/list가 같은 스키마 사용
 app/mcp.py           JSON-RPC 2.0 + SSE 세션 매니저
-app/services/        액터별 어댑터 (오류 → ApiError 변환)
+app/services/        액터별 어댑터 (오류 → ApiError 변환) + `kr_food.py`(식약처 식품안전 3종)
 app/vendor/          액터 코어 (mfds / fda / sec) + MANIFEST.json
 tools/vendor_actors.py  코어 동기화(3개 패치만 적용, 앵커 불일치 시 실패)
 scripts/export_openapi.py, scripts/smoke.sh
-tests/               41개, 전부 오프라인(MockTransport)
+tests/               59개, 전부 오프라인(MockTransport)
 ```
 
 ## 실행
@@ -71,6 +75,30 @@ python3 tools/vendor_actors.py --check
 pytest -q
 API_SECRET_KEY=dev-key-0123456789 APP_ENV=dev uvicorn app.main:app --reload
 ```
+
+## 한국 식품안전 집행 데이터 (키 없이 동작)
+
+`/v1/kr/food/*` 3종은 식약처 식품안전나라 포털이 화면을 그릴 때 쓰는 자체 JSON 목록
+엔드포인트를 그대로 읽습니다. **로그인·API 키·가입이 필요 없고**, `robots.txt`도 크롤링을
+허용합니다. 값은 식약처가 공개한 그대로 **한글**이고, 필드 이름만 영문으로 정규화했습니다.
+
+| 데이터셋 | 원본 경로 | 규모(2026-12-11) | 검색 필드 |
+|---|---|---|---|
+| 회수·판매중지 | `/portal/fooddanger/searchSuspensionList.do` | 398건 | product, company, reason, food_type |
+| 검사부적합(국내) | `/portal/fooddanger/searchTestUnfitDomList.do` | 467건 | company, address, product, institution, test_item, food_type |
+| 행정처분 | `/portal/fooddanger/searchAdministMeasureList.do` | 84건 | company, representative, measure |
+
+공통 파라미터: `query` + `searchField`, `page` / `pageSize`(≤200), `since`(YYYY-MM-DD,
+최신순으로 훑다가 기준일을 지나면 멈춤), `includeRaw`.
+
+**왜 공식 OpenAPI가 아닌가**: `openapi.foodsafetykorea.go.kr`는 인증키가 없으면 데이터를 주지 않고,
+공개된 `sample` 키는 **호출당 고정 5건**만 돌려줍니다(필터·페이징 무시). `apis.data.go.kr`의
+식약처·관세청·심평원 API는 모두 등록된 서비스키를 요구합니다(`SERVICE_KEY_IS_NOT_REGISTERED_ERROR`).
+근거와 실측 로그는 `verification/live-kr-food-2026-12-11.md` 에 있습니다.
+
+**유의**: 포털 화면용 엔드포인트이므로 식약처가 목록 구조를 바꾸면 깨질 수 있습니다. 그 경우
+definition은 502 `upstream_error`로 실패하고, 테스트가 잡도록 payload 형태 가드를 두었습니다.
+상대 서버가 공공 사이트이므로 호출 간 최소 간격(`KR_FOOD_MIN_INTERVAL`, 기본 0.3초)을 둡니다.
 
 ## 설계 메모
 

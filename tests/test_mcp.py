@@ -5,6 +5,8 @@ import json
 
 from fastapi.testclient import TestClient
 
+from tests.conftest import TOOL_NAMES
+
 
 def _rpc(client: TestClient, method: str, params: dict | None = None, msg_id=1):
     body = {"jsonrpc": "2.0", "id": msg_id, "method": method}
@@ -28,9 +30,9 @@ def test_initialize_with_unknown_version_falls_back(client: TestClient):
     assert r.json()["result"]["protocolVersion"] == "2025-06-18"
 
 
-def test_tools_list_exposes_three_schemas(client: TestClient):
+def test_tools_list_exposes_every_schema(client: TestClient):
     tools = _rpc(client, "tools/list").json()["result"]["tools"]
-    assert {t["name"] for t in tools} == {"mfds.compliance_check", "fda.aesthetic_radar", "sec.edgar"}
+    assert {t["name"] for t in tools} == TOOL_NAMES
     mfds = next(t for t in tools if t["name"] == "mfds.compliance_check")
     assert mfds["inputSchema"]["properties"]["products"]["type"] == "array"
     assert mfds["title"]
@@ -110,7 +112,7 @@ def test_mcp_discovery_is_open_but_tool_calls_need_a_key(anon_client: TestClient
     assert r.status_code == 200
     r = anon_client.post("/mcp", json={"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     assert r.status_code == 200
-    assert len(r.json()["result"]["tools"]) == 3
+    assert len(r.json()["result"]["tools"]) == len(TOOL_NAMES)
     r = anon_client.post("/mcp", json={"jsonrpc": "2.0", "id": 3, "method": "initialize",
                                         "params": {"protocolVersion": "2025-06-18",
                                                    "capabilities": {}, "clientInfo": {"name": "anon"}}})

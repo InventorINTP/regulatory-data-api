@@ -106,3 +106,12 @@ fly deploy && fly checks list
    `POST https://api.apify.com/v2/acts/<actor>/run-sync-get-dataset-items?token=$APIFY_TOKEN`
 3. env에 `APIFY_TOKEN` 추가, `API_SECRET_KEY`는 그대로.
 4. 주의: 호출당 과금(Pay-Per-Event)이 발생하므로 `meta.units` 과금과 이중 청구가 되지 않게 가격을 다시 계산할 것. 지금 빌드는 **자체 실행이라 호출당 원가가 0에 가깝습니다**(서버 비용만).
+
+## 2026-12-11 — 한국 식약처 식품안전 3종 추가
+
+환경변수 추가는 필요 없다(키 없는 소스). 선택 항목:
+
+| 키 | 기본값 | 의미 |
+|---|---|---|
+| `MAX_KR_ITEMS` | 200 | 한 번에 돌려줄 최대 레코드 수(`pageSize` 상한) |
+| `KR_FOOD_MIN_INTERVAL` | 0.3 | 식품안전나라 호출 사이 최소 간격(초) |

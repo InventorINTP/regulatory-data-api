@@ -29,3 +29,4 @@ class Ctx:
     settings: object
     openfda_transport: httpx.AsyncBaseTransport | None = None
     sec_transport: httpx.AsyncBaseTransport | None = None
+    kr_food_transport: httpx.AsyncBaseTransport | None = None

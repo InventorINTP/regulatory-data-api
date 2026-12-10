@@ -47,8 +47,12 @@ class Settings:
     max_mfds_products: int = 200
     max_fda_items: int = 200
     max_sec_items: int = 200
+    max_kr_items: int = 200
     openfda_min_interval: float | None = None
+    # Politeness delay between calls to the Korean portal (it is a public site,
+    # not a paid API, so we pace ourselves).
     extra: dict = field(default_factory=dict)
+    kr_food_min_interval: float | None = None
 
     @property
     def auth_required(self) -> bool:
@@ -76,4 +80,5 @@ class Settings:
             max_mfds_products=_int("MAX_MFDS_PRODUCTS", 200, 1, 1000),
             max_fda_items=_int("MAX_FDA_ITEMS", 200, 1, 1000),
             max_sec_items=_int("MAX_SEC_ITEMS", 200, 1, 2000),
+            max_kr_items=_int("MAX_KR_ITEMS", 200, 1, 500),
         )
