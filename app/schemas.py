@@ -78,6 +78,67 @@ class SecRequest(BaseModel):
     enrichXbrl: bool = Field(default=False, description="Also fetch submissions + XBRL per CIK")
 
 
+# --------------------------------------------------------------------------- Korea
+# The three Korea food-safety datasets come from the public enforcement portal at
+# www.foodsafetykorea.go.kr. That portal answers JSON without a key, so these
+# endpoints need nothing but the service API key.
+
+SinceDate = Field(
+    default=None,
+    description="Only records published on/after this date (YYYY-MM-DD). Scans newest-first "
+                "and stops early, so `page` is ignored when it is set.",
+)
+Page = Field(default=1, ge=1, description="1-based page of results.")
+PageSize = Field(default=20, ge=1, le=200, description="Rows per page (server cap applies).")
+IncludeRaw = Field(default=False, description="Add the provider's original row under `raw`.")
+
+
+class KrRecallsRequest(BaseModel):
+    """MFDS 회수·판매중지 (food, health-functional food and food-additive recalls)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    query: str | None = Field(default=None, description="Keyword to search for")
+    searchField: Literal["product", "company", "reason", "food_type"] | None = Field(
+        default=None,
+        description="Which field `query` applies to. Defaults to product when a query is given. "
+                    "Omit both for the full list.")
+    page: int = Page
+    pageSize: int = PageSize
+    since: str | None = SinceDate
+    includeRaw: bool = IncludeRaw
+
+
+class KrTestFailuresRequest(BaseModel):
+    """MFDS 검사부적합(국내) - domestic food inspection failures."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    query: str | None = Field(default=None, description="Keyword to search for")
+    searchField: Literal["company", "address", "product", "institution", "test_item", "food_type"] | None = Field(
+        default=None,
+        description="Which field `query` applies to. Defaults to product when a query is given.")
+    page: int = Page
+    pageSize: int = PageSize
+    since: str | None = SinceDate
+    includeRaw: bool = IncludeRaw
+
+
+class KrEnforcementRequest(BaseModel):
+    """MFDS 행정처분 - administrative measures (suspensions, licence actions) against food businesses."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    query: str | None = Field(default=None, description="Keyword to search for")
+    searchField: Literal["company", "representative", "measure"] | None = Field(
+        default=None,
+        description="Which field `query` applies to. Defaults to company when a query is given.")
+    page: int = Page
+    pageSize: int = PageSize
+    since: str | None = SinceDate
+    includeRaw: bool = IncludeRaw
+
+
 class Meta(BaseModel):
     request_id: str
     elapsed_ms: float

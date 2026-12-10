@@ -22,6 +22,9 @@ from app.main import create_app  # noqa: E402
 
 API_KEY = "test-key-0123456789abcdef"
 
+TOOL_NAMES = {"mfds.compliance_check", "fda.aesthetic_radar", "sec.edgar",
+              "kr.food_recalls", "kr.food_test_failures", "kr.food_enforcement"}
+
 
 def _recent(days: int) -> str:
     return (date.today() - timedelta(days=days)).isoformat()
@@ -109,6 +112,96 @@ def failing_handler(request: httpx.Request) -> httpx.Response:
     return httpx.Response(400, json={"error": {"code": "INVALID", "message": "bad request"}})
 
 
+# --------------------------------------------------------------------------- Korea
+# Rows copied from real 식품안전나라 responses (field names and shapes kept exactly),
+# trimmed to the keys the normalisers read. Dates are fixed so `since` is testable.
+KR_RECALLS = [
+    {"rtrvldsuse_seq": "3000238495", "prdtnm": "에이밸런스", "bsshnm": "포항바이오파크",
+     "food_type_nm": "건강기능식품", "brcdno": "8809292031349", "rtrvlprvns": "기준 규격 초과",
+     "rtrvl_grdcd": "2", "rtrvlplandoc_rtrvlmthd": "업체 직접회수",
+     "frmlcunit": "300 mg x  500정", "distbtmlmt": "소비기한 2027. 5. 21.",
+     "mnfdt": "2026.05.01", "addr": "경상북도 포항시 남구 섬안로 185", "addr_dtl": "",
+     "regstr_telno": "054-000-0000", "bsn_lcns_ledgno": "20100018018",
+     "rtrvl_cmmnddtm": "20261209", "hmpgpblict_prcsdtm": "2026.12.09",
+     "cret_dtm": "2026-12-09 11:15:34.25422"},
+    {"rtrvldsuse_seq": "3000226614", "prdtnm": "꼴뚜기젓", "bsshnm": "대일종합식품",
+     "food_type_nm": "가공식품", "brcdno": "", "rtrvlprvns": "무신고 소분 판매",
+     "rtrvl_grdcd": "3", "rtrvlplandoc_rtrvlmthd": "택배 등 영업소로 반품조치",
+     "frmlcunit": "500g", "distbtmlmt": "2027.04.01.", "mnfdt": "",
+     "addr": "경상남도 거제시 사등면 청곡길 13", "addr_dtl": "", "regstr_telno": "",
+     "bsn_lcns_ledgno": "", "rtrvl_cmmnddtm": "20260529", "hmpgpblict_prcsdtm": "2026.05.29",
+     "cret_dtm": "2026-05-28 21:31:37.827136"},
+    {"rtrvldsuse_seq": "3000100001", "prdtnm": "묵은지 김치찌개", "bsshnm": "김치명가",
+     "food_type_nm": "가공식품", "brcdno": "", "rtrvlprvns": "대장균 기준 규격 부적합",
+     "rtrvl_grdcd": "2", "rtrvlplandoc_rtrvlmthd": "", "frmlcunit": "340g",
+     "distbtmlmt": "", "mnfdt": "", "addr": "", "addr_dtl": "", "regstr_telno": "",
+     "bsn_lcns_ledgno": "", "rtrvl_cmmnddtm": "2024-03-02", "hmpgpblict_prcsdtm": "2024.03.02",
+     "cret_dtm": "2024-03-02 10:00:00.0"},
+]
+
+KR_TEST_FAILURES = [
+    {"rtrvldsuse_seq": "3000238560", "prdtnm": "2026-744 당근", "bsshnm": "(주)삼정뿌리",
+     "prdlst_cd_nm": "농산물", "prdt_type_nm": "당근", "l_type": "잔류농약 <br>",
+     "r_type": "살충제 <br>", "test_itmnm": "", "stdr_stnd": "0.01 mg/kg 이하",
+     "testanals_rslt": "0.08 mg/kg", "offense_detail": "에토프로포스 <br> 카두사포스",
+     "instt_nm": "인천광역시 보건환경연구원", "brcdno": "", "frmlcunit": "1kg",
+     "distbtmlmt": "", "manufac_country_name": "국내산", "addr": "", "addr_dtl": "",
+     "tel_no": "032-4**-56**", "hmpgpblict_prcsdtm": "2026.12.10", "cret_dtm": "2026-12-10"},
+    {"rtrvldsuse_seq": "3000211000", "prdtnm": "함초환", "bsshnm": "토종식품",
+     "prdlst_cd_nm": "가공식품", "prdt_type_nm": "", "l_type": "", "r_type": "",
+     "test_itmnm": "금속성이물", "stdr_stnd": "10.0미만 mg/kg", "testanals_rslt": "39.84 mg/kg",
+     "offense_detail": "", "instt_nm": "", "brcdno": "", "frmlcunit": "", "distbtmlmt": "",
+     "manufac_country_name": "", "addr": "", "addr_dtl": "", "tel_no": "",
+     "hmpgpblict_prcsdtm": "2024-01-05", "cret_dtm": "2024-01-05"},
+]
+
+KR_ENFORCEMENT = [
+    {"dspsdtls_seq": "4753492", "prcscitypoint_bsshnm": "강산명주 농업회사법인 주식회사",
+     "prcscitypoint_prsdntnm": "이**", "dsps_dcsndt": "20261209",
+     "dsps_typecd_nm": "품목제조정지 15일 ", "laword_cd_nm": "식품 등의 표시·광고에 관한 법률 위반",
+     "viltcn": "제품명 표시기준 위반[강산해풍오디주로 표시]", "total_count": "3"},
+    {"dspsdtls_seq": "4755648", "prcscitypoint_bsshnm": "모리빌", "prcscitypoint_prsdntnm": "박**",
+     "dsps_dcsndt": "20261208", "dsps_typecd_nm": "영업정지 9일",
+     "laword_cd_nm": "식품위생법 위반", "viltcn": "국내 반입차단 원료 사용", "total_count": "3"},
+    {"dspsdtls_seq": "4749000", "prcscitypoint_bsshnm": "옛날손칼국수", "prcscitypoint_prsdntnm": "최**",
+     "dsps_dcsndt": "20240102", "dsps_typecd_nm": "영업정지 7일",
+     "laword_cd_nm": "식품위생법 위반", "viltcn": "위생교육 미이수", "total_count": "3"},
+]
+
+
+def kr_food_handler(request: httpx.Request) -> httpx.Response:
+    """Stand-in for the 식품안전나라 list endpoints (paging + search_type honoured)."""
+    from urllib.parse import parse_qsl
+
+    form = dict(parse_qsl(request.content.decode()))
+    path = request.url.path
+    if path.endswith("searchSuspensionList.do"):
+        rows, keyword_fields = list(KR_RECALLS), {"01": "prdtnm", "02": "bsshnm",
+                                                  "03": "rtrvlprvns", "04": "food_type_nm"}
+    elif path.endswith("searchTestUnfitDomList.do"):
+        rows, keyword_fields = list(KR_TEST_FAILURES), {"01": "bsshnm", "03": "prdtnm",
+                                                        "04": "instt_nm", "05": "test_itmnm"}
+    elif path.endswith("searchAdministMeasureList.do"):
+        rows, keyword_fields = list(KR_ENFORCEMENT), {"01": "prcscitypoint_bsshnm",
+                                                      "02": "prcscitypoint_prsdntnm",
+                                                      "03": "dsps_typecd_nm"}
+    else:
+        return httpx.Response(404, json={})
+
+    keyword = form.get("search_keyword", "")
+    field = keyword_fields.get(form.get("search_type", ""))
+    if keyword:
+        rows = [r for r in rows if field and keyword in str(r.get(field, ""))]
+    total = len(rows)
+    start = int(form.get("start_idx") or 1)
+    count = int(form.get("show_cnt") or 10)
+    if path.endswith("searchAdministMeasureList.do"):
+        page = rows[:count]                      # real endpoint ignores start_idx
+        return httpx.Response(200, json=page)
+    return httpx.Response(200, json={"total_cnt": total,
+                                     "list": rows[start - 1:start - 1 + count]})
+
+
 @pytest.fixture()
 def settings() -> Settings:
     return Settings(
@@ -119,12 +212,16 @@ def settings() -> Settings:
         max_mfds_products=200,
         max_fda_items=200,
         max_sec_items=200,
+        max_kr_items=200,
+        kr_food_min_interval=0.0,
     )
 
 
-def _client(settings: Settings, *, openfda=openfda_handler, sec=sec_handler) -> TestClient:
+def _client(settings: Settings, *, openfda=openfda_handler, sec=sec_handler,
+            kr_food=kr_food_handler) -> TestClient:
     app = create_app(settings, openfda_transport=httpx.MockTransport(openfda),
-                     sec_transport=httpx.MockTransport(sec))
+                     sec_transport=httpx.MockTransport(sec),
+                     kr_food_transport=httpx.MockTransport(kr_food))
     return TestClient(app)
 
 
@@ -143,6 +240,7 @@ def anon_client(settings: Settings) -> TestClient:
 
 @pytest.fixture()
 def failing_client(settings: Settings) -> TestClient:
-    with _client(settings, openfda=failing_handler, sec=failing_handler) as c:
+    with _client(settings, openfda=failing_handler, sec=failing_handler,
+                 kr_food=failing_handler) as c:
         c.headers.update({"X-API-Key": API_KEY})
         yield c

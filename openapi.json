@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Regulatory Data API",
-    "summary": "Korea MFDS ingredient checks, FDA aesthetic-device radar and SEC Form D, as an API.",
-    "description": "\nPublic-data tools for regulatory and market intelligence, wrapped so an agent or a\nscript can call them without writing a scraper.\n\n* `POST /v1/mfds/compliance-check` — Korea MFDS cosmetic ingredient screening (offline, deterministic)\n* `POST /v1/fda/aesthetic-radar` — openFDA 510(k) / PMA / MAUDE / recalls for aesthetic devices\n* `POST /v1/sec/edgar` — SEC EDGAR Form D, company filings and XBRL metrics\n* `POST /mcp` — the same tools over MCP (JSON-RPC 2.0)\n\n**Auth**: every data endpoint needs `X-API-Key: <key>` (or `Authorization: Bearer <key>`).\n`/healthz`, `/` and `/openapi.json` are open so a gateway can probe the service.\n\n**Limits**: `MAX_MFDS_PRODUCTS`, `MAX_FDA_ITEMS`, `MAX_SEC_ITEMS` cap one request so it stays\ninside a predictable upstream budget. Responses carry `meta.units` for usage-based billing.\n",
+    "summary": "Korea MFDS ingredient checks and food-safety enforcement, FDA aesthetic-device radar and SEC Form D, as an API.",
+    "description": "\nPublic-data tools for regulatory and market intelligence, wrapped so an agent or a\nscript can call them without writing a scraper.\n\n* `POST /v1/mfds/compliance-check` — Korea MFDS cosmetic ingredient screening (offline, deterministic)\n* `POST /v1/fda/aesthetic-radar` — openFDA 510(k) / PMA / MAUDE / recalls for aesthetic devices\n* `POST /v1/sec/edgar` — SEC EDGAR Form D, company filings and XBRL metrics\n* `POST /v1/kr/food/recalls` — Korea MFDS food recalls and sales suspensions (live, keyless)\n* `POST /v1/kr/food/test-failures` — Korea MFDS domestic inspection failures (live, keyless)\n* `POST /v1/kr/food/enforcement` — Korea MFDS administrative measures on food businesses (live, keyless)\n* `POST /mcp` — the same tools over MCP (JSON-RPC 2.0)\n\n**Auth**: every data endpoint needs `X-API-Key: <key>` (or `Authorization: Bearer <key>`).\n`/healthz`, `/` and `/openapi.json` are open so a gateway can probe the service.\n\n**Limits**: `MAX_MFDS_PRODUCTS`, `MAX_FDA_ITEMS`, `MAX_SEC_ITEMS` cap one request so it stays\ninside a predictable upstream budget. Responses carry `meta.units` for usage-based billing.\n",
     "contact": {
       "name": "Regulatory Data API"
     },
@@ -44,6 +44,25 @@
         ],
         "summary": "Liveness / readiness",
         "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/mcp/server-card.json": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Static MCP server card (metadata without a scan)",
+        "operationId": "mcp_server_card__well_known_mcp_server_card_json_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -220,6 +239,153 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/SecRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/kr/food/recalls": {
+      "post": {
+        "tags": [
+          "kr"
+        ],
+        "summary": "Korea food recalls and sales suspensions (MFDS)",
+        "operationId": "kr_food_recalls_v1_kr_food_recalls_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KrRecallsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/kr/food/test-failures": {
+      "post": {
+        "tags": [
+          "kr"
+        ],
+        "summary": "Korea domestic food inspection failures (MFDS)",
+        "operationId": "kr_food_test_failures_v1_kr_food_test_failures_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KrTestFailuresRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/kr/food/enforcement": {
+      "post": {
+        "tags": [
+          "kr"
+        ],
+        "summary": "Korea food business administrative measures (MFDS)",
+        "operationId": "kr_food_enforcement_v1_kr_food_enforcement_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KrEnforcementRequest"
               }
             }
           },
@@ -590,6 +756,220 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "KrEnforcementRequest": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query",
+            "description": "Keyword to search for"
+          },
+          "searchField": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "company",
+                  "representative",
+                  "measure"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Searchfield",
+            "description": "Which field `query` applies to. Defaults to company when a query is given."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page",
+            "description": "1-based page of results.",
+            "default": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Pagesize",
+            "description": "Rows per page (server cap applies).",
+            "default": 20
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since",
+            "description": "Only records published on/after this date (YYYY-MM-DD). Scans newest-first and stops early, so `page` is ignored when it is set."
+          },
+          "includeRaw": {
+            "type": "boolean",
+            "title": "Includeraw",
+            "description": "Add the provider's original row under `raw`.",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "KrEnforcementRequest",
+        "description": "MFDS 행정처분 - administrative measures (suspensions, licence actions) against food businesses."
+      },
+      "KrRecallsRequest": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query",
+            "description": "Keyword to search for"
+          },
+          "searchField": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "product",
+                  "company",
+                  "reason",
+                  "food_type"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Searchfield",
+            "description": "Which field `query` applies to. Defaults to product when a query is given. Omit both for the full list."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page",
+            "description": "1-based page of results.",
+            "default": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Pagesize",
+            "description": "Rows per page (server cap applies).",
+            "default": 20
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since",
+            "description": "Only records published on/after this date (YYYY-MM-DD). Scans newest-first and stops early, so `page` is ignored when it is set."
+          },
+          "includeRaw": {
+            "type": "boolean",
+            "title": "Includeraw",
+            "description": "Add the provider's original row under `raw`.",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "KrRecallsRequest",
+        "description": "MFDS 회수·판매중지 (food, health-functional food and food-additive recalls)."
+      },
+      "KrTestFailuresRequest": {
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query",
+            "description": "Keyword to search for"
+          },
+          "searchField": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "company",
+                  "address",
+                  "product",
+                  "institution",
+                  "test_item",
+                  "food_type"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Searchfield",
+            "description": "Which field `query` applies to. Defaults to product when a query is given."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page",
+            "description": "1-based page of results.",
+            "default": 1
+          },
+          "pageSize": {
+            "type": "integer",
+            "maximum": 200.0,
+            "minimum": 1.0,
+            "title": "Pagesize",
+            "description": "Rows per page (server cap applies).",
+            "default": 20
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since",
+            "description": "Only records published on/after this date (YYYY-MM-DD). Scans newest-first and stops early, so `page` is ignored when it is set."
+          },
+          "includeRaw": {
+            "type": "boolean",
+            "title": "Includeraw",
+            "description": "Add the provider's original row under `raw`.",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "KrTestFailuresRequest",
+        "description": "MFDS 검사부적합(국내) - domestic food inspection failures."
+      },
       "Meta": {
         "properties": {
           "request_id": {
@@ -938,6 +1318,10 @@
     {
       "name": "sec",
       "description": "SEC EDGAR Form D / filings / XBRL (live)"
+    },
+    {
+      "name": "kr",
+      "description": "Korea MFDS food safety enforcement data (live, keyless)"
     },
     {
       "name": "mcp",

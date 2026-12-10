@@ -3,10 +3,12 @@
   "info": {
     "title": "Regulatory Data API",
     "version": "1.0.0",
-    "description": "Public regulatory and market data, as clean JSON. Korea MFDS cosmetic-ingredient screening, openFDA aesthetic-device radar (510(k), PMA, MAUDE, recalls) and SEC EDGAR filings (Form D, company filings, XBRL). No scraping, predictable latency, responses carry meta.units for usage metering."
+    "description": "Public regulatory data as clean JSON. Korea MFDS cosmetic-ingredient screening (offline rule table), Korea MFDS food-safety enforcement (recalls, inspection failures, administrative measures — keyless live data), openFDA aesthetic-device radar (510(k), PMA, MAUDE, recalls) and SEC EDGAR filings (Form D, company filings, XBRL). No scraping on your side, predictable latency, every response carries meta.units for usage metering."
   },
   "servers": [
-    { "url": "https://regulatory-data-api.onrender.com" }
+    {
+      "url": "https://regulatory-data-api.onrender.com"
+    }
   ],
   "paths": {
     "/v1/mfds/compliance-check": {
@@ -21,11 +23,32 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "inciText": { "type": "string", "description": "Single product: whole INCI text, comma separated" },
-                  "productName": { "type": "string", "description": "Single product: name for the result row" },
-                  "ingredients": { "type": "array", "items": { "type": "string" }, "description": "Single product: ingredient list as an array instead of text" },
-                  "products": { "type": "array", "items": { "type": "object" }, "description": "Batch of products (max 200), each with inciText or ingredients" },
-                  "includeIngredientList": { "type": "boolean", "default": true }
+                  "inciText": {
+                    "type": "string",
+                    "description": "Single product: whole INCI text, comma separated"
+                  },
+                  "productName": {
+                    "type": "string",
+                    "description": "Single product: name for the result row"
+                  },
+                  "ingredients": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Single product: ingredient list as an array instead of text"
+                  },
+                  "products": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    },
+                    "description": "Batch of products (max 200), each with inciText or ingredients"
+                  },
+                  "includeIngredientList": {
+                    "type": "boolean",
+                    "default": true
+                  }
                 },
                 "example": {
                   "inciText": "Water, Glycerin, Phenoxyethanol, Hydroquinone",
@@ -45,7 +68,17 @@
                   "ok": true,
                   "tool": "mfds.compliance_check",
                   "data": {
-                    "report": { "products_checked": 1, "verdict_counts": { "restricted": 1 }, "table_coverage": { "prohibited_annex1": 1077, "restricted_annex2": 248, "allergens": 26 } },
+                    "report": {
+                      "products_checked": 1,
+                      "verdict_counts": {
+                        "restricted": 1
+                      },
+                      "table_coverage": {
+                        "prohibited_annex1": 1077,
+                        "restricted_annex2": 248,
+                        "allergens": 26
+                      }
+                    },
                     "results": [
                       {
                         "product_name": "Sample serum",
@@ -53,7 +86,17 @@
                         "ingredients_count": 4,
                         "matched_count": 1,
                         "restricted_ingredients": [
-                          { "ingredient": "Phenoxyethanol", "name_ko": "페녹시에탄올", "type": "restricted", "section": "보존제 성분", "limit": "1.0%", "cas": ["122-99-6"], "reference": "MFDS 고시 제2025-63호 별표 2" }
+                          {
+                            "ingredient": "Phenoxyethanol",
+                            "name_ko": "페녹시에탄올",
+                            "type": "restricted",
+                            "section": "보존제 성분",
+                            "limit": "1.0%",
+                            "cas": [
+                              "122-99-6"
+                            ],
+                            "reference": "MFDS 고시 제2025-63호 별표 2"
+                          }
                         ]
                       }
                     ]
@@ -62,8 +105,12 @@
               }
             }
           },
-          "401": { "description": "Missing API key" },
-          "403": { "description": "Invalid API key" }
+          "401": {
+            "description": "Missing API key"
+          },
+          "403": {
+            "description": "Invalid API key"
+          }
         }
       }
     },
@@ -79,18 +126,61 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "mode": { "type": "string", "enum": ["aesthetic_radar", "new_510k_clearances", "maude_events", "recalls"], "default": "aesthetic_radar" },
-                  "aestheticPresets": { "type": "array", "items": { "type": "string" }, "description": "dermal_fillers, skin_boosters_injectors, laser_devices, rf_devices, hifu_ultrasound" },
-                  "keywords": { "type": "array", "items": { "type": "string" }, "description": "Device-name keywords, one watch each" },
-                  "productCodes": { "type": "array", "items": { "type": "string" }, "description": "FDA product codes, e.g. GEX, LMH" },
-                  "manufacturers": { "type": "array", "items": { "type": "string" } },
-                  "daysBack": { "type": "integer", "default": 90 },
-                  "maxItems": { "type": "integer", "default": 50 },
-                  "includeNarratives": { "type": "boolean", "default": false }
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "aesthetic_radar",
+                      "new_510k_clearances",
+                      "maude_events",
+                      "recalls"
+                    ],
+                    "default": "aesthetic_radar"
+                  },
+                  "aestheticPresets": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "dermal_fillers, skin_boosters_injectors, laser_devices, rf_devices, hifu_ultrasound"
+                  },
+                  "keywords": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Device-name keywords, one watch each"
+                  },
+                  "productCodes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "FDA product codes, e.g. GEX, LMH"
+                  },
+                  "manufacturers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "daysBack": {
+                    "type": "integer",
+                    "default": 90
+                  },
+                  "maxItems": {
+                    "type": "integer",
+                    "default": 50
+                  },
+                  "includeNarratives": {
+                    "type": "boolean",
+                    "default": false
+                  }
                 },
                 "example": {
                   "mode": "new_510k_clearances",
-                  "keywords": ["intense pulsed light"],
+                  "keywords": [
+                    "intense pulsed light"
+                  ],
                   "daysBack": 90,
                   "maxItems": 5
                 }
@@ -107,18 +197,36 @@
                   "ok": true,
                   "tool": "fda.aesthetic_radar",
                   "data": {
-                    "report": { "mode": "new_510k_clearances", "rows_returned": 2, "window_days": 90 },
+                    "report": {
+                      "mode": "new_510k_clearances",
+                      "rows_returned": 2,
+                      "window_days": 90
+                    },
                     "results": [
-                      { "source": "510k", "date": "2026-11-18", "applicant": "Example Medical Inc.", "device_name": "Intense pulsed light system", "decision_code": "SESE", "product_code": "GEX", "signal": "NORMAL" }
+                      {
+                        "source": "510k",
+                        "date": "2026-11-18",
+                        "applicant": "Example Medical Inc.",
+                        "device_name": "Intense pulsed light system",
+                        "decision_code": "SESE",
+                        "product_code": "GEX",
+                        "signal": "NORMAL"
+                      }
                     ]
                   }
                 }
               }
             }
           },
-          "401": { "description": "Missing API key" },
-          "403": { "description": "Invalid API key" },
-          "502": { "description": "Upstream (openFDA) error" }
+          "401": {
+            "description": "Missing API key"
+          },
+          "403": {
+            "description": "Invalid API key"
+          },
+          "502": {
+            "description": "Upstream (openFDA) error"
+          }
         }
       }
     },
@@ -134,18 +242,49 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "mode": { "type": "string", "enum": ["form_d_deals", "company_filings", "xbrl_metrics"], "default": "form_d_deals" },
-                  "query": { "type": "string", "description": "Keyword, industry or company name" },
-                  "cikOrTicker": { "type": "string", "description": "e.g. 320193 or AAPL" },
-                  "forms": { "type": "array", "items": { "type": "string" }, "description": "EDGAR form types" },
-                  "sinceDate": { "type": "string", "description": "YYYY-MM-DD (default: last 7 days)" },
-                  "maxItems": { "type": "integer", "default": 50 },
-                  "enrichXbrl": { "type": "boolean", "default": false }
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "form_d_deals",
+                      "company_filings",
+                      "xbrl_metrics"
+                    ],
+                    "default": "form_d_deals"
+                  },
+                  "query": {
+                    "type": "string",
+                    "description": "Keyword, industry or company name"
+                  },
+                  "cikOrTicker": {
+                    "type": "string",
+                    "description": "e.g. 320193 or AAPL"
+                  },
+                  "forms": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "EDGAR form types"
+                  },
+                  "sinceDate": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD (default: last 7 days)"
+                  },
+                  "maxItems": {
+                    "type": "integer",
+                    "default": 50
+                  },
+                  "enrichXbrl": {
+                    "type": "boolean",
+                    "default": false
+                  }
                 },
                 "example": {
                   "mode": "company_filings",
                   "cikOrTicker": "AAPL",
-                  "forms": ["10-K"],
+                  "forms": [
+                    "10-K"
+                  ],
                   "sinceDate": "2025-01-01",
                   "maxItems": 5
                 }
@@ -162,18 +301,381 @@
                   "ok": true,
                   "tool": "sec.edgar",
                   "data": {
-                    "report": { "mode": "company_filings", "rows_returned": 1 },
+                    "report": {
+                      "mode": "company_filings",
+                      "rows_returned": 1
+                    },
                     "results": [
-                      { "form": "10-K", "filed": "2025-10-31", "company": "Apple Inc.", "cik": "0000320193", "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm" }
+                      {
+                        "form": "10-K",
+                        "filed": "2025-10-31",
+                        "company": "Apple Inc.",
+                        "cik": "0000320193",
+                        "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm"
+                      }
                     ]
                   }
                 }
               }
             }
           },
-          "401": { "description": "Missing API key" },
-          "403": { "description": "Invalid API key" },
-          "502": { "description": "Upstream (SEC) error" }
+          "401": {
+            "description": "Missing API key"
+          },
+          "403": {
+            "description": "Invalid API key"
+          },
+          "502": {
+            "description": "Upstream (SEC) error"
+          }
+        }
+      }
+    },
+    "/v1/kr/food/recalls": {
+      "post": {
+        "summary": "Korea food recalls and sales suspensions (MFDS)",
+        "description": "Live 회수·판매중지 list from Korea's Ministry of Food and Drug Safety portal (식품안전나라): food, health-functional food and food-additive recalls with product, company, food type, barcode, recall reason and method, package size, shelf life and the order/publication dates. Keyless public data — values stay in Korean exactly as published, field names are English.",
+        "operationId": "krFoodRecalls",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Keyword to search for (Korean text works: e.g. 김치, 당근, 비타민)"
+                  },
+                  "searchField": {
+                    "type": "string",
+                    "enum": [
+                      "product",
+                      "company",
+                      "reason",
+                      "food_type"
+                    ],
+                    "description": "Which field query applies to (defaults to product when query is given)"
+                  },
+                  "page": {
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1,
+                    "description": "1-based page of results"
+                  },
+                  "pageSize": {
+                    "type": "integer",
+                    "default": 20,
+                    "minimum": 1,
+                    "maximum": 200,
+                    "description": "Rows per page"
+                  },
+                  "since": {
+                    "type": "string",
+                    "description": "Only records published on/after this date (YYYY-MM-DD). Scans newest-first; page is ignored"
+                  },
+                  "includeRaw": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Add the provider's original row under raw"
+                  }
+                },
+                "example": {
+                  "query": "김치",
+                  "searchField": "product",
+                  "page": 1,
+                  "pageSize": 5
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Matching records, newest first",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "tool": "kr.food_recalls",
+                  "data": {
+                    "dataset": "recalls",
+                    "dataset_label": "회수·판매중지 (recalls and sales suspensions)",
+                    "source": {
+                      "publisher": "Ministry of Food and Drug Safety (식품의약품안전처)",
+                      "portal": "식품안전나라 (Food Safety Korea)",
+                      "page": "https://www.foodsafetykorea.go.kr/portal/fooddanger/suspension.do?menu_no=2713&menu_grp=MENU_NEW02"
+                    },
+                    "query": {
+                      "text": "김치",
+                      "field": "product"
+                    },
+                    "paging": {
+                      "page": 1,
+                      "pageSize": 20,
+                      "total": 398,
+                      "returned": 1,
+                      "scannedPages": 1,
+                      "since": null
+                    },
+                    "items": [
+                      {
+                        "recall_id": "3000238495",
+                        "product_name": "에이밸런스",
+                        "company": "포항바이오파크",
+                        "food_type": "건강기능식품",
+                        "recall_reason": "기준 규격 초과",
+                        "recall_method": "업체 직접회수",
+                        "package_size": "300 mg x 500정",
+                        "shelf_life": "소비기한 2027. 5. 21.",
+                        "published_on": "2026-12-09",
+                        "recorded_at": "2026-12-09T11:15:34"
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "request_id": "9f1c2a7b4e6d0051",
+                    "elapsed_ms": 412.6,
+                    "units": 1,
+                    "units_label": "records",
+                    "tool": "kr.food_recalls",
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kr/food/test-failures": {
+      "post": {
+        "summary": "Korea domestic food inspection failures (MFDS)",
+        "description": "Live 검사부적합(국내) list: products that failed Korean domestic inspection, with the test category and item (pesticide residue, heavy metals, additives…), the standard that was broken, the measured result, the testing institution and the publication date. Search by company, address, product, institution, test item or food type.",
+        "operationId": "krFoodTestFailures",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Keyword to search for (Korean text works: e.g. 김치, 당근, 비타민)"
+                  },
+                  "searchField": {
+                    "type": "string",
+                    "enum": [
+                      "company",
+                      "address",
+                      "product",
+                      "institution",
+                      "test_item",
+                      "food_type"
+                    ],
+                    "description": "Which field query applies to (defaults to product when query is given)"
+                  },
+                  "page": {
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1,
+                    "description": "1-based page of results"
+                  },
+                  "pageSize": {
+                    "type": "integer",
+                    "default": 20,
+                    "minimum": 1,
+                    "maximum": 200,
+                    "description": "Rows per page"
+                  },
+                  "since": {
+                    "type": "string",
+                    "description": "Only records published on/after this date (YYYY-MM-DD). Scans newest-first; page is ignored"
+                  },
+                  "includeRaw": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Add the provider's original row under raw"
+                  }
+                },
+                "example": {
+                  "query": "당근",
+                  "searchField": "product",
+                  "page": 1,
+                  "pageSize": 5
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Matching records, newest first",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "tool": "kr.food_test_failures",
+                  "data": {
+                    "dataset": "test_failures",
+                    "dataset_label": "검사부적합(국내) (domestic inspection failures)",
+                    "source": {
+                      "publisher": "Ministry of Food and Drug Safety (식품의약품안전처)",
+                      "portal": "식품안전나라 (Food Safety Korea)",
+                      "page": "https://www.foodsafetykorea.go.kr/portal/fooddanger/testUnfitDom.do?menu_no=2710&menu_grp=MENU_NEW02"
+                    },
+                    "query": {
+                      "text": "당근",
+                      "field": "product"
+                    },
+                    "paging": {
+                      "page": 1,
+                      "pageSize": 20,
+                      "total": 467,
+                      "returned": 1,
+                      "scannedPages": 1,
+                      "since": null
+                    },
+                    "items": [
+                      {
+                        "record_id": "3000238560",
+                        "product_name": "2026-744 당근",
+                        "company": "(주)삼정뿌리",
+                        "food_type": "농산물",
+                        "test_category": "잔류농약",
+                        "test_subcategory": "살충제",
+                        "standard": "0.01 mg/kg 이하",
+                        "result": "0.08 mg/kg",
+                        "violation": "에토프로포스 카두사포스",
+                        "institution": "인천광역시 보건환경연구원",
+                        "published_on": "2026-12-10",
+                        "recorded_at": "2026-12-10"
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "request_id": "9f1c2a7b4e6d0051",
+                    "elapsed_ms": 412.6,
+                    "units": 1,
+                    "units_label": "records",
+                    "tool": "kr.food_test_failures",
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kr/food/enforcement": {
+      "post": {
+        "summary": "Korea food business administrative measures (MFDS)",
+        "description": "Live 행정처분 list: administrative measures against Korean food businesses — company, representative (masked by the source), the measure (business suspension, item manufacturing suspension…), the date, the law broken and the violation text. Useful for supplier due diligence on a Korean manufacturer or seller.",
+        "operationId": "krFoodEnforcement",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "query": {
+                    "type": "string",
+                    "description": "Keyword to search for (Korean text works: e.g. 김치, 당근, 비타민)"
+                  },
+                  "searchField": {
+                    "type": "string",
+                    "enum": [
+                      "company",
+                      "representative",
+                      "measure"
+                    ],
+                    "description": "Which field query applies to (defaults to company when query is given)"
+                  },
+                  "page": {
+                    "type": "integer",
+                    "default": 1,
+                    "minimum": 1,
+                    "description": "1-based page of results"
+                  },
+                  "pageSize": {
+                    "type": "integer",
+                    "default": 20,
+                    "minimum": 1,
+                    "maximum": 200,
+                    "description": "Rows per page"
+                  },
+                  "since": {
+                    "type": "string",
+                    "description": "Only records published on/after this date (YYYY-MM-DD). Scans newest-first; page is ignored"
+                  },
+                  "includeRaw": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Add the provider's original row under raw"
+                  }
+                },
+                "example": {
+                  "pageSize": 5
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Matching records, newest first",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "tool": "kr.food_enforcement",
+                  "data": {
+                    "dataset": "enforcement",
+                    "dataset_label": "행정처분 (administrative measures against food businesses)",
+                    "source": {
+                      "publisher": "Ministry of Food and Drug Safety (식품의약품안전처)",
+                      "portal": "식품안전나라 (Food Safety Korea)",
+                      "page": "https://www.foodsafetykorea.go.kr/portal/fooddanger/administMeasureList.do?menu_no=2714&menu_grp=MENU_NEW02"
+                    },
+                    "query": {
+                      "text": null,
+                      "field": null
+                    },
+                    "paging": {
+                      "page": 1,
+                      "pageSize": 20,
+                      "total": 84,
+                      "returned": 1,
+                      "scannedPages": 1,
+                      "since": null
+                    },
+                    "items": [
+                      {
+                        "record_id": "4753492",
+                        "company": "강산명주 농업회사법인 주식회사",
+                        "representative": "이**",
+                        "measure": "품목제조정지 15일",
+                        "measure_date": "2026-12-09",
+                        "law": "식품 등의 표시·광고에 관한 법률 위반",
+                        "violation": "제품명 표시기준 위반[강산해풍오디주로 표시]"
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "request_id": "9f1c2a7b4e6d0051",
+                    "elapsed_ms": 412.6,
+                    "units": 1,
+                    "units_label": "records",
+                    "tool": "kr.food_enforcement",
+                    "version": "1.0.0"
+                  }
+                }
+              }
+            }
+          }
         }
       }
     }

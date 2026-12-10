@@ -21,7 +21,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from .auth import require_api_key
 from .config import ConfigError, Settings
 from .mcp import SessionManager, router as mcp_router
-from .schemas import Envelope, ErrorEnvelope, FdaRequest, MfdsRequest, SecRequest
+from .schemas import Envelope, ErrorEnvelope, FdaRequest, KrEnforcementRequest, KrRecallsRequest, KrTestFailuresRequest, MfdsRequest, SecRequest
 from .services import ApiError, Ctx
 from .tools import TOOLS, TOOLS_BY_NAME
 
@@ -32,6 +32,9 @@ script can call them without writing a scraper.
 * `POST /v1/mfds/compliance-check` — Korea MFDS cosmetic ingredient screening (offline, deterministic)
 * `POST /v1/fda/aesthetic-radar` — openFDA 510(k) / PMA / MAUDE / recalls for aesthetic devices
 * `POST /v1/sec/edgar` — SEC EDGAR Form D, company filings and XBRL metrics
+* `POST /v1/kr/food/recalls` — Korea MFDS food recalls and sales suspensions (live, keyless)
+* `POST /v1/kr/food/test-failures` — Korea MFDS domestic inspection failures (live, keyless)
+* `POST /v1/kr/food/enforcement` — Korea MFDS administrative measures on food businesses (live, keyless)
 * `POST /mcp` — the same tools over MCP (JSON-RPC 2.0)
 
 **Auth**: every data endpoint needs `X-API-Key: <key>` (or `Authorization: Bearer <key>`).
@@ -46,6 +49,7 @@ TAGS_META = [
     {"name": "mfds", "description": "Korea MFDS cosmetic ingredient compliance (offline)"},
     {"name": "fda", "description": "openFDA aesthetic device radar (live)"},
     {"name": "sec", "description": "SEC EDGAR Form D / filings / XBRL (live)"},
+    {"name": "kr", "description": "Korea MFDS food safety enforcement data (live, keyless)"},
     {"name": "mcp", "description": "MCP JSON-RPC + SSE transport"},
 ]
 
@@ -56,14 +60,14 @@ def _error(status: int, code: str, message: str, request_id: str | None) -> JSON
 
 
 def create_app(settings: Settings | None = None, *,
-               openfda_transport=None, sec_transport=None) -> FastAPI:
+               openfda_transport=None, sec_transport=None, kr_food_transport=None) -> FastAPI:
     settings = settings or Settings.from_env()
     servers = [{"url": settings.public_base_url}] if settings.public_base_url else None
     app = FastAPI(
         title="Regulatory Data API",
         version=settings.version,
         description=DESCRIPTION,
-        summary="Korea MFDS ingredient checks, FDA aesthetic-device radar and SEC Form D, as an API.",
+        summary="Korea MFDS ingredient checks and food-safety enforcement, FDA aesthetic-device radar and SEC Form D, as an API.",
         openapi_tags=TAGS_META,
         servers=servers,
         contact={"name": "Regulatory Data API"},
@@ -71,7 +75,7 @@ def create_app(settings: Settings | None = None, *,
     )
     app.state.settings = settings
     app.state.ctx = Ctx(settings=settings, openfda_transport=openfda_transport,
-                        sec_transport=sec_transport)
+                        sec_transport=sec_transport, kr_food_transport=kr_food_transport)
     app.state.sessions = SessionManager()
 
     # ------------------------------------------------------------------ plumbing
@@ -150,7 +154,8 @@ def create_app(settings: Settings | None = None, *,
             "openfda_key": bool(settings.openfda_api_key),
             "caps": {"mfds_products": settings.max_mfds_products,
                      "fda_items": settings.max_fda_items,
-                     "sec_items": settings.max_sec_items},
+                     "sec_items": settings.max_sec_items,
+                     "kr_items": getattr(settings, "max_kr_items", 200)},
         }
 
     @app.get("/.well-known/mcp/server-card.json", tags=["meta"],
@@ -159,8 +164,10 @@ def create_app(settings: Settings | None = None, *,
         from .tools import input_schema
         return {
             "serverInfo": {"name": "regulatory-data-api", "version": settings.version},
-            "description": ("Korea MFDS cosmetic ingredient screening, openFDA aesthetic-device "
-                            "radar (510(k)/PMA/MAUDE/recalls) and SEC EDGAR Form D — as MCP tools."),
+            "description": ("Korea MFDS cosmetic ingredient screening and food-safety enforcement "
+                            "(recalls, inspection failures, administrative measures), openFDA "
+                            "aesthetic-device radar (510(k)/PMA/MAUDE/recalls) and SEC EDGAR Form D "
+                            "— as MCP tools."),
             "authentication": {"required": True, "schemes": ["apiKey"],
                                "headers": ["X-API-Key", "Authorization: Bearer"]},
             "tools": [{"name": t.name, "title": t.title, "description": t.description,
@@ -202,6 +209,24 @@ def create_app(settings: Settings | None = None, *,
               response_model=Envelope, dependencies=[Depends(require_api_key)])
     async def sec_edgar(payload: SecRequest, request: Request):
         return await run_tool("sec.edgar", payload, request)
+
+    @app.post(TOOLS_BY_NAME["kr.food_recalls"].path, tags=["kr"],
+              summary="Korea food recalls and sales suspensions (MFDS)",
+              response_model=Envelope, dependencies=[Depends(require_api_key)])
+    async def kr_food_recalls(payload: KrRecallsRequest, request: Request):
+        return await run_tool("kr.food_recalls", payload, request)
+
+    @app.post(TOOLS_BY_NAME["kr.food_test_failures"].path, tags=["kr"],
+              summary="Korea domestic food inspection failures (MFDS)",
+              response_model=Envelope, dependencies=[Depends(require_api_key)])
+    async def kr_food_test_failures(payload: KrTestFailuresRequest, request: Request):
+        return await run_tool("kr.food_test_failures", payload, request)
+
+    @app.post(TOOLS_BY_NAME["kr.food_enforcement"].path, tags=["kr"],
+              summary="Korea food business administrative measures (MFDS)",
+              response_model=Envelope, dependencies=[Depends(require_api_key)])
+    async def kr_food_enforcement(payload: KrEnforcementRequest, request: Request):
+        return await run_tool("kr.food_enforcement", payload, request)
 
     app.include_router(mcp_router)
     return app
