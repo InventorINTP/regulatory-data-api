@@ -35,6 +35,7 @@ RapidAPI 대시보드가 비밀값 입력을 지원하지 않아 아래처럼 �
 | `APP_ENV` | production |
 | `PUBLIC_BASE_URL` | https://regulatory-data-api.onrender.com |
 | `MAX_MFDS_PRODUCTS` / `MAX_FDA_ITEMS` / `MAX_SEC_ITEMS` | 200 / 200 / 200 |
+| `MAX_KR_ITEMS` | (기본 200) 식약처 식품안전 3종의 `pageSize` 상한 |
 
 `OPENFDA_API_KEY`는 비어 있음(IP당 1,000 req/day). 트래픽이 붙으면 무료 키 발급해 넣을 것.
 
@@ -54,7 +55,8 @@ curl -sS -X POST -H "Authorization: Bearer $RENDER_API_KEY" \
 
 ## 5. RapidAPI 상장 상태
 
-- 엔드포인트 3개 등록: `POST /v1/mfds/compliance-check`, `POST /v1/fda/aesthetic-radar`, `POST /v1/sec/edgar`
+- 엔드포인트 6개 등록 대상 (2026-12-11에 3개 추가: `POST /v1/kr/food/recalls`, `/v1/kr/food/test-failures`, `/v1/kr/food/enforcement`):
+  `POST /v1/mfds/compliance-check`, `POST /v1/fda/aesthetic-radar`, `POST /v1/sec/edgar`
   (Definitions → CI/CD 탭에서 `rapidapi-openapi.json` 업로드. 전체 `openapi.json`은 3.1.0 + `$ref`가 많아 목록 렌더링이 깨졌음)
 - Base URL·health check `/healthz` 설정, Health check 상태 SUCCESS.
 - README(문서) 등록 완료 — Hub 공개 페이지에 표시됨.
@@ -83,3 +85,15 @@ curl -sS -X POST https://regulatory-data-api.p.rapidapi.com/v1/mfds/compliance-c
   -H "x-rapidapi-key: <내 RapidAPI 키>" -H "x-rapidapi-host: regulatory-data-api.p.rapidapi.com" \
   -H 'Content-Type: application/json' -d '{"inciText":"Water, Phenoxyethanol"}'
 ```
+
+## 8. 2026-12-11 추가 — 한국 식약처 식품안전 3종
+
+- 소스: `www.foodsafetykorea.go.kr` 포털의 자체 JSON 목록(키·로그인 불필요). 근거와 실측 로그는
+  `verification/live-kr-food-2026-12-11.md`.
+- 배포: commit `e40444b`(1차) → `535b92a`(발행일 fallback), Render `srv-dcdbmibm8hqs739ubul0` 재배포 완료.
+- 라이브 검증(오리진, 2026-12-11): `/healthz` → `kr_items: 200`,
+  `/v1/kr/food/recalls` total 398, `/v1/kr/food/test-failures` total 467(당근 14건),
+  `/v1/kr/food/enforcement` total 84, `since=2026-12-01` → 9건, MCP `tools/list` 6개.
+  응답 원본 `verification/render-*.json`.
+- RapidAPI: `rapidapi-openapi.json`에 3개 경로 추가. Studio → Hub Listing → Definitions → CI/CD에서
+  업로드했으나 **RapidAPI 쪽 provisioning job이 504/중복 작업 오류로 완료되지 않음**(아래 참조).
