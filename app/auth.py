@@ -45,6 +45,15 @@ async def require_api_key(
         )
     token = _candidate(request, api_key, creds)
     if not token:
+        # A gateway (RapidAPI with Firewall Settings on) stamps every request with a
+        # per-API secret header. Accept it when it matches GATEWAY_SECRETS, so the
+        # marketplace key is never stored in the gateway's dashboard.
+        proxy_secret = (request.headers.get("x-rapidapi-proxy-secret") or "").strip()
+        if proxy_secret and settings.gateway_secrets:
+            for allowed in settings.gateway_secrets:
+                if hmac.compare_digest(proxy_secret, allowed):
+                    request.state.api_key_label = "gateway"
+                    return request.state.api_key_label
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Missing API key. Send it in the X-API-Key header (or Authorization: Bearer).",

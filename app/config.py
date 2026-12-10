@@ -34,6 +34,10 @@ def _int(name: str, default: int, lo: int, hi: int) -> int:
 @dataclass(frozen=True)
 class Settings:
     api_keys: tuple[str, ...] = ()
+    # Shared secrets a gateway puts on every request (RapidAPI sends
+    # `X-RapidAPI-Proxy-Secret` when Firewall Settings is on). Kept separate from
+    # buyer keys so a leaked gateway secret never becomes a direct-call key.
+    gateway_secrets: tuple[str, ...] = ()
     openfda_api_key: str | None = None
     sec_contact_email: str = "data-ops@example.com"
     env: str = "production"
@@ -63,6 +67,7 @@ class Settings:
                 raise ConfigError("API_SECRET_KEY entries must be at least 16 characters.")
         return cls(
             api_keys=keys,
+            gateway_secrets=_csv(os.environ.get("GATEWAY_SECRETS")),
             openfda_api_key=(os.environ.get("OPENFDA_API_KEY") or "").strip() or None,
             sec_contact_email=(os.environ.get("SEC_USER_AGENT_EMAIL") or "data-ops@example.com").strip(),
             env=env,

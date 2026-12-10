@@ -77,6 +77,22 @@ def test_bearer_token_is_accepted(anon_client: TestClient):
     assert r.status_code == 200
 
 
+def test_gateway_secret_is_accepted_without_a_buyer_key():
+    # RapidAPI (Firewall Settings on) stamps every proxied call with
+    # X-RapidAPI-Proxy-Secret; the backend accepts it when GATEWAY_SECRETS holds it.
+    settings = Settings(api_keys=(API_KEY,), gateway_secrets=("proxy-secret-0123456789",),
+                        env="test", openfda_min_interval=0.0)
+    app = create_app(settings, openfda_transport=httpx.MockTransport(lambda r: httpx.Response(404)))
+    with TestClient(app) as c:
+        ok = c.post("/v1/mfds/compliance-check", json={"inciText": "Water"},
+                    headers={"X-RapidAPI-Proxy-Secret": "proxy-secret-0123456789"})
+        bad = c.post("/v1/mfds/compliance-check", json={"inciText": "Water"},
+                     headers={"X-RapidAPI-Proxy-Secret": "wrong-secret-0123456789"})
+    assert ok.status_code == 200
+    assert bad.status_code == 401
+
+
+
 def test_no_keys_configured_fails_closed():
     # A deployment with no key must not serve data, even to a caller sending one.
     settings = Settings(api_keys=(), env="test")
