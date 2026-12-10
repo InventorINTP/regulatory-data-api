@@ -82,6 +82,13 @@ API_SECRET_KEY=dev-key-0123456789 APP_ENV=dev uvicorn app.main:app --reload
 * 한 요청의 상류 호출 예산은 `MAX_*` 상한으로 고정 — API 과금과 상류 쿼터를 예측 가능하게.
 * 출처 고지: openFDA(공개 API, 키 선택), SEC EDGAR(공개, 연락처 UA 필수), MFDS 고시(법령 원문).
 
+## 배포·등재
+
+* **라이브**: <https://regulatory-data-api.onrender.com> (Render, `/healthz` · `/docs` · `/openapi.json`)
+* **Postman Public API Network**: [Regulatory Data API 워크스페이스](https://www.postman.com/myyoon4-9511581/regulatory-data-api/overview) ·
+  [Quickstart 컬렉션](https://www.postman.com/myyoon4-9511581/regulatory-data-api/collection/uz5csg9/regulatory-data-api-quickstart) — `apiKey` 변수만 넣으면 바로 호출됩니다.
+* **MCP 디렉터리**: Glama에 호스팅 커넥터(`/mcp`)로 제출(검토 대기). 서버 카드는 `/.well-known/mcp/server-card.json`.
+
 ## 다음에 붙일 것
 
 1. `API_KEYS_FILE`/DB 기반 키·티어 조회(현재는 env 허용목록) — `app/auth.py` 한 곳만 교체.
