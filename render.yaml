@@ -1,0 +1,28 @@
+# Render blueprint. `render.yaml` in the repo root => New > Blueprint, pick the repo.
+# Free plan sleeps after 15 minutes idle; the first call after that takes ~30s to
+# wake, which is fine for a $5-20/1k payload API but not for a p99 SLA.
+services:
+  - type: web
+    name: regulatory-data-api
+    runtime: docker
+    plan: free               # free tier sleeps after 15 min idle; switch to starter ($7/mo) for always-on
+    region: oregon           # put it in the region your buyers are in
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: API_SECRET_KEY
+        sync: false           # set in the dashboard, never in git
+      - key: OPENFDA_API_KEY
+        sync: false
+      - key: SEC_USER_AGENT_EMAIL
+        value: data-ops@yourdomain.com
+      - key: APP_ENV
+        value: production
+      - key: MAX_MFDS_PRODUCTS
+        value: "200"
+      - key: MAX_FDA_ITEMS
+        value: "200"
+      - key: MAX_SEC_ITEMS
+        value: "200"

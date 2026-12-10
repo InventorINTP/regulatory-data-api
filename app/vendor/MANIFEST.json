@@ -1,0 +1,75 @@
+{
+  "generated_at": "2026-12-10T14:30:55+00:00",
+  "files": {
+    "app/vendor/mfds/core.py": {
+      "source": "mfds-compliance-actor/src/mfds.py",
+      "sha256_16": "8a2057c0c87e2ff5",
+      "patches": 1
+    },
+    "app/vendor/mfds/inci.py": {
+      "source": "mfds-compliance-actor/src/inci.py",
+      "sha256_16": "c4da91dfd9ccf377",
+      "patches": 0
+    },
+    "app/vendor/mfds/check.py": {
+      "source": "mfds-compliance-actor/src/main.py",
+      "sha256_16": "fefad73de30b4af9",
+      "patches": 3
+    },
+    "app/vendor/mfds/data/mfds_master.json": {
+      "source": "mfds-compliance-actor/data/mfds_master.json",
+      "sha256_16": "60deec486e9929c3",
+      "patches": 0
+    },
+    "app/vendor/mfds/data/inci_alias_ko_en.json": {
+      "source": "mfds-compliance-actor/data/inci_alias_ko_en.json",
+      "sha256_16": "ac75b8ca7ed537e8",
+      "patches": 0
+    },
+    "app/vendor/fda/constants.py": {
+      "source": "fda-aesthetic-device-maude-radar/src/constants.py",
+      "sha256_16": "271126f5a2dabc18",
+      "patches": 0
+    },
+    "app/vendor/fda/normalize.py": {
+      "source": "fda-aesthetic-device-maude-radar/src/normalize.py",
+      "sha256_16": "fa5172b155592180",
+      "patches": 0
+    },
+    "app/vendor/fda/openfda.py": {
+      "source": "fda-aesthetic-device-maude-radar/src/openfda.py",
+      "sha256_16": "7a0caa225da0868c",
+      "patches": 0
+    },
+    "app/vendor/fda/pipeline.py": {
+      "source": "fda-aesthetic-device-maude-radar/src/pipeline.py",
+      "sha256_16": "e2c2af8b4137d5c1",
+      "patches": 0
+    },
+    "app/vendor/fda/presets.py": {
+      "source": "fda-aesthetic-device-maude-radar/src/presets.py",
+      "sha256_16": "d544dd3d38b6733b",
+      "patches": 0
+    },
+    "app/vendor/fda/queries.py": {
+      "source": "fda-aesthetic-device-maude-radar/src/queries.py",
+      "sha256_16": "edbd3cb0e2e911ce",
+      "patches": 0
+    },
+    "app/vendor/fda/signals.py": {
+      "source": "fda-aesthetic-device-maude-radar/src/signals.py",
+      "sha256_16": "2b970ef0c4c02db7",
+      "patches": 0
+    },
+    "app/vendor/sec/edgar.py": {
+      "source": "sec-edgar-form-d-radar/src/edgar.py",
+      "sha256_16": "d3ade938fd2a41f3",
+      "patches": 0
+    },
+    "app/vendor/sec/core.py": {
+      "source": "sec-edgar-form-d-radar/src/main.py",
+      "sha256_16": "c57af19add2269e7",
+      "patches": 0
+    }
+  }
+}
