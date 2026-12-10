@@ -15,6 +15,7 @@ RapidAPI / Render / Fly.io 배포를 전제로 만들었고, 액터 코어는 `a
 | `POST /mcp` | 위 3개를 MCP JSON-RPC 2.0으로 | `tools/call` 응답에 동일 |
 | `GET /mcp` | MCP SSE 세션(구형 클라이언트) | — |
 | `GET /healthz` · `GET /` · `GET /openapi.json` | 인증 없이 열림(게이트웨이 프로브용) | — |
+| `GET /.well-known/mcp/server-card.json` | MCP 서버 카드(정적 메타데이터, 스캔 없이 등재용) | — |
 | `GET /v1/actors` · `GET /v1/meta/mfds-table` | 도구 카탈로그 · 규정 테이블 출처 | — |
 
 모든 응답은 같은 봉투를 씁니다:
@@ -32,6 +33,7 @@ RapidAPI / Render / Fly.io 배포를 전제로 만들었고, 액터 코어는 `a
 * `X-API-Key: <key>` 또는 `Authorization: Bearer <key>` (MCP 클라이언트는 보통 Bearer).
 * 키는 `API_SECRET_KEY`에 쉼표로 여러 개. 상수시간 비교, 로그에 남기지 않음.
 * **키 미설정 시 503으로 닫힘** — 데이터 엔드포인트가 실수로 열리는 경로를 만들지 않습니다.
+* MCP **탐색 메서드**(`initialize`, `tools/list`, `ping`, `resources/list`, `prompts/list`)는 키 없이 열려 있습니다(디렉터리·인스펙터·클라이언트가 카탈로그를 먼저 읽도록). 데이터를 읽는 `tools/call`과 SSE 세션은 키가 필요합니다.
 * `tablePath` 같은 내부 경로 파라미터는 받지 않습니다(`extra="forbid"`).
 
 ## MCP

@@ -21,9 +21,10 @@ from dataclasses import dataclass, field
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse, Response, StreamingResponse
+from fastapi.security import HTTPAuthorizationCredentials
 from pydantic import ValidationError
 
-from .auth import require_api_key
+from .auth import api_key_header, bearer, require_api_key
 from .services import ApiError
 from .tools import TOOLS, TOOLS_BY_NAME, input_schema
 
@@ -33,6 +34,20 @@ PROTOCOL_VERSION = "2025-06-18"
 SUPPORTED_VERSIONS = {"2025-06-18", "2025-03-26", "2024-11-05"}
 MAX_SESSIONS = 200
 KEEPALIVE_SECONDS = 15
+
+# Methods that only describe the server. They stay open so a directory, an
+# inspector or a client can negotiate and read the tool catalogue without a
+# key — the same catalogue is already public at `/` and `/openapi.json`.
+# Anything that touches data (`tools/call`) is key-gated in `mcp_post`.
+PUBLIC_METHODS = {
+    "initialize",
+    "notifications/initialized",
+    "notifications/cancelled",
+    "ping",
+    "tools/list",
+    "resources/list",
+    "prompts/list",
+}
 
 # JSON-RPC 2.0 error codes
 PARSE_ERROR = -32700
@@ -183,8 +198,20 @@ class SessionManager:
 
 
 # --------------------------------------------------------------------------- routes
+def _needs_key(payload) -> bool:
+    """True when any message in the payload does more than describe the server."""
+    messages = payload if isinstance(payload, list) else [payload]
+    for message in messages:
+        method = message.get("method") if isinstance(message, dict) else None
+        if method not in PUBLIC_METHODS:
+            return True
+    return False
+
+
 @router.post("/mcp")
-async def mcp_post(request: Request, _key: str = Depends(require_api_key)):
+async def mcp_post(request: Request,
+                  api_key: str | None = Depends(api_key_header),
+                  creds: HTTPAuthorizationCredentials | None = Depends(bearer)):
     raw = await request.body()
     if not raw:
         return JSONResponse(_err(None, INVALID_REQUEST, "Empty body"), status_code=400)
@@ -192,6 +219,8 @@ async def mcp_post(request: Request, _key: str = Depends(require_api_key)):
         payload = json.loads(raw)
     except json.JSONDecodeError as exc:
         return JSONResponse(_err(None, PARSE_ERROR, f"Parse error: {exc.msg}"), status_code=400)
+    if _needs_key(payload):
+        await require_api_key(request, api_key, creds)
     try:
         result = await handle_payload(payload, request.app.state.ctx)
     except Exception as exc:  # noqa: BLE001 - never leak internals to a client
