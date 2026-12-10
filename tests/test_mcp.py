@@ -103,9 +103,24 @@ def test_parse_error(client: TestClient):
     assert r.json()["error"]["code"] == -32700
 
 
-def test_mcp_requires_a_key(anon_client: TestClient):
+def test_mcp_discovery_is_open_but_tool_calls_need_a_key(anon_client: TestClient):
+    # Directories (Glama, Smithery) and MCP clients read the handshake and the tool
+    # catalogue before they hold a key; the catalogue is public at `/` too.
     r = anon_client.post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "ping"})
-    assert r.status_code == 401
+    assert r.status_code == 200
+    r = anon_client.post("/mcp", json={"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+    assert r.status_code == 200
+    assert len(r.json()["result"]["tools"]) == 3
+    r = anon_client.post("/mcp", json={"jsonrpc": "2.0", "id": 3, "method": "initialize",
+                                        "params": {"protocolVersion": "2025-06-18",
+                                                   "capabilities": {}, "clientInfo": {"name": "anon"}}})
+    assert r.status_code == 200
+
+    call = {"jsonrpc": "2.0", "id": 4, "method": "tools/call",
+            "params": {"name": "mfds.compliance_check",
+                       "arguments": {"inciText": "Water, Phenoxyethanol"}}}
+    assert anon_client.post("/mcp", json=call).status_code == 401
+    assert anon_client.get("/mcp").status_code == 401
 
 
 def test_sse_session_endpoint_and_message_round_trip(client: TestClient):

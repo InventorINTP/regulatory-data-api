@@ -153,6 +153,22 @@ def create_app(settings: Settings | None = None, *,
                      "sec_items": settings.max_sec_items},
         }
 
+    @app.get("/.well-known/mcp/server-card.json", tags=["meta"],
+             summary="Static MCP server card (metadata without a scan)")
+    async def mcp_server_card():
+        from .tools import input_schema
+        return {
+            "serverInfo": {"name": "regulatory-data-api", "version": settings.version},
+            "description": ("Korea MFDS cosmetic ingredient screening, openFDA aesthetic-device "
+                            "radar (510(k)/PMA/MAUDE/recalls) and SEC EDGAR Form D — as MCP tools."),
+            "authentication": {"required": True, "schemes": ["apiKey"],
+                               "headers": ["X-API-Key", "Authorization: Bearer"]},
+            "tools": [{"name": t.name, "title": t.title, "description": t.description,
+                       "inputSchema": input_schema(t)} for t in TOOLS],
+            "resources": [],
+            "prompts": [],
+        }
+
     @app.get("/v1/actors", tags=["meta"], summary="Tool catalogue with JSON Schemas",
              dependencies=[Depends(require_api_key)])
     async def list_actors():
