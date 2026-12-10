@@ -12,6 +12,11 @@
     },
     "version": "1.0.0"
   },
+  "servers": [
+    {
+      "url": "https://regulatory-data-api.onrender.com"
+    }
+  ],
   "paths": {
     "/": {
       "get": {
