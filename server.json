@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.InventorINTP/regulatory-data-api",
+  "title": "Regulatory Data API",
+  "description": "Korean MFDS cosmetic compliance, FDA aesthetic device radar and SEC EDGAR filings, as MCP tools.",
+  "version": "1.0.0",
+  "websiteUrl": "https://github.com/InventorINTP/regulatory-data-api",
+  "repository": {
+    "url": "https://github.com/InventorINTP/regulatory-data-api",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://regulatory-data-api.onrender.com/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "API key from RapidAPI (regulatory-data-api) or a direct key issued by the publisher",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
