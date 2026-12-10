@@ -82,6 +82,14 @@ def test_test_failures_strip_markup_and_keep_the_measurement(client: TestClient)
     assert body["data"]["dataset"] == "test_failures"
 
 
+def test_test_failure_publication_date_falls_back_to_record_date(client: TestClient):
+    body = _envelope(client.post("/v1/kr/food/test-failures", json={"pageSize": 10}))
+    rows = {i["product_name"]: i for i in body["data"]["items"]}
+    # the provider leaves hmpgpblict_prcsdtm blank on most rows; cret_dtm carries the date
+    assert rows["도라지환"]["published_on"] == "2023-11-02"
+    assert rows["도라지환"]["test_item"] == "세균수"
+
+
 def test_test_failure_search_by_test_item(client: TestClient):
     body = _envelope(client.post("/v1/kr/food/test-failures",
                                  json={"query": "금속성", "searchField": "test_item"}))

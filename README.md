@@ -64,7 +64,7 @@ app/services/        액터별 어댑터 (오류 → ApiError 변환) + `kr_food
 app/vendor/          액터 코어 (mfds / fda / sec) + MANIFEST.json
 tools/vendor_actors.py  코어 동기화(3개 패치만 적용, 앵커 불일치 시 실패)
 scripts/export_openapi.py, scripts/smoke.sh
-tests/               59개, 전부 오프라인(MockTransport)
+tests/               60개, 전부 오프라인(MockTransport)
 ```
 
 ## 실행

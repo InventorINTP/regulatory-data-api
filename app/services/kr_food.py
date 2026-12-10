@@ -122,12 +122,17 @@ def _normalise_recall(row: dict) -> dict:
         "business_phone": _clean(row.get("regstr_telno")),
         "licence_no": _clean(row.get("bsn_lcns_ledgno")),
         "recall_ordered_on": _iso_date(row.get("rtrvl_cmmnddtm")),
-        "published_on": _iso_date(row.get("hmpgpblict_prcsdtm")),
+        "published_on": (_iso_date(row.get("hmpgpblict_prcsdtm"))
+                         or _iso_date(row.get("rtrvl_cmmnddtm"))
+                         or _iso_date(row.get("cret_dtm"))),
         "recorded_at": _iso_datetime(row.get("cret_dtm")),
     }
 
 
 def _normalise_test_failure(row: dict) -> dict:
+    # This dataset only fills cret_dtm on most rows; the publication field is usually
+    # blank, so published_on falls back to it rather than being absent.
+    published = _iso_date(row.get("hmpgpblict_prcsdtm")) or _iso_date(row.get("cret_dtm"))
     return {
         "record_id": row.get("rtrvldsuse_seq"),
         "product_name": _clean(row.get("prdtnm")),
@@ -146,7 +151,7 @@ def _normalise_test_failure(row: dict) -> dict:
         "country_of_origin": _clean(row.get("manufac_country_name")),
         "business_address": _join(row.get("addr"), row.get("addr_dtl")),
         "institution_phone": _clean(row.get("tel_no")),
-        "published_on": _iso_date(row.get("hmpgpblict_prcsdtm")),
+        "published_on": published,
         "recorded_at": _iso_datetime(row.get("cret_dtm")),
     }
 
