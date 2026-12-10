@@ -17,7 +17,7 @@ services:
       - key: OPENFDA_API_KEY
         sync: false
       - key: SEC_USER_AGENT_EMAIL
-        value: data-ops@yourdomain.com
+        value: myyoon4@gmail.com
       - key: APP_ENV
         value: production
       - key: MAX_MFDS_PRODUCTS
