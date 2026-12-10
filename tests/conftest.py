@@ -153,6 +153,12 @@ KR_TEST_FAILURES = [
      "offense_detail": "", "instt_nm": "", "brcdno": "", "frmlcunit": "", "distbtmlmt": "",
      "manufac_country_name": "", "addr": "", "addr_dtl": "", "tel_no": "",
      "hmpgpblict_prcsdtm": "2024-01-05", "cret_dtm": "2024-01-05"},
+    {"rtrvldsuse_seq": "3000200001", "prdtnm": "도라지환", "bsshnm": "한방식품",
+     "prdlst_cd_nm": "가공식품", "prdt_type_nm": "", "l_type": "", "r_type": "",
+     "test_itmnm": "세균수", "stdr_stnd": "100 이하", "testanals_rslt": "320",
+     "offense_detail": "", "instt_nm": "", "brcdno": "", "frmlcunit": "", "distbtmlmt": "",
+     "manufac_country_name": "", "addr": "", "addr_dtl": "", "tel_no": "",
+     "hmpgpblict_prcsdtm": "", "cret_dtm": "2023.11.02"},
 ]
 
 KR_ENFORCEMENT = [
