@@ -97,3 +97,21 @@ curl -sS -X POST https://regulatory-data-api.p.rapidapi.com/v1/mfds/compliance-c
   응답 원본 `verification/render-*.json`.
 - RapidAPI: `rapidapi-openapi.json`에 3개 경로 추가. Studio → Hub Listing → Definitions → CI/CD에서
   업로드했으나 **RapidAPI 쪽 provisioning job이 504/중복 작업 오류로 완료되지 않음**(아래 참조).
+
+### 8.1 RapidAPI — 막힌 지점 (2026-12-11 02:30~03:00 KST)
+
+`rapidapi-openapi.json`(6개 경로)을 Studio → Hub Listing → Definitions → CI/CD 에 업로드해 Save 세 번 시도:
+
+1. 1차: `Response not successful: Received status code 504`
+2. 2차·3차: `There is already a provisioning job running for apiVersionID apiversion_027f0afd-… Try again later.`
+3. **진단**: 새 버전을 만들어(1.2.0) **이전에 정상 등록됐던 3개짜리 스펙**(`git show 870b398:rapidapi-openapi.json`)을
+   Import OpenAPI로 넣어도 결과가 같다 — 버전은 생기지만 endpoints가 `No Data`, 가져오기 UI는 `Loading...`에서 멈춘다.
+   → 우리 스펙 문제가 아니라 **RapidAPI 쪽 OpenAPI import/provisioning이 현재 실패**하는 상태.
+4. 부수 효과: 빈 Draft 버전 두 개가 생겼다(1.1.0 `apiversion_e3b989f0…`, 1.2.0 `apiversion_a89d79fb…`).
+   Studio → Definitions → Manage Versions 에서 지우면 된다. Active 1.0.0은 그대로이고 공개 Hub도 정상.
+5. **현재 상태**: RapidAPI 경유로는 새 3개 경로가 아직 정의되지 않아 호출 불가(프록시는 정의된 경로만 통과).
+   오리진(`regulatory-data-api.onrender.com`)은 6개 모두 정상.
+
+재시도 순서 (RapidAPI가 복구된 뒤):
+Studio → Hub Listing → Definitions → CI/CD → Import OpenAPI → `rapidapi-openapi.json` → Save →
+Endpoints 탭에 6개(+ v1 그룹) 확인 → General 탭 README에 `/v1/kr/food/*` 3줄 추가.
