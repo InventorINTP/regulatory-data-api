@@ -1,0 +1,181 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Regulatory Data API",
+    "version": "1.0.0",
+    "description": "Public regulatory and market data, as clean JSON. Korea MFDS cosmetic-ingredient screening, openFDA aesthetic-device radar (510(k), PMA, MAUDE, recalls) and SEC EDGAR filings (Form D, company filings, XBRL). No scraping, predictable latency, responses carry meta.units for usage metering."
+  },
+  "servers": [
+    { "url": "https://regulatory-data-api.onrender.com" }
+  ],
+  "paths": {
+    "/v1/mfds/compliance-check": {
+      "post": {
+        "summary": "MFDS ingredient compliance check",
+        "description": "Screens a cosmetic ingredient list (INCI) against Korea MFDS Annex 1 (banned) and Annex 2 (restricted) and returns a per-ingredient verdict with the MFDS rule and any concentration limit. Offline and deterministic: no upstream call, answers in milliseconds. Single product (inciText) or a batch (products, up to 200 per call).",
+        "operationId": "mfdsComplianceCheck",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "inciText": { "type": "string", "description": "Single product: whole INCI text, comma separated" },
+                  "productName": { "type": "string", "description": "Single product: name for the result row" },
+                  "ingredients": { "type": "array", "items": { "type": "string" }, "description": "Single product: ingredient list as an array instead of text" },
+                  "products": { "type": "array", "items": { "type": "object" }, "description": "Batch of products (max 200), each with inciText or ingredients" },
+                  "includeIngredientList": { "type": "boolean", "default": true }
+                },
+                "example": {
+                  "inciText": "Water, Glycerin, Phenoxyethanol, Hydroquinone",
+                  "productName": "Sample serum",
+                  "includeIngredientList": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Per-product verdicts",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "tool": "mfds.compliance_check",
+                  "data": {
+                    "report": { "products_checked": 1, "verdict_counts": { "restricted": 1 }, "table_coverage": { "prohibited_annex1": 1077, "restricted_annex2": 248, "allergens": 26 } },
+                    "results": [
+                      {
+                        "product_name": "Sample serum",
+                        "verdict": "restricted",
+                        "ingredients_count": 4,
+                        "matched_count": 1,
+                        "restricted_ingredients": [
+                          { "ingredient": "Phenoxyethanol", "name_ko": "페녹시에탄올", "type": "restricted", "section": "보존제 성분", "limit": "1.0%", "cas": ["122-99-6"], "reference": "MFDS 고시 제2025-63호 별표 2" }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Missing API key" },
+          "403": { "description": "Invalid API key" }
+        }
+      }
+    },
+    "/v1/fda/aesthetic-radar": {
+      "post": {
+        "summary": "openFDA aesthetic-device radar",
+        "description": "Watches FDA 510(k) clearances, PMA approvals, MAUDE adverse events and recalls for aesthetic devices (fillers, skin boosters, lasers, RF/HIFU) and returns normalised rows with signal flags. Live openFDA data, refreshed on every call.",
+        "operationId": "fdaAestheticRadar",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": { "type": "string", "enum": ["aesthetic_radar", "new_510k_clearances", "maude_events", "recalls"], "default": "aesthetic_radar" },
+                  "aestheticPresets": { "type": "array", "items": { "type": "string" }, "description": "dermal_fillers, skin_boosters_injectors, laser_devices, rf_devices, hifu_ultrasound" },
+                  "keywords": { "type": "array", "items": { "type": "string" }, "description": "Device-name keywords, one watch each" },
+                  "productCodes": { "type": "array", "items": { "type": "string" }, "description": "FDA product codes, e.g. GEX, LMH" },
+                  "manufacturers": { "type": "array", "items": { "type": "string" } },
+                  "daysBack": { "type": "integer", "default": 90 },
+                  "maxItems": { "type": "integer", "default": 50 },
+                  "includeNarratives": { "type": "boolean", "default": false }
+                },
+                "example": {
+                  "mode": "new_510k_clearances",
+                  "keywords": ["intense pulsed light"],
+                  "daysBack": 90,
+                  "maxItems": 5
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Normalised clearance / event / recall rows",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "tool": "fda.aesthetic_radar",
+                  "data": {
+                    "report": { "mode": "new_510k_clearances", "rows_returned": 2, "window_days": 90 },
+                    "results": [
+                      { "source": "510k", "date": "2026-11-18", "applicant": "Example Medical Inc.", "device_name": "Intense pulsed light system", "decision_code": "SESE", "product_code": "GEX", "signal": "NORMAL" }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Missing API key" },
+          "403": { "description": "Invalid API key" },
+          "502": { "description": "Upstream (openFDA) error" }
+        }
+      }
+    },
+    "/v1/sec/edgar": {
+      "post": {
+        "summary": "SEC EDGAR filings and Form D deals",
+        "description": "Form D private placements, company filings (10-K, 8-K, S-1...) and XBRL financial metrics straight from SEC EDGAR, normalised into rows with deal size, industry and filing links. Live SEC data.",
+        "operationId": "secEdgar",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "mode": { "type": "string", "enum": ["form_d_deals", "company_filings", "xbrl_metrics"], "default": "form_d_deals" },
+                  "query": { "type": "string", "description": "Keyword, industry or company name" },
+                  "cikOrTicker": { "type": "string", "description": "e.g. 320193 or AAPL" },
+                  "forms": { "type": "array", "items": { "type": "string" }, "description": "EDGAR form types" },
+                  "sinceDate": { "type": "string", "description": "YYYY-MM-DD (default: last 7 days)" },
+                  "maxItems": { "type": "integer", "default": 50 },
+                  "enrichXbrl": { "type": "boolean", "default": false }
+                },
+                "example": {
+                  "mode": "company_filings",
+                  "cikOrTicker": "AAPL",
+                  "forms": ["10-K"],
+                  "sinceDate": "2025-01-01",
+                  "maxItems": 5
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Normalised filing rows",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "tool": "sec.edgar",
+                  "data": {
+                    "report": { "mode": "company_filings", "rows_returned": 1 },
+                    "results": [
+                      { "form": "10-K", "filed": "2025-10-31", "company": "Apple Inc.", "cik": "0000320193", "url": "https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm" }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Missing API key" },
+          "403": { "description": "Invalid API key" },
+          "502": { "description": "Upstream (SEC) error" }
+        }
+      }
+    }
+  }
+}
