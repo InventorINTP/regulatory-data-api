@@ -1,0 +1,942 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Regulatory Data API",
+    "summary": "Korea MFDS ingredient checks, FDA aesthetic-device radar and SEC Form D, as an API.",
+    "description": "\nPublic-data tools for regulatory and market intelligence, wrapped so an agent or a\nscript can call them without writing a scraper.\n\n* `POST /v1/mfds/compliance-check` — Korea MFDS cosmetic ingredient screening (offline, deterministic)\n* `POST /v1/fda/aesthetic-radar` — openFDA 510(k) / PMA / MAUDE / recalls for aesthetic devices\n* `POST /v1/sec/edgar` — SEC EDGAR Form D, company filings and XBRL metrics\n* `POST /mcp` — the same tools over MCP (JSON-RPC 2.0)\n\n**Auth**: every data endpoint needs `X-API-Key: <key>` (or `Authorization: Bearer <key>`).\n`/healthz`, `/` and `/openapi.json` are open so a gateway can probe the service.\n\n**Limits**: `MAX_MFDS_PRODUCTS`, `MAX_FDA_ITEMS`, `MAX_SEC_ITEMS` cap one request so it stays\ninside a predictable upstream budget. Responses carry `meta.units` for usage-based billing.\n",
+    "contact": {
+      "name": "Regulatory Data API"
+    },
+    "license": {
+      "name": "Commercial API - data sources are public (MFDS, openFDA, SEC)"
+    },
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Service card",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Liveness / readiness",
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/actors": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Tool catalogue with JSON Schemas",
+        "operationId": "list_actors_v1_actors_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/meta/mfds-table": {
+      "get": {
+        "tags": [
+          "meta"
+        ],
+        "summary": "Rule table provenance and coverage",
+        "operationId": "mfds_table_info_v1_meta_mfds_table_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/mfds/compliance-check": {
+      "post": {
+        "tags": [
+          "mfds"
+        ],
+        "summary": "Screen ingredient lists against MFDS Annex 1 & 2",
+        "operationId": "mfds_compliance_check_v1_mfds_compliance_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MfdsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/fda/aesthetic-radar": {
+      "post": {
+        "tags": [
+          "fda"
+        ],
+        "summary": "Aesthetic device clearances, MAUDE events and recalls",
+        "operationId": "fda_aesthetic_radar_v1_fda_aesthetic_radar_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FdaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/v1/sec/edgar": {
+      "post": {
+        "tags": [
+          "sec"
+        ],
+        "summary": "Form D deals, company filings and XBRL metrics",
+        "operationId": "sec_edgar_v1_sec_edgar_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SecRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Envelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/mcp": {
+      "get": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "Mcp Sse",
+        "operationId": "mcp_sse_mcp_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "Mcp Post",
+        "operationId": "mcp_post_mcp_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/mcp/messages": {
+      "post": {
+        "tags": [
+          "mcp"
+        ],
+        "summary": "Mcp Messages",
+        "operationId": "mcp_messages_mcp_messages_post",
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Envelope": {
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "title": "Ok",
+            "default": true
+          },
+          "tool": {
+            "type": "string",
+            "title": "Tool"
+          },
+          "data": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          }
+        },
+        "type": "object",
+        "required": [
+          "tool",
+          "data",
+          "meta"
+        ],
+        "title": "Envelope"
+      },
+      "FdaRequest": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "aesthetic_radar",
+              "maude_adverse_events",
+              "new_510k_clearances",
+              "device_recalls"
+            ],
+            "title": "Mode",
+            "description": "aesthetic_radar merges clearances, MAUDE and recalls",
+            "default": "aesthetic_radar"
+          },
+          "aestheticPresets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Aestheticpresets",
+            "description": "dermal_fillers, skin_boosters_injectors, laser_devices, rf_devices, hifu_ultrasound, body_contouring, hair_removal, general_plastic_surgery_all"
+          },
+          "keywords": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Keywords",
+            "description": "Device-name keywords, one watch each"
+          },
+          "productCodes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Productcodes",
+            "description": "FDA product codes, e.g. GEX, LMH"
+          },
+          "manufacturers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Manufacturers",
+            "description": "Applicant / manufacturer names"
+          },
+          "advisoryCommittees": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Advisorycommittees",
+            "description": "Panel codes, e.g. SU"
+          },
+          "daysBack": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 3650.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Daysback"
+          },
+          "startDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Startdate",
+            "description": "YYYY-MM-DD"
+          },
+          "endDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enddate",
+            "description": "YYYY-MM-DD"
+          },
+          "maxItems": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 1000.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxitems"
+          },
+          "includePma": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Includepma"
+          },
+          "maudeOutput": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "aggregated",
+                  "events"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maudeoutput",
+            "description": "aggregated = one row per watch/brand, events = one row per report"
+          },
+          "maudeGroupBy": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "query",
+                  "brand",
+                  "manufacturer",
+                  "product_code"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maudegroupby"
+          },
+          "maxGroups": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 50.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxgroups"
+          },
+          "includeNarratives": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Includenarratives"
+          },
+          "onlySignals": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Onlysignals",
+            "description": "Drop rows whose signal is NORMAL"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "FdaRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Meta": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "elapsed_ms": {
+            "type": "number",
+            "title": "Elapsed Ms"
+          },
+          "units": {
+            "type": "integer",
+            "title": "Units"
+          },
+          "units_label": {
+            "type": "string",
+            "title": "Units Label"
+          },
+          "tool": {
+            "type": "string",
+            "title": "Tool"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "elapsed_ms",
+          "units",
+          "units_label",
+          "tool",
+          "version"
+        ],
+        "title": "Meta"
+      },
+      "MfdsRequest": {
+        "properties": {
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/ProductIn"
+            },
+            "type": "array",
+            "title": "Products",
+            "description": "Batch of products to screen"
+          },
+          "inciText": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Incitext",
+            "description": "Single product: whole INCI text"
+          },
+          "ingredients": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ingredients",
+            "description": "Single product: ingredient list"
+          },
+          "productName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Productname",
+            "description": "Single product: name for the row"
+          },
+          "includeIngredientList": {
+            "type": "boolean",
+            "title": "Includeingredientlist",
+            "description": "Echo the normalised ingredient list into each result row",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "MfdsRequest"
+      },
+      "ProductIn": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "Product name as you want it in the report"
+          },
+          "brand": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Brand"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id",
+            "description": "Your own reference / SKU"
+          },
+          "inci": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Inci",
+            "description": "Ingredient list: one comma/newline separated string, or an array of names (Korean ingredient names are also accepted)"
+          },
+          "ingredients": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ingredients"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ProductIn"
+      },
+      "SecRequest": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "form_d_deals",
+              "company_filings",
+              "xbrl_financials"
+            ],
+            "title": "Mode",
+            "description": "Form D private placements, company filings, or XBRL metrics",
+            "default": "form_d_deals"
+          },
+          "query": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Query",
+            "description": "Keyword, industry or company name"
+          },
+          "cikOrTicker": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cikorticker",
+            "description": "e.g. 320193 or AAPL"
+          },
+          "forms": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Forms",
+            "description": "EDGAR form types"
+          },
+          "sinceDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sincedate",
+            "description": "YYYY-MM-DD (default: last 7 days)"
+          },
+          "maxItems": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2000.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maxitems"
+          },
+          "enrichXbrl": {
+            "type": "boolean",
+            "title": "Enrichxbrl",
+            "description": "Also fetch submissions + XBRL per CIK",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "SecRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "type": "apiKey",
+        "description": "Issued API key",
+        "in": "header",
+        "name": "X-API-Key"
+      },
+      "HTTPBearer": {
+        "type": "http",
+        "description": "Same key as a Bearer token",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "meta",
+      "description": "Health, tool catalogue, rule-table information"
+    },
+    {
+      "name": "mfds",
+      "description": "Korea MFDS cosmetic ingredient compliance (offline)"
+    },
+    {
+      "name": "fda",
+      "description": "openFDA aesthetic device radar (live)"
+    },
+    {
+      "name": "sec",
+      "description": "SEC EDGAR Form D / filings / XBRL (live)"
+    },
+    {
+      "name": "mcp",
+      "description": "MCP JSON-RPC + SSE transport"
+    }
+  ]
+}
