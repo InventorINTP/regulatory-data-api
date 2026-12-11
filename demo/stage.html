@@ -66,7 +66,7 @@
 
   /* ---------- popup window ---------- */
   #popWrap {
-    position:absolute; width:400px; border-radius:12px; overflow:hidden; background:#fff;
+    position:absolute; width:424px; border-radius:12px; overflow:hidden; background:#fff;
     box-shadow:0 22px 50px rgba(15,60,60,.24), 0 2px 8px rgba(15,60,60,.10);
     border:1px solid rgba(15,118,110,.14);
   }
@@ -75,7 +75,7 @@
   #popWrap .ext-ico:after { content:""; position:absolute; left:4px; top:4.5px; width:8px; height:4px; border-left:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(-45deg); }
   #popWrap .chrome-hint b { font-size:11.5px; color:#4b5763; font-weight:600; }
   #popWrap .pin { margin-left:auto; font-size:11px; color:#98a3ac; }
-  #pop { display:block; width:400px; border:0; }
+  #pop { display:block; width:424px; border:0; }
 
   /* ---------- on-page panel replica (matches content.js) ---------- */
   .kbis-panel { position:absolute; width:380px; max-height:640px; overflow:auto; background:#fff; color:#1f2933; border-radius:12px; box-shadow:0 12px 34px rgba(15,50,55,.28); font:13px/1.45 system-ui,sans-serif; }
@@ -202,12 +202,12 @@
     document.getElementById('panelBody').appendChild(KBIS.renderReport(document, model));
     window.__panel = panel;
   } else {
-    pageCard.style.cssText += 'left:55px;top:28px;width:730px;height:744px;';
+    pageCard.style.cssText += 'left:40px;top:28px;width:736px;height:744px;';
     pageCard.style.paddingBottom = '0';
-    popWrap.style.left = '825px';
-    popWrap.style.top = '96px';
+    popWrap.style.left = '816px';
+    popWrap.style.top = '88px';
     var pop = document.getElementById('pop');
-    pop.style.height = '596px';
+    pop.style.height = '600px';
     pop.src = 'popup-demo.html';
     panel.hidden = true;
   }
