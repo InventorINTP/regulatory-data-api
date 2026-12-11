@@ -1,0 +1,35 @@
+{
+ "ok": true,
+ "tool": "kr.food_test_failures",
+ "data": {
+  "dataset": "test_failures",
+  "dataset_label": "검사부적합(국내) (domestic inspection failures)",
+  "source": {
+   "publisher": "Ministry of Food and Drug Safety (식품의약품안전처)",
+   "portal": "식품안전나라 (Food Safety Korea)",
+   "page": "https://www.foodsafetykorea.go.kr/portal/fooddanger/testUnfitDom.do?menu_no=2710&menu_grp=MENU_NEW02",
+   "note": "Public enforcement listing, read from the portal's own JSON endpoint. No key or account is required. Values stay in Korean exactly as published; field names are English."
+  },
+  "query": {
+   "text": null,
+   "field": null
+  },
+  "paging": {
+   "page": 99,
+   "pageSize": 50,
+   "total": 467,
+   "returned": 0,
+   "scannedPages": 1,
+   "since": null
+  },
+  "items": []
+ },
+ "meta": {
+  "request_id": "6996eb0f70064ffd",
+  "elapsed_ms": 955.0,
+  "units": 0,
+  "units_label": "records",
+  "tool": "kr.food_test_failures",
+  "version": "1.0.0"
+ }
+}

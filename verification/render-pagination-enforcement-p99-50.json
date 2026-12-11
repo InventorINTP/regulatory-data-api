@@ -1,0 +1,35 @@
+{
+ "ok": true,
+ "tool": "kr.food_enforcement",
+ "data": {
+  "dataset": "enforcement",
+  "dataset_label": "행정처분 (administrative measures against food businesses)",
+  "source": {
+   "publisher": "Ministry of Food and Drug Safety (식품의약품안전처)",
+   "portal": "식품안전나라 (Food Safety Korea)",
+   "page": "https://www.foodsafetykorea.go.kr/portal/fooddanger/administMeasureList.do?menu_no=2714&menu_grp=MENU_NEW02",
+   "note": "Public enforcement listing, read from the portal's own JSON endpoint. No key or account is required. Values stay in Korean exactly as published; field names are English."
+  },
+  "query": {
+   "text": null,
+   "field": null
+  },
+  "paging": {
+   "page": 99,
+   "pageSize": 50,
+   "total": 84,
+   "returned": 0,
+   "scannedPages": 2,
+   "since": null
+  },
+  "items": []
+ },
+ "meta": {
+  "request_id": "a2d63a0af6fc4e8d",
+  "elapsed_ms": 3422.2,
+  "units": 0,
+  "units_label": "records",
+  "tool": "kr.food_enforcement",
+  "version": "1.0.0"
+ }
+}

@@ -1,0 +1,342 @@
+{
+ "ok": true,
+ "tool": "kr.food_enforcement",
+ "data": {
+  "dataset": "enforcement",
+  "dataset_label": "행정처분 (administrative measures against food businesses)",
+  "source": {
+   "publisher": "Ministry of Food and Drug Safety (식품의약품안전처)",
+   "portal": "식품안전나라 (Food Safety Korea)",
+   "page": "https://www.foodsafetykorea.go.kr/portal/fooddanger/administMeasureList.do?menu_no=2714&menu_grp=MENU_NEW02",
+   "note": "Public enforcement listing, read from the portal's own JSON endpoint. No key or account is required. Values stay in Korean exactly as published; field names are English."
+  },
+  "query": {
+   "text": null,
+   "field": null
+  },
+  "paging": {
+   "page": 2,
+   "pageSize": 50,
+   "total": 84,
+   "returned": 34,
+   "scannedPages": 1,
+   "since": null
+  },
+  "items": [
+   {
+    "record_id": "4692459",
+    "company": "(주)개성상인",
+    "representative": "김**",
+    "measure": "영업허가 취소",
+    "measure_date": "2025-11-21",
+    "law": "건강기능식품에 관한 법률 위반",
+    "violation": "상기 당사자는 해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경허가를 받지 아니한 사실이 있음"
+   },
+   {
+    "record_id": "4692812",
+    "company": "(주)푸드야식품",
+    "representative": "장**",
+    "measure": "영업등록 취소와 해당 제품 폐기",
+    "measure_date": "2025-11-01",
+    "law": "식품 등의 표시·광고에 관한 법률 위반",
+    "violation": "수입식품 ‘FROZEN ROAST MARINATED(냉동 로스트 마리네이드 토마토), FRIDE GARLIC CRUSH(갈릭 크러쉬)’ 제품의 소비기한을 변조(연장)한 사실이 있음. , ① 소비기한이 경과된 수입식품 ‘FROZEN ROAST MARINATED(냉동 로스트 마리네이드 토마토)’을 판매하고, 영업장에 보관한 사실이 있음. ② 소비기한이 경과된 수입식품 ‘FRIDE GARLIC CRUSH(갈릭 크러쉬)’ 을 판매 한 사실이 있음."
+   },
+   {
+    "record_id": "4683028",
+    "company": "패스트트랙",
+    "representative": "전**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-09-22",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "상기 영업자는 해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4683029",
+    "company": "위드겟",
+    "representative": "송**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-09-22",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "상기 영업자는 해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4682768",
+    "company": "티엔에스대행(T&S대행)",
+    "representative": "김**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-09-11",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "상기 영업자는 해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4668473",
+    "company": "팜팩토리",
+    "representative": "배**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-06-13",
+    "law": "식품 등의 표시·광고에 관한 법률 위반",
+    "violation": "상기 영업자는 수입식품(제품명: 파미고 포마스 올리브 오일)을 수입하여 판매하면서 소비기한을 변조한 제품을 판매한 사실이 있음"
+   },
+   {
+    "record_id": "4665182",
+    "company": "엠플러스",
+    "representative": "이**",
+    "measure": "영업소 폐쇄",
+    "measure_date": "2025-06-06",
+    "law": "위생용품 관리법 위반",
+    "violation": "상기 당사자는 해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경신고를 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4665181",
+    "company": "에메랄드리퍼블릭",
+    "representative": "김**",
+    "measure": "영업소 폐쇄",
+    "measure_date": "2025-06-06",
+    "law": "위생용품 관리법 위반",
+    "violation": "상기 당사자는 해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경신고를 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4665187",
+    "company": "주식회사 글로벌 소싱 네트워크",
+    "representative": "L*************",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-06-06",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "상기 당사자는 해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4665183",
+    "company": "애릭스코리아 주식회사",
+    "representative": "제*****",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-06-06",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "상기 당사자는 해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4666365",
+    "company": "공빙우리술주식회사",
+    "representative": "차**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-05-30",
+    "law": "식품위생법 위반",
+    "violation": "영업등록 소재지를 점검한 결과, 다른 업체가 영업을 하고 있으며 식품제조가공업(주류) 영업시설은 전부 철거되어 있음"
+   },
+   {
+    "record_id": "4665597",
+    "company": "초련콩나물영농조합법인",
+    "representative": "김**",
+    "measure": "영업허가 등록취소",
+    "measure_date": "2025-05-30",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "등록사항의 변경등록을 하지 않고 등록된 소재지에 영업시설의 전부를 철거함"
+   },
+   {
+    "record_id": "4663741",
+    "company": "이동맥주주식회사",
+    "representative": "김**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-05-30",
+    "law": "식품위생법 위반",
+    "violation": "상기 당사자는 해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4663740",
+    "company": "베탁스",
+    "representative": "염**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-05-20",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "상기 영업자는 영업정지 기간(2024. 11. 18. ~ 2025. 2. 15.) 중인 2024. 11. 18. ~ 2025. 2. 14.까지 인터넷 판매사이트를 통해 수입식품등을 불특정 소비자에게 구매대행 한 사실이 있음"
+   },
+   {
+    "record_id": "4649026",
+    "company": "주식회사오성종합무역",
+    "representative": "장**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-04-29",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "영업등록 소재지에 해당 영업시설에 일체 없음에도, 소재지 변경등록을 하지 않은 사실이 있음."
+   },
+   {
+    "record_id": "4649027",
+    "company": "주식회사 에이티파마바이오",
+    "representative": "정**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-04-29",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "영업등록 소재지에 해당 영업시설이 일체 없음에도, 소재지 변경등록을 하지 않은 사실이 있음."
+   },
+   {
+    "record_id": "4660837",
+    "company": "(주)생생무역",
+    "representative": "조**",
+    "measure": "영업허가 등록취소",
+    "measure_date": "2025-04-25",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "등록사항의 변경등록을 하지 않고 등록된 소재지에 영업시설의 전부를 철거함."
+   },
+   {
+    "record_id": "4652250",
+    "company": "주식회사브라이트",
+    "representative": "채**",
+    "measure": "영업허가 등록취소",
+    "measure_date": "2025-03-31",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "등록사항의 변경등록을 하지 않고 등록된 소재지에 영업시설의 전부를 철거함"
+   },
+   {
+    "record_id": "4655527",
+    "company": "(주)아사히바이오",
+    "representative": "손**",
+    "measure": "(수입식품등 인터넷구매대행업) 영업등록 취소",
+    "measure_date": "2025-03-17",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "상기 영업자는 해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4653399",
+    "company": "천지유통",
+    "representative": "천**",
+    "measure": "영업등록취소",
+    "measure_date": "2025-03-07",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "수입식품등 수입·판매업 관련 영업 시설의 전부를 철거한 사실이 있음"
+   },
+   {
+    "record_id": "4653400",
+    "company": "(주)지엠에스",
+    "representative": "오**",
+    "measure": "영업등록취소",
+    "measure_date": "2025-03-07",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "수입식품등 수입·판매업 관련 영업 시설의 전부를 철거한 사실이 있음."
+   },
+   {
+    "record_id": "4650329",
+    "company": "삼우기계",
+    "representative": "정**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-02-28",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4650327",
+    "company": "광릉도가",
+    "representative": "채**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-02-28",
+    "law": "식품위생법 위반",
+    "violation": "영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4650328",
+    "company": "에일크루브루잉(주)",
+    "representative": "이**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-02-28",
+    "law": "식품위생법 위반",
+    "violation": "해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4650334",
+    "company": "지랜드영농조합법인",
+    "representative": "권**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-02-28",
+    "law": "식품위생법 위반",
+    "violation": "해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4650330",
+    "company": "알파인리서치(주)",
+    "representative": "강**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-02-28",
+    "law": "수입식품안전관리 특별법 위반",
+    "violation": "해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4650331",
+    "company": "(주)더쎄를라잇브루잉(가산지점)",
+    "representative": "전**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-02-28",
+    "law": "식품위생법 위반",
+    "violation": "해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4650332",
+    "company": "(주)브루독바코리아",
+    "representative": "양**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-02-28",
+    "law": "식품위생법 위반",
+    "violation": "해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4650333",
+    "company": "(주)카페인신현리 탭앤그릴",
+    "representative": "김**",
+    "measure": "영업등록 취소",
+    "measure_date": "2025-02-28",
+    "law": "식품위생법 위반",
+    "violation": "해당 영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   },
+   {
+    "record_id": "4652758",
+    "company": "(주)트루맨엠앤엘",
+    "representative": "권**",
+    "measure": "영업소 폐쇄",
+    "measure_date": "2025-02-24",
+    "law": "위생용품 관리법 위반",
+    "violation": "신고한 소재지에 위생용품 수입업 관련 영업시설의 전부를 철거한 사실이 있음."
+   },
+   {
+    "record_id": "4652986",
+    "company": "제이에스와이 엔터프라이즈",
+    "representative": "최**",
+    "measure": "영업소 폐쇄",
+    "measure_date": "2025-02-24",
+    "law": "위생용품 관리법 위반",
+    "violation": "소재지에 위생용품 수입업 관련 영업시설의 전부를 철거한 사실이 있음"
+   },
+   {
+    "record_id": "4649623",
+    "company": "호주숍",
+    "representative": "황**",
+    "measure": "(수입식품등 인터넷구매대행업) 영업등록 취소",
+    "measure_date": "2025-01-31",
+    "law": "식품 등의 표시·광고에 관한 법률 위반",
+    "violation": "상기 영업자는 영업정지 기간(2024. 10. 17. ~ 2024. 10. 31.) 동안 인터넷 판매사이트를 통해 수입식품을 소비자에게 총 3회에 걸쳐 구매대행하여 판매한 사실이 있음"
+   },
+   {
+    "record_id": "4649888",
+    "company": "와이저리빙",
+    "representative": "D*******************",
+    "measure": "(수입식품등 인터넷구매대행업) 영업등록 취소",
+    "measure_date": "2025-01-31",
+    "law": "식품 등의 표시·광고에 관한 법률 위반",
+    "violation": "① 상기 영업자는 2023년 6월 23일부터 2024년 2월 19일까지 ‘벨리타FFF 1개월’ 등 11개 제품을 수입신고 하지 아니하고 소비자에게 총 825개(구매대행 금액: 113,202,950원)을 구매대행한 사실이 있음 ② 상기 영업자는 영업정지 기간(2023. 6. 23. ~ 2023. 7. 10.) 동안 인터넷 판매사이트를 통해 수입식품(제품명: 벨리타FFF 1개월 등 총 7개 제품)을 소비자에게 총 85회에 걸쳐 구매대행하여 판매한 사실이 있음"
+   },
+   {
+    "record_id": "4644115",
+    "company": "에이앤씨브루잉",
+    "representative": "윤*",
+    "measure": "영업등록 취소",
+    "measure_date": "2024-12-26",
+    "law": "식품위생법 위반",
+    "violation": "영업소 소재지의 관련 영업시설을 전부 철거하고, 변경등록을 하지 않은 사실이 있음"
+   }
+  ]
+ },
+ "meta": {
+  "request_id": "886dc5ccf3bc4caa",
+  "elapsed_ms": 2321.9,
+  "units": 34,
+  "units_label": "records",
+  "tool": "kr.food_enforcement",
+  "version": "1.0.0"
+ }
+}

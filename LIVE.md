@@ -127,3 +127,31 @@ curl -sS -X POST https://regulatory-data-api.p.rapidapi.com/v1/mfds/compliance-c
 - General 탭 Short/Long Description에 식약처 식품안전 데이터 추가(2026-12-11 09:0x 저장).
 - 남은 정리(선택): Studio → Definitions → Manage Versions 의 빈 Draft 1.1.0·1.2.0 삭제.
   Studio Endpoints 탭은 여전히 `No Data`로 보이지만 이는 해당 화면(iframe) 렌더링 문제이며 실제 정의·프록시는 정상.
+
+## 9. 2026-12-11 추가 — `page > 1` 빈 배열 수정 (커밋 `77e2abe`)
+
+`gtm-live/API-ISSUE-pagination.md`에서 발견된 버그. 원인은 포털의 `start_idx`가 **행 오프셋이 아니라
+1부터 세는 페이지 번호**라는 점입니다(포털 자체 페이저가 클릭한 페이지 번호를 넣음). 우리 코드는
+`(page-1)*pageSize+1`을 보내 `page=2, pageSize=50`이 "51페이지"가 되어 recalls·test-failures가 빈 배열이었습니다.
+
+- 수정: `start_idx`에 페이지 번호 전달(단일 조회 `page`, `since` 스캔은 페이지 인덱스) / 데이터셋별 offset·window 구분 제거 /
+  행정처분은 범위 밖 페이지가 빈 배열이라 1페이지 1행 재조회로 `paging.total` 보정.
+  `since` 스캔이 1페이지에서 멈추던 문제도 함께 해소. 상세: `verification/live-kr-food-pagination-2026-12-11.md`.
+- 테스트: 포털 스텁을 실서버 의미로 교체 + 회귀 테스트 5개, `pytest -q` **65 passed**.
+- 배포: commit `77e2abe` push → Render API로 트리거(`dep-dcdlitdbedkc739k2vag`) → 2026-12-11 11:02 KST **live**.
+- 라이브 검증(오리진, `scripts/verify_pagination_live.py`, 응답 원본 `verification/render-pagination-*.json`):
+
+| 요청 | 결과 |
+|---|---|
+| `/healthz` | 200, `kr_items: 200`, version 1.0.0 |
+| recalls `page=2, pageSize=50` | **200, total 398, returned 50** (첫 3000236314) — page1과 ID 중복 0 |
+| recalls `page=2, pageSize=100` | 200, returned 100 |
+| recalls `page=3, pageSize=50` | 200, returned 50 (첫 3000232257) |
+| test-failures `page=2, pageSize=50` | **200, total 467, returned 50** (첫 3000237712) |
+| test-failures `page=3, pageSize=50` | 200, returned 50 |
+| enforcement `page=2, pageSize=50` | 200, total 84, returned 34 |
+| enforcement `page=99` / recalls `page=99` | 200, returned 0, total 유지(84 / 398) |
+| recalls `since=2026-01-01, pageSize=50` | 200, 200건, scannedPages 4 (수정 전 1) |
+| MCP `kr.food_recalls {page:2,pageSize:2}` | 200, returned 2 |
+
+- RapidAPI 정의(`rapidapi-openapi.json`)는 파라미터·경로 변경이 없어 재업로드 불필요(프록시는 같은 오리진을 호출).
