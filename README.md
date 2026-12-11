@@ -91,6 +91,10 @@ API_SECRET_KEY=dev-key-0123456789 APP_ENV=dev uvicorn app.main:app --reload
 공통 파라미터: `query` + `searchField`, `page` / `pageSize`(≤200), `since`(YYYY-MM-DD,
 최신순으로 훑다가 기준일을 지나면 멈춤), `includeRaw`.
 
+`page`는 포털의 `start_idx`와 1:1로 대응합니다. 포털은 `start_idx`를 **1부터 세는 페이지 번호**로 읽으므로
+(행 번호 오프셋이 아님) 페이지를 넘겨도 같은 행이 겹치지 않고, `since` 스캔도 페이지를 넘어 계속 진행합니다.
+자세한 실측과 수정 내역은 `verification/live-kr-food-pagination-2026-12-11.md`.
+
 **왜 공식 OpenAPI가 아닌가**: `openapi.foodsafetykorea.go.kr`는 인증키가 없으면 데이터를 주지 않고,
 공개된 `sample` 키는 **호출당 고정 5건**만 돌려줍니다(필터·페이징 무시). `apis.data.go.kr`의
 식약처·관세청·심평원 API는 모두 등록된 서비스키를 요구합니다(`SERVICE_KEY_IS_NOT_REGISTERED_ERROR`).
