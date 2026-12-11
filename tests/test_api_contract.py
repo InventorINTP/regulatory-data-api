@@ -54,7 +54,7 @@ def test_mfds_table_endpoint_reports_rule_provenance(client: TestClient):
     r = client.get("/v1/meta/mfds-table")
     body = r.json()
     assert r.status_code == 200
-    assert "제2025-63호" in body["data"]["regulatory_source"]
+    assert "제2026-19호" in body["data"]["regulatory_source"]
     assert body["data"]["coverage"]["prohibited_annex1"] >= 1000
 
 

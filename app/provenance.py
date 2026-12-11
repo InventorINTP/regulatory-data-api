@@ -63,8 +63,17 @@ def _annex_name_coverage() -> dict[str, dict[str, int]]:
     out: dict[str, dict[str, int]] = {}
     for key in ("prohibited", "restricted", "allergens"):
         rows = doc.get(key, [])
-        out[key] = {"total": len(rows), "english": sum(1 for r in rows if r.get("inci_en"))}
+        out[key] = {
+            "total": len(rows),
+            "english": sum(1 for r in rows if _has_english(r)),
+        }
     return out
+
+
+def _has_english(row: dict) -> bool:
+    if row.get("inci_en"):
+        return True
+    return any(isinstance(a, dict) and a.get("name") for a in row.get("inci_en_aliases") or [])
 
 
 def _notice_is_current(table_edition: str | None, key: str) -> bool:
@@ -136,16 +145,32 @@ def mfds_source_errors(rows: list[dict], table_edition: str | None) -> list[dict
             severity="warning", current_notice=cur["notice"], current_notice_url=cur["url"]))
 
     cov = _annex_name_coverage()
-    if cov["prohibited"]["english"] == 0:
+    total, english = cov["prohibited"]["total"], cov["prohibited"]["english"]
+    if english < total:
+        # Only a clean verdict is worth weakening: a product already flagged prohibited or
+        # restricted needs no reminder that the annex is only partly covered in English.
         affected = [i for i, r in enumerate(rows)
-                    if any(_LATIN.search(x or "") for x in r.get("unmatched_ingredients", []))]
+                    if r.get("verdict") == "no_restriction_found"
+                    and any(_LATIN.search(x or "") for x in r.get("unmatched_ingredients", []))]
         if affected:
-            errors.append(source_error(
-                src, "english_names_unavailable_annex1",
-                "Annex 1 (prohibited) is matched by Korean ingredient name only: it carries no "
-                "English INCI names in this table, so an English-only list can never return "
-                "'prohibited'. Send Korean names (or both) for a complete Annex 1 screen.",
-                severity="warning", affected_results=affected,
-                annex1_entries=cov["prohibited"]["total"], annex1_english_names=0))
+            if english == 0:
+                errors.append(source_error(
+                    src, "english_names_unavailable_annex1",
+                    "Annex 1 (prohibited) is matched by Korean ingredient name only: it carries no "
+                    "English INCI names in this table, so an English-only list can never return "
+                    "'prohibited'. Send Korean names (or both) for a complete Annex 1 screen.",
+                    severity="warning", affected_results=affected,
+                    annex1_entries=total, annex1_english_names=0))
+            else:
+                pct = round(100 * english / total, 1)
+                errors.append(source_error(
+                    src, "english_names_partial_annex1",
+                    f"Annex 1 (prohibited) carries an English name for {english} of its "
+                    f"{total} entries ({pct}%). The rest are drug substances and botanical "
+                    f"categories with no INCI name, so an unmatched English ingredient may "
+                    f"still be on Annex 1: send the Korean full-ingredient list (전성분) "
+                    f"as well for a complete screen.",
+                    severity="warning", affected_results=affected,
+                    annex1_entries=total, annex1_english_names=english))
 
     return errors

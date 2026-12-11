@@ -1,0 +1,6429 @@
+{
+ "_meta": {
+  "coverage": {
+   "prohibited": {
+    "rows": 1077,
+    "with_any_english": 635,
+    "with_inci": 304
+   },
+   "restricted": {
+    "rows": 248,
+    "with_any_english": 230,
+    "with_inci": 230
+   }
+  },
+  "generated": "2026-12-11",
+  "purpose": "English names attached to 식약처 별표 1/2 rows so an English INCI list can be screened. Joined on exact CAS only; no name is guessed from Korean spelling.",
+  "rules": [
+   "A row gets a name only when the CAS number is listed for that name by the source.",
+   "Rows whose Korean wording is conditional (peroxide value, an excluded salt) get none: an English name would flag a legal product.",
+   "A family wording ('X and its salts') may take several names, because every one of them is prohibited as well."
+  ],
+  "sources": {
+   "cosing_inci": "EU CosIng INCI glossary name (EU Search API, GROWTH_COSING), fetched 2026-12-11",
+   "eu_annex_ii": "EU Cosmetic Regulation 1223/2009 Annex II English wording, cleaned to a single-substance name (CosIng Annex II export)"
+  }
+ },
+ "prohibited": {
+  "P0001": [
+   {
+    "name": "Gallamine triethiodide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0002": [
+   {
+    "name": "Galantamine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0005": [
+   {
+    "name": "Guaifenesin",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0008": [
+   {
+    "name": "Glycyclamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0011": [
+   {
+    "name": "NAPHAZOLINE HCL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0012": [
+   {
+    "name": "Naphthalene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0013": [
+   {
+    "name": "1,7-NAPHTHALENEDIOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0014": [
+   {
+    "name": "2,3-NAPHTHALENEDIOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0015": [
+   {
+    "name": "2,7-NAPHTHALENEDIOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0016": [
+   {
+    "name": "2-NAPHTHOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0017": [
+   {
+    "name": "1-NAPHTHOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0018": [
+   {
+    "name": "3-(1-Naphthyl)-4-hydroxycoumarin",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0019": [
+   {
+    "name": "1-(1-Naphthylmethyl)quinolinium chloride",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0020": [
+   {
+    "name": "N -2-Naphthylaniline",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0023": [
+   {
+    "name": "LEAD ACETATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0027": [
+   {
+    "name": "Nonylphenol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0030": [
+   {
+    "name": "SOLVENT BLACK 5",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0031": [
+   {
+    "name": "Nickel",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "nickel powder",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0032": [
+   {
+    "name": "Nickel dihydroxide",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "nickel hydroxide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0033": [
+   {
+    "name": "Nickel dioxide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0034": [
+   {
+    "name": "bunsenite",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "Nickel monoxide",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "nickel oxide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0035": [
+   {
+    "name": "millerite",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "Nickel (II) sulfide",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "nickel sulfide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0036": [
+   {
+    "name": "Nickel sulphate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0037": [
+   {
+    "name": "]dihydroxy trinickel",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "basic nickel carbonate",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "Nickel carbonate",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "tetrahydroxytrinickel",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0040": [
+   {
+    "name": "2-Nitronaphthalene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0041": [
+   {
+    "name": "NITROMETHANE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0042": [
+   {
+    "name": "Nitrobenzene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0043": [
+   {
+    "name": "4-Nitrobiphenyl",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0044": [
+   {
+    "name": "4-Nitrosophenol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0045": [
+   {
+    "name": "3-NITRO-4-AMINOPHENOXYETHANOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0046": [
+   {
+    "name": "Nitrosodipropylamine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0048": [
+   {
+    "name": "2-Nitroanisole",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0049": [
+   {
+    "name": "5-Nitroacenaphthene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0050": [
+   {
+    "name": "3-NITRO-P-CRESOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0051": [
+   {
+    "name": "2-Nitrotoluene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0053": [
+   {
+    "name": "6-NITRO-o-TOLUIDINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0054": [
+   {
+    "name": "HC YELLOW NO. 6",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0055": [
+   {
+    "name": "DISPERSE ORANGE 3",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0056": [
+   {
+    "name": "2-NITRO-p-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "2-NITRO-p-PHENYLENEDIAMINE DIHYDROCHLORIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "2-NITRO-P-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0057": [
+   {
+    "name": "4-NITRO-m-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "4-NITRO-m-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0058": [
+   {
+    "name": "4-NITRO-O-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0059": [
+   {
+    "name": "4-NITRO-o-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0060": [
+   {
+    "name": "Nitrofen",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0061": [
+   {
+    "name": "Furazolidone",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "Nitrofurantoin",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0062": [
+   {
+    "name": "2-Nitropropane",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0063": [
+   {
+    "name": "6-NITRO-2,5-PYRIDINEDIAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0064": [
+   {
+    "name": "2-NITRO-N-HYDROXYETHYL-p-ANISIDINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0066": [
+   {
+    "name": "Daminozide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0067": [
+   {
+    "name": "Dinocap",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0068": [
+   {
+    "name": "Diuron",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0069": [
+   {
+    "name": "DATURA STRAMONIUM LEAF EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "DATURA STRAMONIUM POWDER",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0071": [
+   {
+    "name": "DEQUALINIUM CHLORIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0073": [
+   {
+    "name": "Dextropropoxyphene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0074": [
+   {
+    "name": "Dodecachloropentacyclodecane (Mirex)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0078": [
+   {
+    "name": "HC YELLOW NO. 10",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0083": [
+   {
+    "name": "Dinickel trioxide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0090": [
+   {
+    "name": "Dinitrophenol isomers",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0091": [
+   {
+    "name": "ACID ORANGE 3",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0097": [
+   {
+    "name": "Dimethylsulphamoyl -chloride",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0098": [
+   {
+    "name": "Dimethyl sulphate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0099": [
+   {
+    "name": "DMSO",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Dimethyl sulfoxide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0104": [
+   {
+    "name": "BASIC BLUE 6",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0105": [
+   {
+    "name": "BASIC RED 22",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0106": [
+   {
+    "name": "Dimethylamine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0110": [
+   {
+    "name": "Dimethylcarbamoyl chloride",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0111": [
+   {
+    "name": "N,N-DIMETHYL-p-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "N,N-DIMETHYL-p-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0115": [
+   {
+    "name": "N,N'-DIMETHYL-N-HYDROXYETHYL-3-NITRO-p-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0116": [
+   {
+    "name": "BASIC YELLOW 11",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0117": [
+   {
+    "name": "Divanadium pentaoxide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0118": [
+   {
+    "name": "Dibenzanthracene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0120": [
+   {
+    "name": "METHYLDIBROMO GLUTARONITRILE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0128": [
+   {
+    "name": "DIBROMOPROPAMIDINE DIISETHIONATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0129": [
+   {
+    "name": "THIRAM",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Disulfiram",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0130": [
+   {
+    "name": "Disodiumphenyl]azo]-4-yl]azo]salicylato(4-)]cuprate(2-)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0134": [
+   {
+    "name": "DISPERSE RED 15",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0135": [
+   {
+    "name": "Disperse Yellow 3",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0136": [
+   {
+    "name": "Deanol aceglumate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0139": [
+   {
+    "name": "BASIC RED 2",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0140": [
+   {
+    "name": "2,6-DIMETHOXY-3,5-PYRIDINEDIAMINE HCL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0141": [
+   {
+    "name": "2,4-DIAMINODIPHENYLAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0142": [
+   {
+    "name": "4,4'-DIAMINODIPHENYLAMINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "4,4'-DIAMINODIPHENYLAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0143": [
+   {
+    "name": "2,4-DIAMINO-5-METHYLPHENETOLE HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0144": [
+   {
+    "name": "2,4-DIAMINO-5-METHYLPHENOXYETHANOL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "2,4-DIAMINO-5-METHYLPHENOXYETHANOL HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0145": [
+   {
+    "name": "4,5-DIAMINO-1-METHYLPYRAZOLE HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0146": [
+   {
+    "name": "DISPERSE RED 11",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0147": [
+   {
+    "name": "3,4-DIAMINOBENZOIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0149": [
+   {
+    "name": "2,4-DIAMINOPHENOXYETHANOL HCL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "2,4-DIAMINOPHENOXYETHANOL SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0150": [
+   {
+    "name": "2,4-DIAMINOPHENOL HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0151": [
+   {
+    "name": "HC BROWN NO. 1",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0152": [
+   {
+    "name": "HC BROWN NO. 2",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0154": [
+   {
+    "name": "2,6-DIAMINOPYRIDINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0155": [
+   {
+    "name": "Diacetylnalorphine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0156": [
+   {
+    "name": "Diazomethane",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0157": [
+   {
+    "name": "Di -allate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0162": [
+   {
+    "name": "Diethyl sulphate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0164": [
+   {
+    "name": "N,N-DIETHYLTOLUENE-2,5-DIAMINE HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0165": [
+   {
+    "name": "BASIC BLUE 7",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0166": [
+   {
+    "name": "BASIC GREEN 1",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0167": [
+   {
+    "name": "N,N-DIETHYL-m-AMINOPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0168": [
+   {
+    "name": "3-Diethylaminopropyl cinnamate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0169": [
+   {
+    "name": "Diethylcarbamoyl -chloride",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0170": [
+   {
+    "name": "N,N-DIETHYL-p-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0171": [
+   {
+    "name": "DNOC",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0172": [
+   {
+    "name": "Dieldrin",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0173": [
+   {
+    "name": "Dioxane",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0177": [
+   {
+    "name": "Dicoumarol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0185": [
+   {
+    "name": "PIGMENT YELLOW 12",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0186": [
+   {
+    "name": "Dichlorosalicylanilides",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0188": [
+   {
+    "name": "ETHYLENE DICHLORIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0189": [
+   {
+    "name": "DICHLORO-m-XYLENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0191": [
+   {
+    "name": "DICHLOROPHENE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0194": [
+   {
+    "name": "Diphenoxylate hydrochloride",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0197": [
+   {
+    "name": "Diphenylether",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "Octabromo derivate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0199": [
+   {
+    "name": "Difencloxazine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0200": [
+   {
+    "name": "SOLVENT BLACK 3",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0202": [
+   {
+    "name": "HYDROXYBENZOMORPHOLINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0203": [
+   {
+    "name": "DIHYDROXYINDOLINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "DIHYDROXYINDOLINE HBr",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0205": [
+   {
+    "name": "Dihydrotachysterol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0206": [
+   {
+    "name": "1,5-NAPHTHALENEDIOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0207": [
+   {
+    "name": "2,6-DIHYDROXY-3,4-DIMETHYLPYRIDINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0211": [
+   {
+    "name": "DISPERSE BLUE 7",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0213": [
+   {
+    "name": "HEXACHLOROPHENE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0214": [
+   {
+    "name": "DIHYDROCOUMARIN",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0215": [
+   {
+    "name": "BISHYDROXYETHYL BISCETYL MALONAMIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0216": [
+   {
+    "name": "LAURUS NOBILIS FLOWER/LEAF/STEM WATER",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURUS NOBILIS LEAF EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURUS NOBILIS LEAF/STEM EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURUS NOBILIS LEAF/STEM WATER",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURUS NOBILIS OIL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0217": [
+   {
+    "name": "RAUVOLFIA SERPENTINA ROOT EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "RAUWOLFIA SERPENTINA EXTRACT",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0218": [
+   {
+    "name": "ALUMINUM LACCATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LACCAIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0219": [
+   {
+    "name": "Resorcinol diglycidyl ether",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0220": [
+   {
+    "name": "BASIC VIOLET 10",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SOLVENT RED 49:1",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0221": [
+   {
+    "name": "LOBELIA INFLATA",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LOBELIA INFLATA EXTRACT",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0223": [
+   {
+    "name": "Linuron",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0224": [
+   {
+    "name": "LIDOCAINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0233": [
+   {
+    "name": "BASIC GREEN 4",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0234": [
+   {
+    "name": "Malononitrile",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0235": [
+   {
+    "name": "1-Methyl-3-nitro-1-nitrosoguanidine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0236": [
+   {
+    "name": "HYDROXYETHYL-2-NITRO-P-TOLUIDINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0237": [
+   {
+    "name": "N-METHYL-3-NITRO-p-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0238": [
+   {
+    "name": "HC BLUE NO. 4",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0239": [
+   {
+    "name": "3,4-METHYLENEDIOXYPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0240": [
+   {
+    "name": "2-METHYLRESORCINOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0241": [
+   {
+    "name": "METHYLENE GLYCOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0243": [
+   {
+    "name": "3,4-METHYLENEDIOXYANILINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0249": [
+   {
+    "name": "HC BLUE NO. 6",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0252": [
+   {
+    "name": "3-METHYLAMINO-4-NITROPHENOXYETHANOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0253": [
+   {
+    "name": "P-METHYLAMINOPHENOL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "P-METHYLAMINOPHENOL SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0254": [
+   {
+    "name": "METHYL ACETAMIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "N -Methylacetamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0255": [
+   {
+    "name": "(Methyl -ONN-azoxy)methyl acetate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0256": [
+   {
+    "name": "2-Methylaziridine (propyleneimine)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0257": [
+   {
+    "name": "Methyloxirane (Propylene oxide)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0260": [
+   {
+    "name": "Methyl isocyanate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0261": [
+   {
+    "name": "6-METHYL COUMARIN",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0263": [
+   {
+    "name": "Kresoxim -methyl",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0266": [
+   {
+    "name": "PHENYL METHYL PYRAZOLONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0267": [
+   {
+    "name": "2,6-DIHYDROXYETHYLAMINOTOLUENE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0270": [
+   {
+    "name": "BASIC BROWN 4",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0271": [
+   {
+    "name": "BASIC ORANGE 1",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0272": [
+   {
+    "name": "N -Methylformamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0275": [
+   {
+    "name": "Mecamylamine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0276": [
+   {
+    "name": "ACID YELLOW 36",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Colouring agent CI 13065",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0277": [
+   {
+    "name": "METHYL ALCOHOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0279": [
+   {
+    "name": "Methocarbamol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0280": [
+   {
+    "name": "Methotrexate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0281": [
+   {
+    "name": "4-NITROGUAIACOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0282": [
+   {
+    "name": "2-HYDROXYETHYLAMINO-5-NITROANISOLE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0284": [
+   {
+    "name": "2-METHOXY-P-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0285": [
+   {
+    "name": "2-METHOXYMETHYL-p-AMINOPHENOL HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0286": [
+   {
+    "name": "6-METHOXY-2-METHYLAMINO-3-AMINOPYRIDINE HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0287": [
+   {
+    "name": "pyrilamine maleate)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0288": [
+   {
+    "name": "Methoxyacetic acid",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0289": [
+   {
+    "name": "METHOXYETHANOL ACETATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Moved or deleted",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0290": [
+   {
+    "name": "N-METHOXYETHYL-p-PHENYLENEDIAMINE HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0291": [
+   {
+    "name": "METHOXYETHANOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0292": [
+   {
+    "name": "METHOXYDIGLYCOL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "2-(2-Methoxyethoxy)ethanol (Diethylene glycol monomethyl ether",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "DEGME)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0294": [
+   {
+    "name": "4-METHOXYTOLUENE-2,5-DIAMINE HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0295": [
+   {
+    "name": "6-Methoxy-m-toluidine (p-Cresidine)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0296": [
+   {
+    "name": "BASIC YELLOW 28",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0297": [
+   {
+    "name": "p-HYDROXYANISOLE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0300": [
+   {
+    "name": "2-Methoxypropanol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0301": [
+   {
+    "name": "2-Methoxypropyl acetate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0302": [
+   {
+    "name": "6-METHOXY-2,3-PYRIDINEDIAMINE HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0303": [
+   {
+    "name": "Metaldehyde",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0307": [
+   {
+    "name": "Metyrapone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0311": [
+   {
+    "name": "Meprobamate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0313": [
+   {
+    "name": "Monocrotophos",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0314": [
+   {
+    "name": "Monuron",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0315": [
+   {
+    "name": "HYDROXYANTHRAQUINONEAMINOPROPYL METHYL MORPHOLINIUM METHOSULFATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MORPHOLINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MORPHOLINE OLEATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MORPHOLINE STEARATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0317": [
+   {
+    "name": "Mofebutazone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0319": [
+   {
+    "name": "Molinate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0320": [
+   {
+    "name": "Morpholine -4-carbonyl chloride",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0321": [
+   {
+    "name": "FICUS CARICA EXTRACT",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0327": [
+   {
+    "name": "Valnoctamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0328": [
+   {
+    "name": "Valinamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0331": [
+   {
+    "name": "Benactyzine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0332": [
+   {
+    "name": "Benomyl",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0335": [
+   {
+    "name": "LIPPIA ALBA LEAF/STEM OIL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LIPPIA CITRIODORA LEAF/FLOWER OIL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LIPPIA CITRIODORA OIL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LIPPIA SIDOIDES LEAF OIL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0336": [
+   {
+    "name": "EMERALD",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0339": [
+   {
+    "name": "BASIC VIOLET 1",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0340": [
+   {
+    "name": "BASIC VIOLET 3",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0341": [
+   {
+    "name": "4-NITROPHENYL AMINOETHYLUREA",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0342": [
+   {
+    "name": "HC BLUE NO. 12",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0344": [
+   {
+    "name": "Benzene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0345": [
+   {
+    "name": "di-n-Pentyl phthalate",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "Diisopentylphthalate",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "n-Pentyl-isopentylphthalate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0346": [
+   {
+    "name": "1,2,4-BENZENETRIACETATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0347": [
+   {
+    "name": "DIRECT RED 81",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0348": [
+   {
+    "name": "BENZOYL PEROXIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0349": [
+   {
+    "name": "(=benzopyrene)",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "Benzochrysene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0350": [
+   {
+    "name": "Benzopyrene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0351": [
+   {
+    "name": "Benzofluoranthene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0352": [
+   {
+    "name": "Benzofluoranthene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0353": [
+   {
+    "name": "Benzacephenanthrylene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0354": [
+   {
+    "name": "Benzazepines and benzodiazepines",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0356": [
+   {
+    "name": "Benzanthracene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0357": [
+   {
+    "name": "Benzimidazol -2(3H)-one",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0358": [
+   {
+    "name": "Benzidine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0360": [
+   {
+    "name": "Benzidine dihydrochloride",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0361": [
+   {
+    "name": "Benzidine sulphate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0362": [
+   {
+    "name": "Benzidine acetate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0363": [
+   {
+    "name": "Benzilonium bromide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0365": [
+   {
+    "name": "BASIC RED 46",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0367": [
+   {
+    "name": "PHENYLACETONITRILE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0368": [
+   {
+    "name": "4-Benzyloxyphenol and 4-ethoxyphenol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0369": [
+   {
+    "name": "2-Butanone oxime",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0373": [
+   {
+    "name": "BUTOXYDIGLYCOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0374": [
+   {
+    "name": "BUTOXYETHANOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0376": [
+   {
+    "name": "Butyl glycidyl ether",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0378": [
+   {
+    "name": "1-Butyl-3-(N-crotonoylsulphanilyl)urea",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0380": [
+   {
+    "name": "4-tert-Butylphenol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0381": [
+   {
+    "name": "2-(4-tert-Butylphenyl)ethanol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0382": [
+   {
+    "name": "4-tert-Butylpyrocatechol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0384": [
+   {
+    "name": "BORIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0385": [
+   {
+    "name": "Bretylium tosilate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0386": [
+   {
+    "name": "(R) -5-Bromo-3-(1-methyl-2-pyrrolidinylmethyl)-1H-indole",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0387": [
+   {
+    "name": "Bromomethane (Methyl bromide - ISO)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0388": [
+   {
+    "name": "Bromoethylene (Vinyl bromide)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0389": [
+   {
+    "name": "Bromoethane (Ethyl bromide)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0391": [
+   {
+    "name": "1-Bromopropane",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "n-Propyl bromide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0392": [
+   {
+    "name": "2-Bromopropane",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0395": [
+   {
+    "name": "Bromisoval",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0397": [
+   {
+    "name": "Binapacryl",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0398": [
+   {
+    "name": "9-Vinylcarbazole",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0399": [
+   {
+    "name": "VINYL CHLORIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Vinyl chloride monomer",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0400": [
+   {
+    "name": "1-Vinyl-2-pyrrolidone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0401": [
+   {
+    "name": "BIMATOPROST",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0404": [
+   {
+    "name": "(Michler's ketone)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0405": [
+   {
+    "name": "BASIC BLUE 9",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0406": [
+   {
+    "name": "BASIC BLUE 3",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0407": [
+   {
+    "name": "BASIC VIOLET 4",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0408": [
+   {
+    "name": "DIMETHOXYDIGLYCOL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "bis(2-Methoxyethyl) ether (Dimethoxydiglycol)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0409": [
+   {
+    "name": "bis(2-Methoxyethyl) phthalate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0410": [
+   {
+    "name": "(TEGDME)",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "Triethylene glycol dimethyl ether",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "triglyme",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0414": [
+   {
+    "name": "bis (Chloromethyl) ether",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "Oxybis",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0416": [
+   {
+    "name": "Bis(2-chloroethyl) ether",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0417": [
+   {
+    "name": "4,4'-ISOPROPYLIDENEDIPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0419": [
+   {
+    "name": "N,N-BIS(2-HYDROXYETHYL)-P-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0420": [
+   {
+    "name": "4,6-BIS(2-HYDROXYETHOXY)-m-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "4,6-BIS(2-HYDROXYETHOXY)-m-PHENYLENEDIAMINE HCl",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "4,6-Bis-(2-Hydroxyethoxy)-m-Phenylenediamine HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0421": [
+   {
+    "name": "2,6-Bis-(2-Hydroxyethoxy)-3,5-Pyridinediamine HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0422": [
+   {
+    "name": "Bietamiverine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0423": [
+   {
+    "name": "Bithionol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0424": [
+   {
+    "name": "Anthranilic Acid",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "METHYLTHIOADENOSINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0426": [
+   {
+    "name": "Biphenyl -2-ylamine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0431": [
+   {
+    "name": "Vinclozolin",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0433": [
+   {
+    "name": "N-CYCLOPENTYL-m-AMINOPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0434": [
+   {
+    "name": "Cycloheximide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0436": [
+   {
+    "name": "trans -4-Cyclohexyl-L-proline monohydrochloride",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0440": [
+   {
+    "name": "PETROLEUM DISTILLATES",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Petroleum",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0443": [
+   {
+    "name": "C14-17 ALKANE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "C14-19 ALKANE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0446": [
+   {
+    "name": "Sultiame",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0447": [
+   {
+    "name": "Sulfallate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0448": [
+   {
+    "name": "ACID BROWN 13",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0450": [
+   {
+    "name": "Sulfinpyrazone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0456": [
+   {
+    "name": "Sodium hexacyclonate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0458": [
+   {
+    "name": "SOLANUM NIGRUM FRUIT EXTRACT",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0459": [
+   {
+    "name": "Schoenocaulon officinale Lind",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0460": [
+   {
+    "name": "CI 12150",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SOLVENT RED 1",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0461": [
+   {
+    "name": "SOLVENT BLUE 35",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0462": [
+   {
+    "name": "Colouring agent CI 12140",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0463": [
+   {
+    "name": "MERCURIC OXIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0470": [
+   {
+    "name": "SPIRONOLACTONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0471": [
+   {
+    "name": "Simazine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0473": [
+   {
+    "name": "SOLVENT RED 24",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0474": [
+   {
+    "name": "Cyclarbamate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0477": [
+   {
+    "name": "Feclemine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0480": [
+   {
+    "name": "Succinonitrile",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0482": [
+   {
+    "name": "o -Anisidine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0487": [
+   {
+    "name": "Arecoline",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0490": [
+   {
+    "name": "HC RED NO. 10",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "HC RED NO. 11",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0491": [
+   {
+    "name": "2-AMINO-3-NITROPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0492": [
+   {
+    "name": "2-AMINO-4-NITROPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0493": [
+   {
+    "name": "2-AMINO-5-NITROPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0495": [
+   {
+    "name": "4-AMINO-2-NITROPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0496": [
+   {
+    "name": "4-AMINO-3-NITROPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0497": [
+   {
+    "name": "HC RED NO. 13",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0499": [
+   {
+    "name": "BASIC BLUE 47",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0500": [
+   {
+    "name": "SOLVENT YELLOW 44",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0501": [
+   {
+    "name": "5-AMINO-2,6-DIMETHOXY-3-HYDROXYPYRIDINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0502": [
+   {
+    "name": "3-AMINO-2,4-DICHLOROPHENOL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "3-AMINO-2,4-DICHLOROPHENOL HCL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0503": [
+   {
+    "name": "2-AMINOMETHYL-p-AMINOPHENOL HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0504": [
+   {
+    "name": "HC VIOLET NO. 1",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0505": [
+   {
+    "name": "2-AMINO-4-HYDROXYETHYLAMINOANISOLE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "2-AMINO-4-HYDROXYETHYLAMINOANISOLE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0506": [
+   {
+    "name": "SODIUM SULFANILATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0507": [
+   {
+    "name": "PABA",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0510": [
+   {
+    "name": "4-Aminoazobenzene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0511": [
+   {
+    "name": "HC ORANGE NO. 2",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0512": [
+   {
+    "name": "6-AMINOCAPROIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0513": [
+   {
+    "name": "4-AMINO-M-CRESOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0514": [
+   {
+    "name": "4-AMINO-2-HYDROXYTOLUENE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0515": [
+   {
+    "name": "4-AMINO-2-HYDROXYTOLUENE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0516": [
+   {
+    "name": "6-AMINO-o-CRESOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0517": [
+   {
+    "name": "2-AMINO-6-CHLORO-4-NITROPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0518": [
+   {
+    "name": "5-AMINO-6-CHLORO-o-CRESOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0519": [
+   {
+    "name": "M-AMINOPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0520": [
+   {
+    "name": "M-AMINOPHENOL SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0521": [
+   {
+    "name": "O-AMINOPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0522": [
+   {
+    "name": "O-AMINOPHENOL SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0523": [
+   {
+    "name": "P-AMINOPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0524": [
+   {
+    "name": "p-AMINOPHENOL SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0525": [
+   {
+    "name": "HC BLUE NO. 8",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0526": [
+   {
+    "name": "4-Amino-3-fluorophenol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0528": [
+   {
+    "name": "DIRECT BLACK 51",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0529": [
+   {
+    "name": "2-AMINO-3-HYDROXYPYRIDINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0530": [
+   {
+    "name": "AMMI MAJUS EXTRACT",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0531": [
+   {
+    "name": "Amitrole",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0533": [
+   {
+    "name": "Amyl nitrites",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0534": [
+   {
+    "name": "PENTYL DIMETHYL PABA",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0540": [
+   {
+    "name": "Acenocoumarol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0541": [
+   {
+    "name": "Acetamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0542": [
+   {
+    "name": "Acetonitrile",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0545": [
+   {
+    "name": "N -acetamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0546": [
+   {
+    "name": "DIRECT RED 23",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0547": [
+   {
+    "name": "ACID RED 35",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0549": [
+   {
+    "name": "Azafenidin",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0550": [
+   {
+    "name": "Azobenzene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0551": [
+   {
+    "name": "Aziridine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0554": [
+   {
+    "name": "Acrylonitrile",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0560": [
+   {
+    "name": "APOCYNUM CANNABINUM ROOT EXTRACT",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0562": [
+   {
+    "name": "Anthracene oil",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0564": [
+   {
+    "name": "ANTIMONY POTASSIUM TARTRATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0565": [
+   {
+    "name": "Aldrin",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0566": [
+   {
+    "name": "Alachlor",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0568": [
+   {
+    "name": "Allyl glycidyl ether",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0571": [
+   {
+    "name": "Allyl isothiocyanate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0573": [
+   {
+    "name": "Allyl chloride (3-Chloropropene)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0576": [
+   {
+    "name": "Alkali pentacyanonitrosylferrate (2-)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0583": [
+   {
+    "name": "ACID ORANGE 24",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CI 20170",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0584": [
+   {
+    "name": "ACID RED 73",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CI 27290",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0585": [
+   {
+    "name": "ACID BLACK 131",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0586": [
+   {
+    "name": "CHOLECALCIFEROL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ERGOCALCIFEROL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0587": [
+   {
+    "name": "Erionite",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0589": [
+   {
+    "name": "DIOSGENIN",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "DIOSMETIN",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ESTRADIOL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ESTRATETRAENOL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ETHINYLESTRADIOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0591": [
+   {
+    "name": "HC GREEN NO. 1",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "HC Green No 1",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0592": [
+   {
+    "name": "HC RED NO. 8",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0593": [
+   {
+    "name": "HC BLUE NO. 11",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0594": [
+   {
+    "name": "HC YELLOW NO. 11",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "HC Yellow No 11",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0595": [
+   {
+    "name": "HC ORANGE NO. 3",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "HC Orange No 3",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0596": [
+   {
+    "name": "Ethionamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0597": [
+   {
+    "name": "Ethylene glycol dimethyl ether (EGDME)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0598": [
+   {
+    "name": "DIRECT YELLOW 12",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0599": [
+   {
+    "name": "Ethylene oxide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0601": [
+   {
+    "name": "1-Ethyl-1-methylmorpholinium bromide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0602": [
+   {
+    "name": "1-Ethyl-1-methylpyrrolidinium bromide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0604": [
+   {
+    "name": "N-ETHYL-3-NITRO PABA",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0605": [
+   {
+    "name": "ETHYL ACRYLATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0606": [
+   {
+    "name": "Versalide)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0607": [
+   {
+    "name": "Ethylphenacemide (pheneturide )",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0608": [
+   {
+    "name": "BASIC BLUE 41",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0609": [
+   {
+    "name": "2-Ethylhexanoic acid",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0610": [
+   {
+    "name": "2-Ethylhexyl-methyl]thio]acetate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0614": [
+   {
+    "name": "4' -Ethoxy-2-benzimidazoleanilide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0615": [
+   {
+    "name": "ETHOXYETHANOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0616": [
+   {
+    "name": "ETHOXYETHANOL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ETHOXYETHANOL ACETATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0618": [
+   {
+    "name": "4-Benzyloxyphenol and 4-ethoxyphenol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0619": [
+   {
+    "name": "4-ETHOXY-m-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "4-ETHOXY-m-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0622": [
+   {
+    "name": "(Epoxyethyl)benzene (Styrene oxide)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0627": [
+   {
+    "name": "Epinephrine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0628": [
+   {
+    "name": "Oxadiargyl",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0635": [
+   {
+    "name": "OXYQUINOLINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "OXYQUINOLINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0639": [
+   {
+    "name": "Oleandrin",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0641": [
+   {
+    "name": "Iodomethane (Methyl iodide)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0642": [
+   {
+    "name": "IODINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0644": [
+   {
+    "name": "Urethane (Ethyl carbamate)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0645": [
+   {
+    "name": "ETHYL UROCANATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "UROCANIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0646": [
+   {
+    "name": "URGINEA MARITIMA TUBER EXTRACT",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0647": [
+   {
+    "name": "SODIUM USNATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "USNIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0648": [
+   {
+    "name": "HC BLUE NO. 5",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0649": [
+   {
+    "name": "DIRECT VIOLET 48",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0651": [
+   {
+    "name": "Imidazolidine -2-thione (Ethylene thiourea)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0654": [
+   {
+    "name": "Isobutyl nitrite",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0656": [
+   {
+    "name": "Isosorbide dinitrate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0657": [
+   {
+    "name": "Isocarboxazid",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0658": [
+   {
+    "name": "Isoprenaline",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0659": [
+   {
+    "name": "Isoprene (stabilized)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0662": [
+   {
+    "name": "(2-Isopropylpent-4-enoyl)urea (apronalide)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0663": [
+   {
+    "name": "Isoxaflutole",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0667": [
+   {
+    "name": "Iprodione",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0668": [
+   {
+    "name": "INDIGOFERA TINCTORIA EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "INDIGOFERA TINCTORIA LEAF",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "INDIGOFERA TINCTORIA LEAF EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "INDIGOFERA TINCTORIA LEAF POWDER",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0671": [
+   {
+    "name": "Inproquone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0672": [
+   {
+    "name": "Imperatorin (9-(3-methylbut-2-enyloxy)furochromen-7-one)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0673": [
+   {
+    "name": "Ziram",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0678": [
+   {
+    "name": "Zoxazolamine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0680": [
+   {
+    "name": "ZIRCONIUM POWDER",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0681": [
+   {
+    "name": "TAGETES ERECTA FLOWER EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "TAGETES ERECTA FLOWER OIL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0682": [
+   {
+    "name": "Chenopodium ambrosioides L. (essential oil)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0683": [
+   {
+    "name": "THIRAM",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Disulfiram",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0685": [
+   {
+    "name": "Thioacetamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0686": [
+   {
+    "name": "THIOUREA",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0687": [
+   {
+    "name": "Thiotepa",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0688": [
+   {
+    "name": "Thiophanate -methyl",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0691": [
+   {
+    "name": "Carbendazim",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0693": [
+   {
+    "name": "Carisoprodol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0694": [
+   {
+    "name": "Carbadox",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0695": [
+   {
+    "name": "Carbaryl",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0698": [
+   {
+    "name": "DIRECT RED 80",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "DIRECT RED 81",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0699": [
+   {
+    "name": "Carbon disulphide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0700": [
+   {
+    "name": "Carbon monoxide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0702": [
+   {
+    "name": "Carbon tetrachloride",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0703": [
+   {
+    "name": "Carbutamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0704": [
+   {
+    "name": "Carbromal",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0705": [
+   {
+    "name": "CATALASE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0706": [
+   {
+    "name": "PYROCATECHOL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Pyrocatechol (Catechol)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0708": [
+   {
+    "name": "Captafol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0709": [
+   {
+    "name": "Captodiame",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0710": [
+   {
+    "name": "KETOCONAZOLE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0711": [
+   {
+    "name": "CONIUM MACULATUM ROOT EXTRACT",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0712": [
+   {
+    "name": "Coniine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0713": [
+   {
+    "name": "COBALT CHLORIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Cobalt dichloride",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0714": [
+   {
+    "name": "Cobalt benzenesulphonate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0715": [
+   {
+    "name": "Cobalt sulphate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0716": [
+   {
+    "name": "Coumetarol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0717": [
+   {
+    "name": "Convallatoxin",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0718": [
+   {
+    "name": "CHOLINE CHLORIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0722": [
+   {
+    "name": "COAL TAR",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Crude and refined coal tars",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0723": [
+   {
+    "name": "Curare and curarine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0726": [
+   {
+    "name": "CROTONALDEHYDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "(E)-crotonaldehyde",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "2-butenal (E)-2-butenal",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0727": [
+   {
+    "name": "Croton tiglium L. (oil)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0728": [
+   {
+    "name": "monuron-TCA",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0729": [
+   {
+    "name": "CHROMIUM",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0730": [
+   {
+    "name": "Chrysene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0731": [
+   {
+    "name": "(Xanthinol)",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "7-theophylline",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0733": [
+   {
+    "name": "1-Chloro-4-nitrobenzene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0734": [
+   {
+    "name": "HC YELLOW NO. 12",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0735": [
+   {
+    "name": "PIGMENT YELLOW 73",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0736": [
+   {
+    "name": "2-CHLORO-5-NITRO-N-HYDROXYETHYL P-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0737": [
+   {
+    "name": "Chlordecone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0738": [
+   {
+    "name": "DISPERSE BROWN 1",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0740": [
+   {
+    "name": "HC RED NO. 9",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0741": [
+   {
+    "name": "Chloromethyl methyl ether",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0742": [
+   {
+    "name": "2-Chloro-6-methylpyrimidin-4-yldimethylamine (crimidine-ISO)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0743": [
+   {
+    "name": "Chloromethane (Methyl chloride)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0744": [
+   {
+    "name": "p -Chlorobenzotrichloride",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0745": [
+   {
+    "name": "N -(5-Chlorobenzoxazol-2-yl)acetamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0746": [
+   {
+    "name": "4-CHLORO-2-AMINOPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0747": [
+   {
+    "name": "CHLOROACETAMIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0748": [
+   {
+    "name": "Chloroacetaldehyde",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0751": [
+   {
+    "name": "2-CHLORO-6-ETHYLAMINO-4-NITROPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0752": [
+   {
+    "name": "Chloroethane",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0755": [
+   {
+    "name": "Chlorothalonil",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0756": [
+   {
+    "name": "Chlorotoluron",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0757": [
+   {
+    "name": "alpha -Chlorotoluene (Benzyl chloride)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0760": [
+   {
+    "name": "(3-Chlorophenyl)-(4-methoxy-3-nitrophenyl)methanone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0761": [
+   {
+    "name": "Epoxiconazole",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0763": [
+   {
+    "name": "CHLOROFORM",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0764": [
+   {
+    "name": "Chloroprene (stabilized)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0766": [
+   {
+    "name": "2-CHLORO-p-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0768": [
+   {
+    "name": "HC YELLOW NO. 8",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "HYDROXYPHENYL DIHYDROXYBENZAMIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0770": [
+   {
+    "name": "Chlordimeform",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0771": [
+   {
+    "name": "Chlormezanone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0773": [
+   {
+    "name": "Chlorzoxazone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0774": [
+   {
+    "name": "Chlortalidone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0776": [
+   {
+    "name": "Chlorpropamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0777": [
+   {
+    "name": "Chlorine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0778": [
+   {
+    "name": "Chlozolinate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0779": [
+   {
+    "name": "Clofenotane",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "DDT",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0780": [
+   {
+    "name": "Clofenamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0781": [
+   {
+    "name": "Chinomethionate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0785": [
+   {
+    "name": "TALC",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0799": [
+   {
+    "name": "DISPERSE BLUE 1",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0800": [
+   {
+    "name": "Tetraethyl pyrophosphate (TEPP - ISO)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0801": [
+   {
+    "name": "Tetracarbonylnickel",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0805": [
+   {
+    "name": "Tetrachlorosalicylanilides",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0807": [
+   {
+    "name": "Tetrachloroethylene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0809": [
+   {
+    "name": "HC RED NO. 8",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "TETRAHYDRO-6-NITROQUINOXALINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0811": [
+   {
+    "name": "Tetrahydrothiopyran -3-carboxaldehyde",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0813": [
+   {
+    "name": "Tetrylammonium bromide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0817": [
+   {
+    "name": "Toxaphene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0818": [
+   {
+    "name": "TOLUENE-2,5-DIAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0820": [
+   {
+    "name": "TOLUENE-2,5-DIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0821": [
+   {
+    "name": "TOLUENE-3,4-DIAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0822": [
+   {
+    "name": "Toluidinium chloride",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0825": [
+   {
+    "name": "Toluidine sulphate (1:1)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0826": [
+   {
+    "name": "m -Tolylidene diisocyanate (Toluene diisocyanate)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0827": [
+   {
+    "name": "4-o-Tolylazo-o-toluidine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0828": [
+   {
+    "name": "Tolboxane",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0829": [
+   {
+    "name": "Tolbutamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0831": [
+   {
+    "name": "oxirane",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0832": [
+   {
+    "name": "oxirane",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0840": [
+   {
+    "name": "Tretamine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0841": [
+   {
+    "name": "RETINOIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0842": [
+   {
+    "name": "heazlewoodite",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "nickel subsulfied",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "Trinickel disulfide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0843": [
+   {
+    "name": "Tridemorph",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0849": [
+   {
+    "name": "Tributyl phosphate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0857": [
+   {
+    "name": "tris(2-Chloroethyl) phosphate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0859": [
+   {
+    "name": "TRIS(N-HYDROXYETHYL) HEXAHYDROTRIAZINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0863": [
+   {
+    "name": "Trichloronitromethane (chloropicrine)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0864": [
+   {
+    "name": "N -(Trichloromethylthio)phthalimide (Folpet - ISO)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0865": [
+   {
+    "name": "CAPTAN",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0867": [
+   {
+    "name": "Trichloroacetic acid",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0868": [
+   {
+    "name": "Trichloroethylene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0875": [
+   {
+    "name": "TRICRESYL PHOSPHATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Tritolyl phosphate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0876": [
+   {
+    "name": "Triparanol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0877": [
+   {
+    "name": "Trifluoroiodomethane",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0878": [
+   {
+    "name": "Trifluperidol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0879": [
+   {
+    "name": "1,2,4-TRIHYDROXYBENZENE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0880": [
+   {
+    "name": "PHLOROGLUCINOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0883": [
+   {
+    "name": "Thiamazole",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0884": [
+   {
+    "name": "THIRAM",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Disulfiram",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0885": [
+   {
+    "name": "Thiuram monosulphides",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0886": [
+   {
+    "name": "Paramethasone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0890": [
+   {
+    "name": "Phenaglycodol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0891": [
+   {
+    "name": "Fenadiazole",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0892": [
+   {
+    "name": "Fenarimol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0893": [
+   {
+    "name": "Phenacemide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0894": [
+   {
+    "name": "P-PHENETIDINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "p -Phenetidine (4-Ethoxyaniline)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0895": [
+   {
+    "name": "Fenozolone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0897": [
+   {
+    "name": "PHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0898": [
+   {
+    "name": "PHENOLPHTHALEIN",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0899": [
+   {
+    "name": "Fenyramidol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0901": [
+   {
+    "name": "m-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0903": [
+   {
+    "name": "M-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0904": [
+   {
+    "name": "N-PHENYL-P-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "N-PHENYL-P-PHENYLENEDIAMINE HCL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "N-PHENYL-P-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0905": [
+   {
+    "name": "p-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0906": [
+   {
+    "name": "p-PHENYLENEDIAMINE HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0907": [
+   {
+    "name": "p-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0908": [
+   {
+    "name": "Phenylbutazone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0909": [
+   {
+    "name": "4-Phenylbut-3-en-2-one (Benzylideneacetone)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0910": [
+   {
+    "name": "PHENYL SALICYLATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0911": [
+   {
+    "name": "CI Solvent Yellow 14",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0912": [
+   {
+    "name": "BASIC ORANGE 2",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0916": [
+   {
+    "name": "PHENYLPARABEN",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Phenyl 4-hydroxybenzoate (INCI: Phenylparaben)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0917": [
+   {
+    "name": "trans -4-Phenyl-L-proline",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0920": [
+   {
+    "name": "Petrichloral",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0922": [
+   {
+    "name": "Fenthion",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0924": [
+   {
+    "name": "Pentaerithrityl tetranitrate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0925": [
+   {
+    "name": "Pentachloroethane",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0927": [
+   {
+    "name": "Fentin acetate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0928": [
+   {
+    "name": "Fentin hydroxide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0930": [
+   {
+    "name": "Phenprobamate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0931": [
+   {
+    "name": "Phenprocoumon",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0932": [
+   {
+    "name": "Fenpropimorph",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0934": [
+   {
+    "name": "Formamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0935": [
+   {
+    "name": "FORMALDEHYDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0936": [
+   {
+    "name": "Phosphamidon",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0937": [
+   {
+    "name": "PHOSPHORUS",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Phosphorus and metalphosphides",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0938": [
+   {
+    "name": "POTASSIUM BROMATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0939": [
+   {
+    "name": "Poldine metilsulfate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0942": [
+   {
+    "name": "Fluazifop -butyl",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0943": [
+   {
+    "name": "Flumioxazin",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0944": [
+   {
+    "name": "Furan",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0945": [
+   {
+    "name": "PRAMOXINE HCl",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Pramocaine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0948": [
+   {
+    "name": "PREGNENOLONE ACETATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0949": [
+   {
+    "name": "Probenecid",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0951": [
+   {
+    "name": "Propargite",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0952": [
+   {
+    "name": "Propazine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0953": [
+   {
+    "name": "Propatylnitrate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0954": [
+   {
+    "name": "1,3-Bis-(2,4-Diaminophenoxy) Propane HCl",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "1,3-BIS-(2,4-DIAMINOPHENOXY)PROPANE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0956": [
+   {
+    "name": "Nitroglycerin",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0957": [
+   {
+    "name": "Propiolactone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0958": [
+   {
+    "name": "Propyzamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0959": [
+   {
+    "name": "Propyphenazone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0961": [
+   {
+    "name": "Psilocybine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0962": [
+   {
+    "name": "BUTYL BENZYL PHTHALATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "DIBUTYL PHTHALATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "DIETHYLHEXYL PHTHALATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "(Diethylhexyl phthalate)",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "Benzyl butyl phthalate (BBP)",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "bis(2-Ethylhexyl) phthalate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0963": [
+   {
+    "name": "Flusilazole",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0964": [
+   {
+    "name": "Fluanisone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0965": [
+   {
+    "name": "Fluoresone",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0966": [
+   {
+    "name": "Fluorouracil",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0967": [
+   {
+    "name": "Fluazifop -P-butyl",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0968": [
+   {
+    "name": "PIGMENT RED 53",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Colouring agent CI 15585",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0969": [
+   {
+    "name": "PIGMENT RED 53:1",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Colouring agent CI 15585",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0970": [
+   {
+    "name": "PIGMENT ORANGE 5",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0972": [
+   {
+    "name": "PICRAMIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0973": [
+   {
+    "name": "SODIUM PICRAMATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0985": [
+   {
+    "name": "PYROGALLOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0986": [
+   {
+    "name": "PILOCARPUS PENNATIFOLIUS LEAF EXTRACT",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0988": [
+   {
+    "name": "PYRROLIDINYL DIAMINOPYRIMIDINE OXIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0989": [
+   {
+    "name": "SODIUM PYRITHIONE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "Pyrithione sodium (INNM) (2)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0992": [
+   {
+    "name": "Pymetrozine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0994": [
+   {
+    "name": "Physostigma venenosum Balf",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0995": [
+   {
+    "name": "PEG-3 2,2'-DI-p-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0996": [
+   {
+    "name": "Picrotoxin",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0997": [
+   {
+    "name": "Picric acid",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P0998": [
+   {
+    "name": "PHYTONADIONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P0999": [
+   {
+    "name": "PHYTOLACCA DECANDRA EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "PHYTOLACCA DECANDRA ROOT EXTRACT",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1001": [
+   {
+    "name": "MINOXIDIL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MINOXIDIL HYALURONAMIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MINOXIDIL OXOTHIAZOLIDINECARBOXYLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MINOXIDIL SUCCINOYL DECAPEPTIDE-18",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MINOXIDIL SUCCINOYL OLIGOPEPTIDE-143",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1004": [
+   {
+    "name": "Piprocurarium iodide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P1007": [
+   {
+    "name": "(4-Hydrazinophenyl)-N-methylmethanesulfonamide hydrochloride",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P1008": [
+   {
+    "name": "ADIPIC ACID DIHYDRAZIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "STEARIC HYDRAZIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1009": [
+   {
+    "name": "ADIPIC ACID DIHYDRAZIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "AMINOGUANIDINE BICARBONATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "AMINOGUANIDINE HCl",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POLYURETHANE-18",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POLYURETHANE-19",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1010": [
+   {
+    "name": "HYDROABIETYL ALCOHOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1012": [
+   {
+    "name": "HYDROQUINONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1017": [
+   {
+    "name": "4-HYDROXYPROPYLAMINO-3-NITROPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1018": [
+   {
+    "name": "2-HYDROXYETHYL PICRAMIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1020": [
+   {
+    "name": "HYDROXYISOHEXYL 3-CYCLOHEXENE CARBOXALDEHYDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1021": [
+   {
+    "name": "HC YELLOW NO. 5",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1022": [
+   {
+    "name": "HYDROXYETHYL-2,6-DINITRO-p-ANISIDINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1023": [
+   {
+    "name": "1-HYDROXYETHYL 4,5-DIAMINO PYRAZOLE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1024": [
+   {
+    "name": "HC BLUE NO. 10",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1025": [
+   {
+    "name": "HYDROXYETHYL-3,4-METHYLENEDIOXYANILINE HCL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1026": [
+   {
+    "name": "HC BLUE NO. 9",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1027": [
+   {
+    "name": "3-NITRO-P-HYDROXYETHYLAMINOPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1028": [
+   {
+    "name": "HC BLUE NO. 2",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1029": [
+   {
+    "name": "DISPERSE VIOLET 4",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1030": [
+   {
+    "name": "HYDROXYETHYLAMINOMETHYL-p-AMINOPHENOL HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1031": [
+   {
+    "name": "2-METHYL-5-HYDROXYETHYLAMINOPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1034": [
+   {
+    "name": "4-HYDROXYINDOLE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1035": [
+   {
+    "name": "6-HYDROXYINDOLE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1036": [
+   {
+    "name": "2--7-fluoren-9-one",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P1039": [
+   {
+    "name": "HC VIOLET No. 2",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1040": [
+   {
+    "name": "HYDROXYPROPYL BIS(N-HYDROXYETHYL-P-PHENYLENEDIAMINE) HCL",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1041": [
+   {
+    "name": "HYDROXYPYRIDINONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1042": [
+   {
+    "name": "ACID BLACK 52",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1043": [
+   {
+    "name": "CLOFLUCARBAN",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1044": [
+   {
+    "name": "Haloperidol",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P1046": [
+   {
+    "name": "Chlorphenoxamine",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "Hydroxyzine",
+    "source": "eu_annex_ii"
+   },
+   {
+    "name": "Tripelennamine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P1048": [
+   {
+    "name": "Hexamethylphosphoric -triamide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P1049": [
+   {
+    "name": "Hexaethyl tetraphosphate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P1050": [
+   {
+    "name": "Hexachlorobenzene",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P1053": [
+   {
+    "name": "Hexachloroethane",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P1055": [
+   {
+    "name": "Hexapropymate",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P1056": [
+   {
+    "name": "Cantharidine",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P1059": [
+   {
+    "name": "HEXANE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1060": [
+   {
+    "name": "Hexan -2-one (Methyl butyl ketone)",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P1061": [
+   {
+    "name": "AZELAIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1066": [
+   {
+    "name": "Heptachlor -epoxide",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P1067": [
+   {
+    "name": "Heptachlor",
+    "source": "eu_annex_ii"
+   }
+  ],
+  "P1069": [
+   {
+    "name": "4,5-DIAMINO-1-((4-CHLOROPHENYL)METHYL)-1H-PYRAZOLE-SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "P1070": [
+   {
+    "name": "5-AMINO-4-FLUORO-2-METHYLPHENOL SULFATE",
+    "source": "cosing_inci"
+   }
+  ]
+ },
+ "restricted": {
+  "R0001": [
+   {
+    "name": "GLUTARAL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0002": [
+   {
+    "name": "DEHYDROACETIC ACID",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM DEHYDROACETATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0003": [
+   {
+    "name": "DIMETHYL OXAZOLIDINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0004": [
+   {
+    "name": "DIBROMOHEXAMIDINE ISETHIONATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0005": [
+   {
+    "name": "DIAZOLIDINYL UREA",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0006": [
+   {
+    "name": "DMDM HYDANTOIN",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0007": [
+   {
+    "name": "DICHLOROBENZYL ALCOHOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0009": [
+   {
+    "name": "METHYLISOTHIAZOLINONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0011": [
+   {
+    "name": "METHENAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0012": [
+   {
+    "name": "AMMONIUM BISULFITE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "AMMONIUM SULFITE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POTASSIUM METABISULFITE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POTASSIUM SULFITE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM BISULFITE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM METABISULFITE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM SULFITE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0013": [
+   {
+    "name": "BENZALKONIUM BROMIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "BENZALKONIUM CHLORIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "BENZALKONIUM SACCHARINATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "COCOALKONIUM CHLORIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0014": [
+   {
+    "name": "BENZETHONIUM CHLORIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0015": [
+   {
+    "name": "AMMONIUM BENZOATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "BENZOIC ACID",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "BUTYL BENZOATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CALCIUM BENZOATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ETHYL BENZOATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ISOBUTYL BENZOATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ISOPROPYL BENZOATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MAGNESIUM BENZOATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MEA-BENZOATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "METHYL BENZOATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "PHENYL BENZOATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POTASSIUM BENZOATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "PROPYL BENZOATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM BENZOATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0016": [
+   {
+    "name": "BENZYL ALCOHOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0017": [
+   {
+    "name": "BENZYLHEMIFORMAL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0018": [
+   {
+    "name": "SODIUM BORATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0019": [
+   {
+    "name": "5-BROMO-5-NITRO-1,3-DIOXANE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0020": [
+   {
+    "name": "2-BROMO-2-NITROPROPANE-1,3-DIOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0021": [
+   {
+    "name": "BROMOCHLOROPHENE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0022": [
+   {
+    "name": "MEA O-PHENYLPHENATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "O-PHENYLPHENOL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POTASSIUM O-PHENYLPHENATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM O-PHENYLPHENATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0023": [
+   {
+    "name": "CALCIUM SALICYLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MAGNESIUM SALICYLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MEA-SALICYLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POTASSIUM SALICYLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SALICYLIC ACID",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM SALICYLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "TEA-SALICYLATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0024": [
+   {
+    "name": "CETYLPYRIDINIUM CHLORIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0025": [
+   {
+    "name": "SODIUM LAUROYL SARCOSINATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0026": [
+   {
+    "name": "SODIUM IODATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0027": [
+   {
+    "name": "SODIUM HYDROXYMETHYLGLYCINATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0028": [
+   {
+    "name": "CALCIUM SORBATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POTASSIUM SORBATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM SORBATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SORBIC ACID",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "TEA-SORBATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0029": [
+   {
+    "name": "IODOPROPYNYL BUTYLCARBAMATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0030": [
+   {
+    "name": "LAURYL ISOQUINOLINIUM BROMIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0031": [
+   {
+    "name": "BEHENTRIMONIUM CHLORIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CETEARTRIMONIUM CHLORIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CETRIMONIUM BROMIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CETRIMONIUM CHLORIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "COCOTRIMONIUM CHLORIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "HYDROGENATED TALLOWTRIMONIUM CHLORIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURTRIMONIUM BROMIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURTRIMONIUM CHLORIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MYRTRIMONIUM BROMIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SOYTRIMONIUM CHLORIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "STEARTRIMONIUM BROMIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "STEARTRIMONIUM CHLORIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "TALLOWTRIMONIUM CHLORIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0032": [
+   {
+    "name": "ETHYL LAUROYL ARGINATE HCL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0033": [
+   {
+    "name": "MDM HYDANTOIN",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0035": [
+   {
+    "name": "CALCIUM UNDECYLENATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MEA-UNDECYLENATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POTASSIUM UNDECYLENATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM UNDECYLENATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "TEA-UNDECYLENATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "UNDECYLENIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0036": [
+   {
+    "name": "IMIDAZOLIDINYL UREA",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0037": [
+   {
+    "name": "ISOPROPYL CRESOLS",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "O-CYMEN-5-OL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0038": [
+   {
+    "name": "ZINC PYRITHIONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0039": [
+   {
+    "name": "QUATERNIUM-15",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0040": [
+   {
+    "name": "CHLOROBUTANOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0041": [
+   {
+    "name": "CHLOROXYLENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0042": [
+   {
+    "name": "P-CHLORO-M-CRESOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0043": [
+   {
+    "name": "CHLOROPHENE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0044": [
+   {
+    "name": "CHLORPHENESIN",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0045": [
+   {
+    "name": "CHLORHEXIDINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CHLORHEXIDINE DIACETATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CHLORHEXIDINE DIGLUCONATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CHLORHEXIDINE DIHYDROCHLORIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0046": [
+   {
+    "name": "CLIMBAZOLE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0048": [
+   {
+    "name": "TRICLOSAN",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0049": [
+   {
+    "name": "TRICLOCARBAN",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0050": [
+   {
+    "name": "PHENOXYETHANOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0051": [
+   {
+    "name": "PHENOXYISOPROPANOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0052": [
+   {
+    "name": "FORMIC ACID",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM FORMATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0054": [
+   {
+    "name": "AMMONIUM PROPIONATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CALCIUM PROPIONATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MAGNESIUM PROPIONATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POTASSIUM PROPIONATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "PROPIONIC ACID",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM PROPIONATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0055": [
+   {
+    "name": "PIROCTONE OLAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0058": [
+   {
+    "name": "HEXETIDINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0059": [
+   {
+    "name": "HEXAMIDINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "HEXAMIDINE DIISETHIONATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "HEXAMIDINE DIPARABEN",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "HEXAMIDINE PARABEN",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0060": [
+   {
+    "name": "DROMETRIZOLE TRISILOXANE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0061": [
+   {
+    "name": "DROMETRIZOLE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0062": [
+   {
+    "name": "DIGALLOYL TRIOLEATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0063": [
+   {
+    "name": "DISODIUM PHENYL DIBENZIMIDAZOLE TETRASULFONATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0064": [
+   {
+    "name": "DIETHYLHEXYL BUTAMIDO TRIAZONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0065": [
+   {
+    "name": "DIETHYLAMINO HYDROXYBENZOYL HEXYL BENZOATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0066": [
+   {
+    "name": "METHYLENE BIS-BENZOTRIAZOLYL TETRAMETHYLBUTYLPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0067": [
+   {
+    "name": "4-METHYLBENZYLIDENE CAMPHOR",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0068": [
+   {
+    "name": "METHOXYPROPYLAMINO CYCLOHEXENYLIDENE ETHOXYETHYLCYANOACETATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0069": [
+   {
+    "name": "MENTHYL ANTHRANILATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0070": [
+   {
+    "name": "BENZOPHENONE-3",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0071": [
+   {
+    "name": "BENZOPHENONE-4",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0072": [
+   {
+    "name": "BENZOPHENONE-8",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0073": [
+   {
+    "name": "BUTYL METHOXYDIBENZOYLMETHANE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0074": [
+   {
+    "name": "BIS-ETHYLHEXYLOXYPHENOL METHOXYPHENYL TRIAZINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0075": [
+   {
+    "name": "CINOXATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0076": [
+   {
+    "name": "ETHYL DIHYDROXYPROPYL PABA",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0077": [
+   {
+    "name": "OCTOCRYLENE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0078": [
+   {
+    "name": "ETHYLHEXYL DIMETHYL PABA",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0079": [
+   {
+    "name": "ETHYLHEXYL METHOXYCINNAMATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0080": [
+   {
+    "name": "ETHYLHEXYL SALICYLATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0081": [
+   {
+    "name": "ETHYLHEXYL TRIAZONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0082": [
+   {
+    "name": "ISOAMYL P-METHOXYCINNAMATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0083": [
+   {
+    "name": "POLYSILICONE-15",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0084": [
+   {
+    "name": "PHENYLENE BIS-DIPHENYLTRIAZINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0085": [
+   {
+    "name": "CI 77947",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ZINC OXIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0086": [
+   {
+    "name": "TEREPHTHALYLIDENE DICAMPHOR SULFONIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0087": [
+   {
+    "name": "TRIS-BIPHENYL TRIAZINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0088": [
+   {
+    "name": "TEA-SALICYLATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0089": [
+   {
+    "name": "CI 77891",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "TITANIUM DIOXIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0090": [
+   {
+    "name": "PHENYLBENZIMIDAZOLE SULFONIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0091": [
+   {
+    "name": "HOMOSALATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0092": [
+   {
+    "name": "4-NITRO-O-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0093": [
+   {
+    "name": "2-METHYL-5-HYDROXYETHYLAMINOPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0094": [
+   {
+    "name": "2-AMINO-3-HYDROXYPYRIDINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0095": [
+   {
+    "name": "4-AMINO-M-CRESOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0096": [
+   {
+    "name": "4-AMINO-2-HYDROXYTOLUENE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0097": [
+   {
+    "name": "5-AMINO-6-CHLORO-o-CRESOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0098": [
+   {
+    "name": "M-AMINOPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0099": [
+   {
+    "name": "P-AMINOPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0100": [
+   {
+    "name": "2,4-DIAMINOPHENOXYETHANOL HCL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0102": [
+   {
+    "name": "p-PHENYLENEDIAMINE HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0103": [
+   {
+    "name": "HYDROXYPROPYL BIS(N-HYDROXYETHYL-P-PHENYLENEDIAMINE) HCL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0104": [
+   {
+    "name": "TOLUENE-2,5-DIAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0105": [
+   {
+    "name": "p-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0106": [
+   {
+    "name": "N-PHENYL-P-PHENYLENEDIAMINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "N-PHENYL-P-PHENYLENEDIAMINE HCL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "N-PHENYL-P-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0107": [
+   {
+    "name": "PICRAMIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0108": [
+   {
+    "name": "4-NITRO-o-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0109": [
+   {
+    "name": "P-METHYLAMINOPHENOL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "P-METHYLAMINOPHENOL SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0110": [
+   {
+    "name": "4-AMINO-2-HYDROXYTOLUENE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0111": [
+   {
+    "name": "M-AMINOPHENOL SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0112": [
+   {
+    "name": "p-AMINOPHENOL SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0113": [
+   {
+    "name": "TOLUENE-2,5-DIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0114": [
+   {
+    "name": "p-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0115": [
+   {
+    "name": "N,N-BIS(2-HYDROXYETHYL)-P-PHENYLENEDIAMINE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0116": [
+   {
+    "name": "2,6-DIAMINOPYRIDINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0117": [
+   {
+    "name": "2,4-DIAMINOPHENOL HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0118": [
+   {
+    "name": "1,5-NAPHTHALENEDIOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0119": [
+   {
+    "name": "SODIUM PICRAMATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0120": [
+   {
+    "name": "1-HYDROXYETHYL 4,5-DIAMINO PYRAZOLE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0121": [
+   {
+    "name": "HYDROXYBENZOMORPHOLINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0122": [
+   {
+    "name": "6-HYDROXYINDOLE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0123": [
+   {
+    "name": "1-NAPHTHOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0124": [
+   {
+    "name": "RESORCINOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0125": [
+   {
+    "name": "2-METHYLRESORCINOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0126": [
+   {
+    "name": "GALLIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0127": [
+   {
+    "name": "BASIC ORANGE 31",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0128": [
+   {
+    "name": "BASIC RED 51",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0129": [
+   {
+    "name": "BASIC YELLOW 87",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0130": [
+   {
+    "name": "SODIUM PERBORATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0131": [
+   {
+    "name": "HYDROGEN PEROXIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM CARBONATE PEROXIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0132": [
+   {
+    "name": "AMMONIUM PERSULFATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POTASSIUM PERSULFATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM PERSULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0133": [
+   {
+    "name": "INDIGOFERA TINCTORIA EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "INDIGOFERA TINCTORIA LEAF",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "INDIGOFERA TINCTORIA LEAF EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "INDIGOFERA TINCTORIA LEAF POWDER",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0134": [
+   {
+    "name": "FERROUS SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0135": [
+   {
+    "name": "SILVER SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0137": [
+   {
+    "name": "2,7-NAPHTHALENEDIOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0138": [
+   {
+    "name": "HC YELLOW NO. 10",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0139": [
+   {
+    "name": "2,6-DIMETHOXY-3,5-PYRIDINEDIAMINE HCL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0140": [
+   {
+    "name": "DIHYDROXYINDOLINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "DIHYDROXYINDOLINE HBr",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0141": [
+   {
+    "name": "HYDROXYETHYL-2-NITRO-P-TOLUIDINE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0142": [
+   {
+    "name": "3-METHYLAMINO-4-NITROPHENOXYETHANOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0143": [
+   {
+    "name": "PHENYL METHYL PYRAZOLONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0145": [
+   {
+    "name": "2,6-DIHYDROXYETHYLAMINOTOLUENE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0146": [
+   {
+    "name": "2-HYDROXYETHYLAMINO-5-NITROANISOLE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0147": [
+   {
+    "name": "6-METHOXY-2-METHYLAMINO-3-AMINOPYRIDINE HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0148": [
+   {
+    "name": "4-NITROPHENYL AMINOETHYLUREA",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0149": [
+   {
+    "name": "HC RED NO. 10",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "HC RED NO. 11",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0150": [
+   {
+    "name": "4-AMINO-3-NITROPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0151": [
+   {
+    "name": "HC RED NO. 13",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0152": [
+   {
+    "name": "3-AMINO-2,4-DICHLOROPHENOL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "3-AMINO-2,4-DICHLOROPHENOL HCL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0153": [
+   {
+    "name": "HC VIOLET NO. 1",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0154": [
+   {
+    "name": "2-AMINO-4-HYDROXYETHYLAMINOANISOLE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "2-AMINO-4-HYDROXYETHYLAMINOANISOLE SULFATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0155": [
+   {
+    "name": "HC ORANGE NO. 2",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0156": [
+   {
+    "name": "2-AMINO-6-CHLORO-4-NITROPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0157": [
+   {
+    "name": "2-CHLORO-6-ETHYLAMINO-4-NITROPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0158": [
+   {
+    "name": "1,3-Bis-(2,4-Diaminophenoxy) Propane HCl",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "1,3-BIS-(2,4-DIAMINOPHENOXY)PROPANE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0159": [
+   {
+    "name": "4-HYDROXYPROPYLAMINO-3-NITROPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0160": [
+   {
+    "name": "2-HYDROXYETHYL PICRAMIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0161": [
+   {
+    "name": "HYDROXYETHYL-3,4-METHYLENEDIOXYANILINE HCL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0162": [
+   {
+    "name": "3-NITRO-P-HYDROXYETHYLAMINOPHENOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0163": [
+   {
+    "name": "HC BLUE NO. 2",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0164": [
+   {
+    "name": "HC VIOLET No. 2",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0165": [
+   {
+    "name": "HYDROXYPROPYL BIS(N-HYDROXYETHYL-P-PHENYLENEDIAMINE) HCL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0167": [
+   {
+    "name": "PLATONIN",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "QUATERNIUM-45",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "QUATERNIUM-51",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "QUATERNIUM-73",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0169": [
+   {
+    "name": "CALCIUM PEROXIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "HYDROGEN PEROXIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MAGNESIUM PEROXIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "PVP-HYDROGEN PEROXIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM CARBONATE PEROXIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM PERBORATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "STRONTIUM PEROXIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "UREA PEROXIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ZINC PEROXIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0170": [
+   {
+    "name": "GLYOXAL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0171": [
+   {
+    "name": "Nonoxynol-8",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0172": [
+   {
+    "name": "alpha-DAMASCONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0173": [
+   {
+    "name": "DIAMINOPYRIMIDINE OXIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0174": [
+   {
+    "name": "ARACHIS HYPOGAEA FLOUR",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ARACHIS HYPOGAEA FRUIT EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ARACHIS HYPOGAEA OIL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ARACHIS HYPOGAEA SEEDCOAT EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "HYDROGENATED PEANUT OIL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "PEANUT ACID",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "PEANUT GLYCERIDES",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "PEANUT OIL PEG-6 ESTERS",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "PEANUTAMIDE MEA",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POTASSIUM PEANUTATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM PEANUTATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SULFATED PEANUT OIL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0175": [
+   {
+    "name": "C12-14 PARETH-12",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "C12-14 PARETH-7",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-10",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-11",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-12",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-13",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-14",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-15",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-16",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-2",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-20",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-21",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-23",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-25",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-3",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-30",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-38",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-4",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-40",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-50",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-6",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-7",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-8",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LAURETH-9",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0176": [
+   {
+    "name": "RESORCINOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0177": [
+   {
+    "name": "DELTA-DAMASCONE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ROSE KETONE-3",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0178": [
+   {
+    "name": "Damascenone",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ROSE KETONE-4",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0179": [
+   {
+    "name": "ROSE KETONE-5",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0180": [
+   {
+    "name": "cis-ROSE KETONE-2",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0182": [
+   {
+    "name": "trans-ROSE KETONE-2",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0183": [
+   {
+    "name": "trans-ROSE KETONE-3",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0184": [
+   {
+    "name": "trans-ROSE KETONE-5",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0185": [
+   {
+    "name": "LITHIUM HYDROXIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0186": [
+   {
+    "name": "TAGETES PATULA FLOWER EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "TAGETES PATULA FLOWER OIL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0187": [
+   {
+    "name": "TAGETES MINUTA FLOWER EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "TAGETES MINUTA FLOWER OIL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0188": [
+   {
+    "name": "MUSK XYLENE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0189": [
+   {
+    "name": "MUSK KETONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0190": [
+   {
+    "name": "3-METHYLNON-2-ENENITRILE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0191": [
+   {
+    "name": "METHYL 2-OCTYNOATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0192": [
+   {
+    "name": "METHYL OCTINE CARBONATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0193": [
+   {
+    "name": "p-METHYLHYDROCINNAMIC ALDEHYDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0194": [
+   {
+    "name": "METHYLHEPTADIENONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0195": [
+   {
+    "name": "SCENTENAL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0196": [
+   {
+    "name": "AMMONIUM BISULFITE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "AMMONIUM SULFITE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POTASSIUM METABISULFITE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POTASSIUM SULFITE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM BISULFITE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM METABISULFITE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM SULFITE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0197": [
+   {
+    "name": "BEHENTRIMONIUM CHLORIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0198": [
+   {
+    "name": "4-tert-BUTYLDIHYDROCINNAMALDEHYDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0199": [
+   {
+    "name": "BUTYLPHENYL METHYLPROPIONAL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0200": [
+   {
+    "name": "DIMETHYLOL ETHYLENE THIOUREA",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0201": [
+   {
+    "name": "TOCOPHEROL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0202": [
+   {
+    "name": "CYCLOMETHICONE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CYCLOTETRASILOXANE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0203": [
+   {
+    "name": "CYCLOMETHICONE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CYCLOPENTASILOXANE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0204": [
+   {
+    "name": "CALCIUM SALICYLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MAGNESIUM SALICYLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MEA-SALICYLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POTASSIUM SALICYLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SALICYLIC ACID",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM SALICYLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "TEA-SALICYLATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0205": [
+   {
+    "name": "CETRIMONIUM CHLORIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "STEARTRIMONIUM CHLORIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0206": [
+   {
+    "name": "SODIUM NITRITE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0207": [
+   {
+    "name": "LIQUIDAMBAR ORIENTALIS BALSAM OIL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LIQUIDAMBAR ORIENTALIS RESIN EXTRACT",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0209": [
+   {
+    "name": "ACETYL CYSTEINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CYSTEINE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CYSTEINE HCl",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0210": [
+   {
+    "name": "SILVER NITRATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0211": [
+   {
+    "name": "AMYLVINYLCARBINYL ACETATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0212": [
+   {
+    "name": "AMYLCYCLOPENTENONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0213": [
+   {
+    "name": "ACETYL HEXAMETHYL INDAN",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0214": [
+   {
+    "name": "ACETYL HEXAMETHYL TETRALIN",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0215": [
+   {
+    "name": "Human Epidermal Growth Factor",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0216": [
+   {
+    "name": "ALCLOXA",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0217": [
+   {
+    "name": "ALLYL HEPTINE CARBONATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0218": [
+   {
+    "name": "POTASSIUM CHLORATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM CHLORATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0219": [
+   {
+    "name": "AMMONIA",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "AMMONIUM HYDROXIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0220": [
+   {
+    "name": "ETHYL LAUROYL ARGINATE HCL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0222": [
+   {
+    "name": "DISODIUM ETIDRONATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ETIDRONIC ACID",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "TETRAPOTASSIUM ETIDRONATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "TETRASODIUM ETIDRONATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0224": [
+   {
+    "name": "DIBUTYL OXALATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "DIETHYL OXALATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "DIISOBUTYL OXALATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "DIISOPROPYL OXALATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "DILITHIUM OXALATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "DIMETHYL OXALATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "DIPOTASSIUM OXALATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "DIPROPYL OXALATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "OXALIC ACID",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM OXALATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0225": [
+   {
+    "name": "UREA",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0226": [
+   {
+    "name": "ISOBERGAMATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0227": [
+   {
+    "name": "ISOCYCLOGERANIOL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0228": [
+   {
+    "name": "ZINC PHENOLSULFONATE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0229": [
+   {
+    "name": "ZINC PYRITHIONE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0230": [
+   {
+    "name": "AMMONIUM THIOGLYCOLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CALCIUM THIOGLYCOLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CALCIUM THIOGLYCOLATE HYDROXIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CYSTEAMINE THIOGLYCOLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "ETHANOLAMINE THIOGLYCOLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MAGNESIUM THIOGLYCOLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "POTASSIUM THIOGLYCOLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM THIOGLYCOLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "STRONTIUM THIOGLYCOLATE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "THIOGLYCOLIC ACID",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0231": [
+   {
+    "name": "CALCIUM HYDROXIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0232": [
+   {
+    "name": "COMMIPHORA ERYTHREA GLABRESCENS GUM EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "COMMIPHORA ERYTHREA GLABRESCENS GUM OIL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0233": [
+   {
+    "name": "CUMINUM CYMINUM FRUIT EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CUMINUM CYMINUM FRUIT OIL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CUMINUM CYMINUM SEED EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "CUMINUM CYMINUM SEED POWDER",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0234": [
+   {
+    "name": "QUININE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0235": [
+   {
+    "name": "CHLORAMINE T",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0236": [
+   {
+    "name": "TOLUENE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0238": [
+   {
+    "name": "TRICLOSAN",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0239": [
+   {
+    "name": "TRICLOCARBAN",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0240": [
+   {
+    "name": "PERILLALDEHYDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0241": [
+   {
+    "name": "MYROXYLON BALSAMUM PEREIRAE BALSAM EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MYROXYLON BALSAMUM PEREIRAE BALSAM OIL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MYROXYLON PEREIRAE OIL",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "MYROXYLON PEREIRAE RESIN",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0242": [
+   {
+    "name": "POTASSIUM HYDROXIDE",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "SODIUM HYDROXIDE",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0244": [
+   {
+    "name": "LIQUIDAMBAR STYRACIFLUA BALSAM EXTRACT",
+    "source": "cosing_inci"
+   },
+   {
+    "name": "LIQUIDAMBAR STYRACIFLUA OIL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0245": [
+   {
+    "name": "3-Propylidenephthalide",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0246": [
+   {
+    "name": "HYDROLYZED WHEAT PROTEIN",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0247": [
+   {
+    "name": "trans-2-HEXENAL",
+    "source": "cosing_inci"
+   }
+  ],
+  "R0248": [
+   {
+    "name": "2-HEXYLIDENECYCLOPENTANONE",
+    "source": "cosing_inci"
+   }
+  ]
+ }
+}
