@@ -1,0 +1,68 @@
+{
+ "checked_at": "2026-12-11T12:47:51+00:00",
+ "endpoint": "https://regulatory-data-api.onrender.com/v1/mfds/compliance-check",
+ "deploy_commit": "4d4c5c4",
+ "probes": [
+  {
+   "input": "Hydroquinone",
+   "verdict": "prohibited",
+   "annex": "별표 1",
+   "reference": "MFDS 고시 제2026-19호 별표 1",
+   "matched_inci": "HYDROQUINONE"
+  },
+  {
+   "input": "Lead acetate",
+   "verdict": "prohibited",
+   "annex": "별표 1",
+   "reference": "MFDS 고시 제2026-19호 별표 1",
+   "matched_inci": "LEAD ACETATE"
+  },
+  {
+   "input": "Naphthalene",
+   "verdict": "prohibited",
+   "annex": "별표 1",
+   "reference": "MFDS 고시 제2026-19호 별표 1",
+   "matched_inci": null
+  },
+  {
+   "input": "Mercuric Oxide",
+   "verdict": "prohibited",
+   "annex": "별표 1",
+   "reference": "MFDS 고시 제2026-19호 별표 1",
+   "matched_inci": "MERCURIC OXIDE"
+  },
+  {
+   "input": "Phenoxyethanol",
+   "verdict": "restricted",
+   "annex": "별표 2",
+   "reference": "MFDS 고시 제2026-19호 별표 2",
+   "matched_inci": "Phenoxyethanol"
+  },
+  {
+   "input": "DMDM Hydantoin",
+   "verdict": "restricted",
+   "annex": "별표 2",
+   "reference": "MFDS 고시 제2026-19호 별표 2",
+   "matched_inci": "DMDM Hydantoin"
+  },
+  {
+   "input": "Not A Real Ingredient",
+   "verdict": "no_restriction_found",
+   "annex": null,
+   "reference": null,
+   "matched_inci": null
+  }
+ ],
+ "rule_edition": "화장품 안전기준 등에 관한 규정 (식약처 고시 제2026-19호, 시행 2026-03-18)",
+ "table_coverage": {
+  "prohibited_annex1": 1077,
+  "restricted_annex2": 248,
+  "allergens": 26,
+  "annex1_with_english_name": 635,
+  "annex1_with_inci_name": 304,
+  "annex2_with_english_name": 230,
+  "annex2_with_inci_name": 230,
+  "english_names_note": "영문명은 CAS 번호가 일치하는 경우에만 붙였습니다(EU CosIng INCI 사전명, EU 1223/2009 별표 II 영문 원문). 한글명을 영문으로 옮겨 적은 값은 없습니다. 별표 1의 나머지 항목은 의약품 성분·식물 추출물 분류처럼 INCI 표시명 자체가 없는 원료입니다.",
+  "edition_check": "표의 별표 1·2 항목(CAS 집합)을 식약처 고시 제2026-19호 원문(PDF)과 대조해 동일함을 확인했습니다(2026-12-11). verification/mfds-2026-19-annex-check.md 참고."
+ }
+}
