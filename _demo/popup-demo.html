@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>K-Beauty Ingredient Shield — popup demo</title>
+<link rel="stylesheet" href="lib/popup.css">
+<style>html,body{height:auto;}</style>
+</head>
+<body>
+  <header>
+    <h1>K-Beauty Ingredient Shield</h1>
+    <a href="#" id="open-settings">Settings</a>
+  </header>
+
+  <div id="notice-nokey" class="notice" hidden>
+    No API key set yet. <a href="#" id="notice-settings">Open settings</a> to add your key.
+  </div>
+
+  <label for="ingredients">Paste an ingredient list (INCI, English or Korean)</label>
+  <textarea id="ingredients" rows="6" placeholder="Water, Glycerin, Phenoxyethanol, ..."></textarea>
+
+  <div class="row">
+    <button id="check" type="button">Check ingredients</button>
+    <button id="clear" type="button" class="secondary">Clear</button>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <div id="result"></div>
+
+  <script src="data.js"></script>
+  <script src="lib/shared.js"></script>
+  <script src="lib/report.js"></script>
+  <script>
+    /* Screenshot harness only: stand in for the extension runtime so popup.js
+       renders a real captured API response without any network call. */
+    window.chrome = {
+      storage: { local: {
+        get: async function () { return { apiKey: 'demo-key' }; },
+        set: async function () {},
+        remove: async function () {}
+      } },
+      tabs: { query: async function () { return []; }, sendMessage: async function () { return {}; } },
+      scripting: { executeScript: async function () {} },
+      runtime: {
+        sendMessage: async function () {
+          return { ok: true, model: KBIS.normalizeResponse(window.__ENVELOPE) };
+        },
+        openOptionsPage: function () {},
+        lastError: null
+      }
+    };
+  </script>
+  <script src="lib/popup.js"></script>
+  <script>
+    window.addEventListener('load', function () {
+      var ta = document.getElementById('ingredients');
+      ta.value = window.__TEXT;
+      document.getElementById('check').click();
+      var want = Number(new URLSearchParams(location.search).get('scroll') || 0);
+      var tries = 0;
+      var timer = setInterval(function () {
+        if (document.querySelector('.kbis-report')) {
+          clearInterval(timer);
+          if (want) window.scrollTo(0, want);
+          document.documentElement.setAttribute('data-ready', '1');
+        } else if (++tries > 60) { clearInterval(timer); }
+      }, 50);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>K-Beauty Ingredient Shield — screenshot stage</title>
+<style>
+  :root { --teal:#0f766e; --ink:#1f2933; --muted:#52606d; --line:#e4e7eb; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#dfe8ea; }
+  #stage {
+    position:relative; width:1280px; height:800px; overflow:hidden;
+    background:linear-gradient(155deg,#f6fafb 0%,#e9f1f2 52%,#dde9eb 100%);
+    font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    color:var(--ink);
+  }
+
+  /* ---------- shift card (browser window) ---------- */
+  #pageCard {
+    position:absolute; background:#fff; border-radius:14px; overflow:hidden;
+    box-shadow:0 18px 44px rgba(20,50,55,.16), 0 2px 6px rgba(20,50,55,.08);
+    border:1px solid rgba(15,118,110,.10);
+  }
+  #pageCard .titlebar { height:34px; background:#f3f6f7; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:6px; padding:0 12px; }
+  #pageCard .dot { width:9px; height:9px; border-radius:50%; background:#d7dee2; }
+  #pageCard .url { margin-left:10px; flex:1; height:20px; border-radius:10px; background:#fff; border:1px solid #e4e9ec; color:#8a949e; font-size:11px; line-height:19px; padding:0 10px; }
+
+  /* ---------- mock shop ---------- */
+  .shop { color:#26313a; }
+  .shop .topbar { display:flex; align-items:center; gap:22px; padding:14px 24px; border-bottom:1px solid var(--line); }
+  .shop .logo { font-weight:800; letter-spacing:-.4px; font-size:19px; color:var(--teal); }
+  .shop .logo span { color:#8fb3ae; font-weight:600; font-size:11px; letter-spacing:1.4px; margin-left:6px; vertical-align:2px; }
+  .shop nav { display:flex; gap:16px; font-size:12.5px; color:#4b5763; }
+  .shop .tools { margin-left:auto; display:flex; gap:14px; font-size:12.5px; color:#6b7783; }
+  .shop .crumbs { padding:10px 24px; font-size:11.5px; color:#8a949e; border-bottom:1px solid #f0f3f5; }
+  .pdp { display:flex; gap:22px; padding:20px 24px 28px; }
+  .gallery { width:250px; flex:0 0 250px; }
+  .hero-shot { width:250px; height:250px; border-radius:12px; background:linear-gradient(160deg,#eef6f4,#dbeae6 60%,#cfe3dd); display:flex; align-items:center; justify-content:center; position:relative; }
+  .jar { width:118px; height:132px; border-radius:12px 12px 16px 16px; background:linear-gradient(170deg,#ffffff,#eaf1ee 70%,#dbe6e1); box-shadow:0 10px 18px rgba(20,60,60,.12), inset 0 -6px 10px rgba(0,0,0,.04); position:relative; }
+  .jar:before { content:""; position:absolute; left:-6px; right:-6px; top:-16px; height:22px; border-radius:8px; background:linear-gradient(180deg,#0f766e,#0b5f58); }
+  .jar:after { content:"HANEUL"; position:absolute; inset:44px 0 auto 0; text-align:center; font-size:10px; letter-spacing:1.6px; color:#6d8a84; font-weight:700; }
+  .thumbs { display:flex; gap:8px; margin-top:8px; }
+  .thumbs i { display:block; width:56px; height:56px; border-radius:8px; background:linear-gradient(160deg,#f1f7f5,#dfeae6); border:1px solid #e8eef0; }
+  .info { flex:1; min-width:0; }
+  .brandline { font-size:10.5px; letter-spacing:2px; color:#8b9aa2; font-weight:700; }
+  .info h1 { font-size:21px; line-height:1.25; margin:4px 0 6px; letter-spacing:-.3px; }
+  .rating { font-size:12px; color:#7b8792; margin-bottom:8px; }
+  .rating b { color:#f2a20c; }
+  .price { font-size:19px; font-weight:800; margin:6px 0 2px; }
+  .price s { color:#a9b3bb; font-weight:500; font-size:13px; margin-left:8px; }
+  .ship { font-size:11.5px; color:#8a949e; }
+  .cta { display:flex; gap:8px; margin:12px 0 14px; }
+  .cta .buy { background:#0f766e; color:#fff; border-radius:8px; padding:10px 22px; font-weight:700; font-size:13px; }
+  .cta .wish { border:1px solid #d8e0e3; border-radius:8px; padding:10px 14px; font-size:13px; color:#5b6873; }
+  .desc { font-size:12.5px; color:#5b6873; margin:0 0 12px; }
+  .block { border-top:1px solid #edf1f3; padding-top:11px; }
+  .block-h { font-weight:700; font-size:12.5px; margin-bottom:5px; }
+  .ing { font-size:12.5px; line-height:1.75; color:#3b4752; margin:0; }
+  .ing mark { border-radius:2px; padding:0 2px; color:inherit; }
+  mark.kbis-banned { background:#f8c9c6; border-bottom:2px solid #b3261e; }
+  mark.kbis-restricted { background:#ffe9a8; border-bottom:2px solid #f5b301; }
+  mark.kbis-allergen { background:#e2d8f7; border-bottom:2px solid #6f4fc2; }
+  .legend { display:flex; gap:12px; font-size:11px; color:#7b8792; margin-top:9px; flex-wrap:wrap; }
+  .legend span { display:flex; align-items:center; gap:5px; }
+  .legend i { width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  /* ---------- popup window ---------- */
+  #popWrap {
+    position:absolute; width:400px; border-radius:12px; overflow:hidden; background:#fff;
+    box-shadow:0 22px 50px rgba(15,60,60,.24), 0 2px 8px rgba(15,60,60,.10);
+    border:1px solid rgba(15,118,110,.14);
+  }
+  #popWrap .chrome-hint { display:flex; align-items:center; gap:7px; padding:7px 10px; background:#f3f6f7; border-bottom:1px solid var(--line); }
+  #popWrap .ext-ico { width:16px; height:16px; border-radius:4px; background:#0f766e; position:relative; }
+  #popWrap .ext-ico:after { content:""; position:absolute; left:4px; top:4.5px; width:8px; height:4px; border-left:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(-45deg); }
+  #popWrap .chrome-hint b { font-size:11.5px; color:#4b5763; font-weight:600; }
+  #popWrap .pin { margin-left:auto; font-size:11px; color:#98a3ac; }
+  #pop { display:block; width:400px; border:0; }
+
+  /* ---------- on-page panel replica (matches content.js) ---------- */
+  .kbis-panel { position:absolute; width:380px; max-height:640px; overflow:auto; background:#fff; color:#1f2933; border-radius:12px; box-shadow:0 12px 34px rgba(15,50,55,.28); font:13px/1.45 system-ui,sans-serif; }
+  .kbis-head { position:sticky; top:0; display:flex; align-items:center; justify-content:space-between; background:#0f766e; color:#fff; padding:9px 13px; font-weight:700; font-size:13px; }
+  .kbis-close { background:transparent; border:0; color:#fff; font-size:18px; line-height:1; }
+  .kbis-body { padding:12px 13px 14px; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <div id="pageCard">
+    <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url" id="fakeUrl"></span></div>
+    <div class="shop">
+      <div class="topbar">
+        <div class="logo">glowlab<span>GLOBAL</span></div>
+        <nav><span>Skincare</span><span>Makeup</span><span>Body</span><span>Hair</span><span>Offers</span></nav>
+        <div class="tools"><span>Search</span><span>Wishlist</span><span>Cart</span></div>
+      </div>
+      <div class="crumbs">Home &nbsp;/&nbsp; Skincare &nbsp;/&nbsp; Moisturisers &nbsp;/&nbsp; Rice Water Barrier Cream</div>
+      <div class="pdp">
+        <div class="gallery">
+          <div class="hero-shot"><div class="jar"></div></div>
+          <div class="thumbs"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="info">
+          <div class="brandline">HANEUL LAB</div>
+          <h1>Rice Water Barrier Cream</h1>
+          <div class="rating"><b>★★★★☆</b> 4.6 · 1,284 reviews · 50 ml</div>
+          <div class="price">$24.00 <s>$32.00</s></div>
+          <div class="ship">Free shipping over $60 · Ships from Seoul in 1–2 days</div>
+          <div class="cta"><div class="buy">Add to cart</div><div class="wish">♡ Wishlist</div></div>
+          <p class="desc">A ceramide-rich daily cream with fermented rice water for dry and sensitised skin. Fragrance-free formula, dermatologist tested.</p>
+          <div class="block">
+            <div class="block-h">Full ingredients</div>
+            <p class="ing" id="ing"></p>
+            <div class="legend">
+              <span><i style="background:#b3261e"></i>Prohibited (Annex 1)</span>
+              <span><i style="background:#f5b301"></i>Restricted (Annex 2)</span>
+              <span><i style="background:#6f4fc2"></i>Fragrance allergen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="popWrap">
+    <div class="chrome-hint"><span class="ext-ico"></span><b>K-Beauty Ingredient Shield</b><span class="pin">Extensions</span></div>
+    <iframe id="pop" title="popup"></iframe>
+  </div>
+
+  <div id="panelReplica" class="kbis-panel" hidden>
+    <div class="kbis-head"><span>K-Beauty Ingredient Shield</span><span class="kbis-close">×</span></div>
+    <div class="kbis-body" id="panelBody"></div>
+  </div>
+
+</div>
+
+<script src="lib/shared.js"></script>
+<script src="lib/report.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  var mode = Number(new URLSearchParams(location.search).get('mode') || 1);
+  var env = window.__ENVELOPE;
+  var model = KBIS.normalizeResponse(env);
+  var text = window.__TEXT;
+  var stage = document.getElementById('stage');
+  var pageCard = document.getElementById('pageCard');
+  var popWrap = document.getElementById('popWrap');
+  var panel = document.getElementById('panelReplica');
+
+  document.getElementById('fakeUrl').textContent =
+    'glowlab-global.com/skincare/rice-water-barrier-cream';
+  document.getElementById('ing').innerHTML = highlight(text, model.items);
+
+  function esc(s) {
+    return s.replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function highlight(t, items) {
+    var map = new Map();
+    items.forEach(function (it) {
+      it.terms.forEach(function (term) {
+        var k = term.toLowerCase();
+        if (!map.has(k)) map.set(k, it.severity);
+      });
+    });
+    var terms = Array.from(map.keys()).sort(function (a, b) { return b.length - a.length; });
+    var lower = t.toLowerCase(), out = '', i = 0;
+    while (i < t.length) {
+      var hit = null;
+      for (var j = 0; j < terms.length; j++) {
+        if (lower.startsWith(terms[j], i)) { hit = terms[j]; break; }
+      }
+      if (hit) {
+        out += '<mark class="kbis-' + map.get(hit) + '">' + esc(t.slice(i, i + hit.length)) + '</mark>';
+        i += hit.length;
+      } else {
+        out += esc(t[i]); i += 1;
+      }
+    }
+    return out;
+  }
+
+  var reportStyle = document.createElement('style');
+  reportStyle.textContent = KBIS.REPORT_CSS;
+  document.head.appendChild(reportStyle);
+
+  if (mode === 2) {
+    // Full-bleed product page with the on-page report panel.
+    pageCard.style.cssText += 'left:0;top:0;width:1280px;height:800px;border-radius:0;border:0;box-shadow:none;';
+    pageCard.querySelector('.pdp').style.cssText += 'max-width:1180px;margin:0 auto;padding:28px 24px 40px;';
+    pageCard.querySelector('.gallery').style.cssText += 'width:330px;flex:0 0 330px;';
+    pageCard.querySelector('.hero-shot').style.cssText += 'width:330px;height:330px;';
+    pageCard.querySelector('.info h1').style.cssText += 'font-size:26px;';
+    pageCard.querySelector('.ing').style.cssText += 'font-size:14px;line-height:1.95;';
+    popWrap.hidden = true;
+    panel.hidden = false;
+    panel.style.right = '26px';
+    panel.style.bottom = '26px';
+    document.getElementById('panelBody').appendChild(KBIS.renderReport(document, model));
+    window.__panel = panel;
+  } else {
+    pageCard.style.cssText += 'left:55px;top:28px;width:730px;height:744px;';
+    pageCard.style.paddingBottom = '0';
+    popWrap.style.left = '825px';
+    popWrap.style.top = '96px';
+    var pop = document.getElementById('pop');
+    pop.style.height = '596px';
+    pop.src = 'popup-demo.html';
+    panel.hidden = true;
+  }
+  document.documentElement.setAttribute('data-ready', '1');
+})();
+</script>
+</body>
+</html>

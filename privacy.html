@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — K-Beauty Ingredient Shield</title>
+<meta name="description" content="Privacy policy for the K-Beauty Ingredient Shield Chrome extension.">
+<link rel="icon" href="icon128.png">
+<style>
+  :root { --teal:#0f766e; --ink:#1f2933; --muted:#52606d; --line:#e4e7eb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; color:var(--ink); background:#f7f9fa; }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 24px 64px; }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:14px; padding:24px 0; }
+  .brand img { width:44px; height:44px; }
+  .brand h1 { font-size:20px; margin:0; }
+  .brand a { color:var(--muted); font-size:13px; text-decoration:none; }
+  main { padding-top: 30px; }
+  h2 { font-size:19px; margin:34px 0 10px; }
+  h3 { font-size:16px; margin:20px 0 6px; }
+  p, li { color:#2b3540; }
+  ul { padding-left: 20px; }
+  li { margin: 5px 0; }
+  a { color: var(--teal); }
+  .meta { color:var(--muted); font-size:14px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 18px; }
+  .meta div { margin:2px 0; }
+  strong { color:#16202a; }
+  code { background:#eef1f4; border-radius:4px; padding:1px 5px; font-size:14px; }
+  .note { border-left:4px solid var(--teal); background:#eef7f6; border-radius:6px; padding:12px 16px; margin:18px 0; }
+  footer { border-top:1px solid var(--line); background:#fff; color:var(--muted); font-size:13px; padding:18px 0 36px; margin-top:36px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap brand">
+    <img src="icon128.png" alt="">
+    <div>
+      <h1>K-Beauty Ingredient Shield — Privacy Policy</h1>
+      <a href="index.html">← Extension home</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="meta">
+    <div><strong>Last updated:</strong> 12 December 2026</div>
+    <div><strong>Publisher:</strong> Yuna K. (individual developer)</div>
+    <div><strong>Contact:</strong> <a href="mailto:myyoon4@gmail.com">myyoon4@gmail.com</a></div>
+    <div><strong>Applies to:</strong> the K-Beauty Ingredient Shield Chrome extension, version 1.0.0</div>
+  </div>
+
+  <h2>What the extension does</h2>
+  <p>K-Beauty Ingredient Shield checks cosmetic ingredient lists that you select or paste against Korean MFDS (Ministry of
+  Food and Drug Safety) cosmetic ingredient rules, and shows the matches as highlights and a report.</p>
+
+  <h2>Data we handle</h2>
+  <ul>
+    <li><strong>Ingredient text you submit.</strong> When, and only when, you click "Check ingredients", the text you
+      selected or pasted is sent over HTTPS to <code>https://regulatory-data-api.onrender.com</code> so it can be
+      screened. The extension does not read, collect or transmit other page content, URLs, page titles or browsing
+      history.</li>
+    <li><strong>Your API key.</strong> Stored locally in your browser (<code>chrome.storage.local</code>) and sent only to
+      the server above, in a request header (<code>X-API-Key</code>), to authenticate your requests. You can remove it at
+      any time on the extension's Settings page.</li>
+  </ul>
+  <p>The extension has no account, no sign-in, no analytics, no advertising and no tracking of any kind. It contains no
+  remote code: every script is inside the installed package.</p>
+
+  <h2>What the extension does not do</h2>
+  <ul>
+    <li>No analytics, advertising or tracking.</li>
+    <li>No sale, rental or sharing of your data with third parties.</li>
+    <li>No collection of your name, email address, location, contacts, health information or browsing history.</li>
+    <li>No use of your data for creditworthiness, lending or any purpose unrelated to the single purpose above.</li>
+  </ul>
+
+  <h2>Server-side handling</h2>
+  <p>The API that performs the screening:</p>
+  <ul>
+    <li><strong>Does not store the ingredient text.</strong> The text is held in memory only for the length of the request
+      (typically a fraction of a second) and is discarded when the response is returned. It is not written to disk, a
+      database or an application log.</li>
+    <li><strong>Does not log API keys.</strong> Keys are compared in constant time and are never written to logs; only a
+      non-identifying key label is used internally to attribute usage.</li>
+    <li><strong>Produces no per-user profile.</strong> The response carries a random request ID, a processing time and a
+      usage counter (number of products checked) used for billing and troubleshooting.</li>
+    <li><strong>Hosting logs.</strong> The service runs on Render, which records standard HTTP access logs for security,
+      abuse prevention and uptime (request path, HTTP status, response time, IP address, timestamp). Ingredient text is not
+      part of those logs. These platform logs are kept for the hosting provider's default operational retention window and
+      are accessible only to the service operator.</li>
+    <li><strong>No third parties.</strong> The screening itself is offline: the rule table is bundled with the service, and
+      no ingredient text is sent to MFDS, to any government portal or to any other third party.</li>
+  </ul>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>You decide what to submit: the extension sends nothing until you click "Check ingredients".</li>
+    <li>You can remove your API key at any time on the Settings page, and uninstalling the extension deletes its local
+      storage.</li>
+    <li>You may request information about, or deletion of, anything associated with your API key by writing to
+      <a href="mailto:myyoon4@gmail.com">myyoon4@gmail.com</a>.</li>
+  </ul>
+
+  <h2>Limited Use</h2>
+  <div class="note">The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy,
+  including the Limited Use requirements. Data collected through the extension is used only to provide the single purpose
+  described above.</div>
+
+  <h2>Children</h2>
+  <p>The extension is not directed to children under 13 and does not knowingly collect data from them.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the updated version will be published at this address with a new "Last updated" date.</p>
+
+  <h2>Disclaimer</h2>
+  <p>Results are informational and not legal, regulatory or medical advice. Ingredient names are matched exactly after
+  normalisation; an ingredient the rule table does not carry is not screened. Always verify against the official MFDS
+  notice, the product label and your importer or regulatory adviser.</p>
+</main>
+
+<footer>
+  <div class="wrap">K-Beauty Ingredient Shield · Published by Yuna K. · <a href="index.html">Home</a></div>
+</footer>
+</body>
+</html>

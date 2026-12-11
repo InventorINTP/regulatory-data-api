@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-Beauty Ingredient Shield — Chrome extension</title>
+<meta name="description" content="Screen Korean cosmetic ingredient lists against MFDS prohibited and restricted ingredient rules while you shop.">
+<link rel="icon" href="icon128.png">
+<style>
+  :root { --teal:#0f766e; --ink:#1f2933; --muted:#52606d; --line:#e4e7eb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; color:var(--ink); background:#f7f9fa; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:14px; padding:28px 0; }
+  .brand img { width:56px; height:56px; }
+  .brand h1 { font-size:24px; margin:0; letter-spacing:-.2px; }
+  .brand p { margin:2px 0 0; color:var(--muted); font-size:14px; }
+  main { padding: 36px 0 56px; }
+  h2 { font-size:19px; margin:34px 0 10px; }
+  p, li { color:#2b3540; }
+  .lead { font-size:18px; color:#33414f; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px 24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:16px; }
+  .grid .card h3 { margin:0 0 6px; font-size:15px; color:var(--teal); }
+  .grid .card p { margin:0; font-size:14px; color:var(--muted); }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  a { color: var(--teal); }
+  .btn { display:inline-block; background:var(--teal); color:#fff; text-decoration:none; padding:11px 18px; border-radius:8px; font-weight:600; margin:10px 8px 0 0; }
+  .btn.ghost { background:#fff; color:var(--teal); border:1px solid var(--teal); }
+  footer { border-top:1px solid var(--line); background:#fff; padding:22px 0 40px; color:var(--muted); font-size:13px; }
+  code { background:#eef1f4; border-radius:4px; padding:1px 5px; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap brand">
+    <img src="icon128.png" alt="">
+    <div>
+      <h1>K-Beauty Ingredient Shield</h1>
+      <p>Chrome extension · Korean MFDS ingredient screening for K-beauty shoppers, importers and buyers</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="lead">Select an ingredient list on any product page — or paste it — and get an English report of the
+  ingredients that Korean rules prohibit, restrict or require on the label, with the legal reference for each.</p>
+
+  <a class="btn" href="privacy.html">Privacy policy</a>
+  <a class="btn ghost" href="mailto:myyoon4@gmail.com?subject=Ingredient%20Shield%20API%20key">Request an API key</a>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Prohibited (Annex 1)</h3>
+      <p>Matches against the 1,077 ingredients the MFDS bans from cosmetics, with the notice reference and CAS number.</p>
+    </div>
+    <div class="card">
+      <h3>Restricted (Annex 2)</h3>
+      <p>Restricted ingredients with the permitted limit and the section they fall under, so you know what to check on the label.</p>
+    </div>
+    <div class="card">
+      <h3>Fragrance allergens</h3>
+      <p>The 26 fragrance allergens that must be declared on a Korean label — a labelling duty, not a use ban.</p>
+    </div>
+  </div>
+
+  <h2>How it works</h2>
+  <div class="card">
+    <ul>
+      <li>Open a product page (for example Olive Young Global, YesStyle or a brand's own shop) and select the full ingredient list, or paste it into the popup.</li>
+      <li>Click <strong>Check ingredients</strong>. Nothing is sent until you do.</li>
+      <li>Matches are highlighted on the page and listed in the report with the verdict, the limit and the legal reference.</li>
+      <li>The report also says how many ingredients were looked up and which ones the rule table does not carry. It never calls a product "safe" or "compliant".</li>
+    </ul>
+  </div>
+
+  <h2>What it is not</h2>
+  <div class="card">
+    <p style="margin:0">An informational screening aid, not legal, regulatory or medical advice. Ingredient names are matched
+    exactly after normalisation, so a name the rule table does not carry is not screened. Concentrations are not judged.
+    Always verify against the official MFDS notice, the product label and your importer or regulatory adviser.</p>
+  </div>
+
+  <h2>API access</h2>
+  <div class="card">
+    <p style="margin:0">The extension is a client for the Regulatory Data API at
+    <code>https://regulatory-data-api.onrender.com</code>. A key is needed; email
+    <a href="mailto:myyoon4@gmail.com?subject=Ingredient%20Shield%20API%20key">myyoon4@gmail.com</a> with the subject
+    "Ingredient Shield API key". A free evaluation key is provided, and paid plans for higher volume follow the same terms
+    as the Regulatory Data API listing.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Published by Yuna K. (individual developer) · <a href="mailto:myyoon4@gmail.com">myyoon4@gmail.com</a><br>
+    Not affiliated with, endorsed by or sponsored by Olive Young, YesStyle, the Korean Ministry of Food and Drug Safety
+    (MFDS) or any cosmetics brand.
+  </div>
+</footer>
+</body>
+</html>
