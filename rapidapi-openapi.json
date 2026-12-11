@@ -14,7 +14,7 @@
     "/v1/mfds/compliance-check": {
       "post": {
         "summary": "MFDS ingredient compliance check",
-        "description": "Screens a cosmetic ingredient list (INCI) against Korea MFDS Annex 1 (banned) and Annex 2 (restricted) and returns a per-ingredient verdict with the MFDS rule and any concentration limit. Offline and deterministic: no upstream call, answers in milliseconds. Single product (inciText) or a batch (products, up to 200 per call).",
+        "description": "Screens a cosmetic ingredient list (INCI) against Korea MFDS Annex 1 (banned) and Annex 2 (restricted) and returns a per-ingredient verdict with the MFDS rule and any concentration limit. Offline and deterministic: no upstream call, answers in milliseconds. Single product (inciText) or a batch (products, up to 200 per call). Every flag carries legal_basis (instrument, annex, parent article); data.sourceErrors lists anything that stopped the check from being complete, so an empty verdict is never mistaken for a pass.",
         "operationId": "mfdsComplianceCheck",
         "requestBody": {
           "required": true,
