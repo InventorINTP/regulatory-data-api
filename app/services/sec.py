@@ -5,6 +5,7 @@ address is configuration (SEC_USER_AGENT_EMAIL), never a request parameter.
 """
 from __future__ import annotations
 
+from ..provenance import source_error
 from ..schemas import SecRequest
 from ..vendor.sec.core import Config as SecConfig
 from ..vendor.sec.core import collect
@@ -51,6 +52,8 @@ async def run(payload: SecRequest, ctx: Ctx) -> tuple[dict, int]:
             "note": "public EDGAR data; credit the SEC as the source. Form D names individuals - "
                     "treat them as personal data for outreach.",
         },
+        "sourceErrors": [source_error("SEC EDGAR", "data_gap", str(gap), severity="warning")
+                         for gap in gaps],
         "items": items,
     }
     return data, len(items)
