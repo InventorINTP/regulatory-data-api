@@ -6,6 +6,10 @@
 RapidAPI / Render / Fly.io 배포를 전제로 만들었고, 액터 코어는 `app/vendor/`에 내장되어 있어
 **Apify 런타임 없이, 네트워크 없이(MFDS) 단독 실행**됩니다.
 
+## Guides (English)
+
+- [FDA aesthetic laser recall alerts with n8n](docs/guides/fda-aesthetic-laser-recall-alerts-n8n.md) — what the 2026 openFDA data shows for product code `GEX`, a free Python script, the one-call `/v1/fda/aesthetic-radar` version, and a daily n8n alert in about 15 minutes.
+
 ## 엔드포인트
 
 | 메서드 · 경로 | 무엇 | 과금 단위 |
