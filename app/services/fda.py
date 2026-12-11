@@ -5,6 +5,7 @@ exactly as in the Actor. The HTTP transport is injectable for tests.
 """
 from __future__ import annotations
 
+from ..provenance import source_error
 from ..schemas import FdaRequest
 from ..vendor.fda.openfda import OpenFDAClient, OpenFDAError
 from ..vendor.fda.pipeline import collect, parse_input, run_summary, select_items
@@ -39,8 +40,13 @@ async def run(payload: FdaRequest, ctx: Ctx) -> tuple[dict, int]:
     if report.errors and not items:
         raise ApiError(502, "upstream_error", "openFDA requests failed: " + "; ".join(report.errors)[:300])
 
+    # report.errors holds per-query failures. Total failure already raised above; a partial
+    # failure used to vanish into a normal-looking 200, so it is surfaced here.
+    source_errors = [source_error("openFDA", "query_failed", str(msg)[:300], retryable=True)
+                     for msg in report.errors]
     data = {
         "summary": run_summary(cfg, report, len(items), items=items),
+        "sourceErrors": source_errors,
         "items": items,
         "queries": report.queries,
     }

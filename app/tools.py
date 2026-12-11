@@ -42,6 +42,9 @@ TOOLS: tuple[ToolSpec, ...] = (
             "화장품 안전기준 등에 관한 규정 (MFDS Notice 2025-63). Returns a verdict per product, every "
             "Annex 1 (prohibited) and Annex 2 (restricted, with limit %) hit, the 26 fragrance "
             "allergens, and a coverage figure so a low match rate is not mistaken for a pass. "
+            "Every flag carries `legal_basis` (instrument, annex, parent article); `sourceErrors` "
+            "says when a clean result is less trustworthy than it looks (e.g. English names cannot "
+            "match Annex 1, or the table trails the current notice). "
             "Offline rule table: no API key, no network, deterministic."
         ),
         model=MfdsRequest,

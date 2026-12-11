@@ -34,8 +34,11 @@ from typing import Callable
 
 import httpx
 
+from ..provenance import source_error
 from ..schemas import KrEnforcementRequest, KrRecallsRequest, KrTestFailuresRequest
 from . import ApiError, Ctx
+
+SOURCE_NAME = "foodsafetykorea.go.kr"
 
 UNITS_LABEL = "records"
 
@@ -167,6 +170,9 @@ def _normalise_enforcement(row: dict) -> dict:
         "measure": _clean(row.get("dsps_typecd_nm")),
         "measure_date": _iso_date(row.get("dsps_dcsndt")),
         "law": _clean(row.get("laword_cd_nm")),
+        # Same provider value under the cross-endpoint name. Not inferred: the portal
+        # states which law was broken, and only that string is passed through.
+        "legal_basis": _clean(row.get("laword_cd_nm")),
         "violation": _clean(row.get("viltcn")),
     }
 
@@ -367,14 +373,27 @@ async def _collect(dataset: Dataset, payload, ctx: Ctx) -> dict:
     rows: list[dict] = []
     total: int | None = None
     scanned = 0
+    source_errors: list[dict] = []
     async with client:
         if since:
             # Newest first: walk pages until a page reaches past the cutoff.
             max_scan = 40
             upstream_page = 1
             while upstream_page <= max_scan and len(rows) < cap:
-                total, page_rows = await client.fetch(dataset, field_code=field_code, keyword=keyword,
-                                                      start_idx=upstream_page, show_cnt=page_size)
+                try:
+                    total, page_rows = await client.fetch(dataset, field_code=field_code, keyword=keyword,
+                                                          start_idx=upstream_page, show_cnt=page_size)
+                except ApiError as exc:
+                    if upstream_page == 1:
+                        raise            # nothing read at all: that is a failure, not a result
+                    # Later page failed: keep what was read and say the scan is incomplete,
+                    # so a short list is not mistaken for "nothing else happened since".
+                    source_errors.append(source_error(
+                        SOURCE_NAME, "partial_scan",
+                        f"Page {upstream_page} of {dataset.key} could not be read ({exc.message}); "
+                        f"results cover only the {scanned} page(s) read before it.",
+                        retryable=True, pages_read=scanned, failed_page=upstream_page))
+                    break
                 scanned += 1
                 if not page_rows:
                     break
@@ -392,9 +411,16 @@ async def _collect(dataset: Dataset, payload, ctx: Ctx) -> dict:
         if total is None:
             # 행정처분 carries no total outside its rows, and a page past the end is an
             # empty list, so read one row from page 1 to report the real total.
-            total, _ = await client.fetch(dataset, field_code=field_code, keyword=keyword,
-                                          start_idx=1, show_cnt=1)
-            scanned += 1
+            try:
+                total, _ = await client.fetch(dataset, field_code=field_code, keyword=keyword,
+                                              start_idx=1, show_cnt=1)
+                scanned += 1
+            except ApiError as exc:
+                source_errors.append(source_error(
+                    SOURCE_NAME, "total_unavailable",
+                    f"The rows were read but the total count could not be ({exc.message}); "
+                    f"paging.total is 0 because it is unknown, not because the list is empty.",
+                    retryable=True))
 
     items = []
     for row in rows[:cap]:
@@ -418,6 +444,7 @@ async def _collect(dataset: Dataset, payload, ctx: Ctx) -> dict:
         "paging": {"page": page if not since else 1, "pageSize": page_size,
                    "total": total or 0, "returned": len(items), "scannedPages": scanned or 1,
                    "since": since},
+        "sourceErrors": source_errors,
         "items": items,
     }
 

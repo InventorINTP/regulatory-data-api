@@ -36,6 +36,25 @@ RapidAPI / Render / Fly.io 배포를 전제로 만들었고, 액터 코어는 `a
 
 오류는 `{"ok": false, "error": {"code": "invalid_input", "message": "…", "request_id": "…"}}`.
 
+### 근거 법령과 소스 상태 — `legal_basis` · `sourceErrors`
+
+* `legal_basis` — `/v1/mfds/compliance-check`의 모든 플래그(`prohibited_ingredients` 등)에 붙고(고시명·별표·상위 조문·효과),
+  `data.legal_basis`에는 **아무것도 걸리지 않은 경우에도** 대조한 법령 목록과 규칙표 판(版)이 들어갑니다.
+  `/v1/kr/food/enforcement` 항목의 `legal_basis`는 식약처 포털이 적은 위반 법령을 그대로 넘긴 값입니다(추정 아님).
+* `sourceErrors` — 모든 도구의 `data`에 들어가는 배열. **비어 있을 때만** "모든 소스가 응답했고 입력을 평가할 수 있었다"는 뜻입니다.
+  항목: `{source, kind, severity, message, retryable, …}`. `severity: "error"`는 응답 일부가 빠졌다는 뜻,
+  `"warning"`은 응답은 완전하지만 "걸린 것 없음"을 그대로 믿기 어렵다는 뜻입니다.
+
+| kind | 도구 | 의미 |
+|---|---|---|
+| `english_names_unavailable_annex1` | mfds | 별표 1(사용금지)은 한글 원료명으로만 매칭됩니다. 영문 INCI만 보내면 `prohibited`가 나올 수 없음 |
+| `rule_table_superseded` | mfds | 내장 규칙표가 식약처 최신 고시 번호(`app/provenance.py`의 `CURRENT_NOTICES`)보다 오래됨 |
+| `partial_scan` / `total_unavailable` | kr/food | `since` 스캔이 중간에 끊겼거나 총건수를 못 읽음 — 짧은 목록이 "더 없음"이 아님 |
+| `query_failed` | fda | openFDA 일부 쿼리 실패(전부 실패하면 기존대로 502) |
+| `data_gap` | sec | EDGAR에서 일부 필드를 못 채움 |
+
+규칙표를 읽지 못하면 200 + 빈 결과가 아니라 **503 `rule_table_unavailable`** 입니다.
+
 ## 인증
 
 * `X-API-Key: <key>` 또는 `Authorization: Bearer <key>` (MCP 클라이언트는 보통 Bearer).
