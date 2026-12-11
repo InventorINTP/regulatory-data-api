@@ -59,7 +59,7 @@ Discovery methods (`initialize`, `ping`, `tools/list`, `resources/list`, `prompt
 }
 ```
 
-Subscribed on RapidAPI instead of holding a direct key? RapidAPI proxies **every** path, `/mcp` included, and RapidAPI stamps `X-RapidAPI-Proxy-Secret` on the request, which this service accepts (verified — see §6):
+Subscribed on RapidAPI instead of holding a direct key? RapidAPI proxies **every** path, `/mcp` included, and RapidAPI stamps `X-RapidAPI-Proxy-Secret` on the request, which this service accepts (verified — see §5):
 
 ```json
 {
@@ -224,7 +224,7 @@ Or skip `call-actor` and call the Actor tool directly with the same input object
 | `inventorintp/fda-aesthetic-device-maude-radar` | openFDA 510(k)/PMA, MAUDE and device recalls for aesthetic devices | `{"aestheticPresets": ["laser_devices"], "daysBack": 30}` | $4.90 / 1,000 device records |
 | `inventorintp/sec-edgar-form-d-radar` | SEC Form D private placements, filings, XBRL | `{"query": "biotech", "sinceDate": "2026-12-01"}` | $5.00 / 1,000 rows |
 
-Every Actor is also callable over plain REST (no MCP): see §4.4.
+Every Actor is also callable over plain REST (no MCP): see §3.4.
 
 ---
 
