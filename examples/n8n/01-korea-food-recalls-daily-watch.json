@@ -1,0 +1,124 @@
+{
+  "name": "Korea food recalls — daily watch (MFDS via RapidAPI)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "b1e0c1a2-0001-4a01-9001-000000000001",
+      "name": "Every day at 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://regulatory-data-api.p.rapidapi.com/v1/kr/food/recalls",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rapidapi-key",
+              "value": "YOUR_RAPIDAPI_KEY"
+            },
+            {
+              "name": "x-rapidapi-host",
+              "value": "regulatory-data-api.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ since: $now.minus(8, 'days').toISODate(), pageSize: 50 }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "b1e0c1a2-0002-4a02-9002-000000000002",
+      "name": "MFDS recalls (RapidAPI)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nif (!res || res.ok !== true) {\n  return [{ json: { count: 0, error: (res && res.error) || { code: 'no_response' } } }];\n}\nconst data = res.data || {};\nconst items = data.items || [];\nconst rows = items.map(function (r) {\n  return {\n    product: r.product_name,\n    company: r.company,\n    food_type: r.food_type,\n    reason: r.recall_reason,\n    ordered_on: r.recall_ordered_on,\n    published_on: r.published_on\n  };\n});\nconst lines = rows.slice(0, 10).map(function (r) {\n  return '• ' + r.product + ' (' + r.company + ') — ' + r.reason;\n});\nreturn [{ json: {\n  count: rows.length,\n  since: (data.paging && data.paging.since) || null,\n  units: (res.meta && res.meta.units) || 0,\n  lines: lines.join('\\n'),\n  rows: rows\n} }];\n"
+      },
+      "id": "b1e0c1a2-0003-4a03-9003-000000000003",
+      "name": "Keep new recalls",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 0]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0123456789",
+          "mode": "list"
+        },
+        "text": "=MFDS 회수·판매중지 알림 — {{ $json.count }}건 (기준일 {{ $json.since }} 이후)\n{{ $json.lines }}"
+      },
+      "id": "b1e0c1a2-0004-4a04-9004-000000000004",
+      "name": "Slack alert (pick credential + channel)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [720, 0],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Every day at 08:00": {
+      "main": [
+        [
+          {
+            "node": "MFDS recalls (RapidAPI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MFDS recalls (RapidAPI)": {
+      "main": [
+        [
+          {
+            "node": "Keep new recalls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep new recalls": {
+      "main": [
+        [
+          {
+            "node": "Slack alert (pick credential + channel)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "meta": {
+    "description": "Pull MFDS food recalls published in the last 8 days and post the new ones to Slack. Replace YOUR_RAPIDAPI_KEY, then enable the Slack node."
+  }
+}

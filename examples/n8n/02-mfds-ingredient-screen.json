@@ -1,0 +1,85 @@
+{
+  "name": "MFDS ingredient screen — batch (RapidAPI)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c2f1d3b4-0001-4b01-9001-000000000011",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://regulatory-data-api.p.rapidapi.com/v1/mfds/compliance-check",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rapidapi-key",
+              "value": "YOUR_RAPIDAPI_KEY"
+            },
+            {
+              "name": "x-rapidapi-host",
+              "value": "regulatory-data-api.p.rapidapi.com"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"products\": [\n    { \"name\": \"Brightening serum\", \"inci\": \"Water, Glycerin, Hydroquinone, Phenoxyethanol, Limonene\" },\n    { \"name\": \"Daily cream\", \"inci\": \"Water, Glycerin, Butylene Glycol\" }\n  ]\n}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "c2f1d3b4-0002-4b02-9002-000000000012",
+      "name": "MFDS compliance check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "const res = $input.first().json;\nif (!res || res.ok !== true) {\n  return [{ json: { error: (res && res.error) || { code: 'no_response' } } }];\n}\nconst data = res.data || {};\nconst results = data.results || [];\nconst out = results.map(function (p) {\n  const prohibited = p.prohibited_ingredients || [];\n  const restricted = p.restricted_ingredients || [];\n  const allergens = p.fragrance_allergens || [];\n  return {\n    json: {\n      product: p.product_name,\n      verdict: p.verdict,\n      prohibited: prohibited.map(function (i) { return i.ingredient; }),\n      restricted: restricted.map(function (i) {\n        return i.ingredient + (i.limit ? ' (limit ' + i.limit + ')' : '');\n      }),\n      allergens: allergens.map(function (i) { return i.ingredient; }),\n      legal_provisions: prohibited.concat(restricted).map(function (i) {\n        return (i.legal_basis && i.legal_basis.provision) || '';\n      }),\n      unmatched: p.unmatched_ingredients || [],\n      regulation: (data.report && data.report.regulation_reference) || null,\n      source_errors: data.sourceErrors || []\n    }\n  };\n});\nif (out.length === 0) {\n  return [{ json: { verdict: 'no_rows', source_errors: data.sourceErrors || [] } }];\n}\nreturn out;\n"
+      },
+      "id": "c2f1d3b4-0003-4b03-9003-000000000013",
+      "name": "One row per product",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 0]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "MFDS compliance check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "MFDS compliance check": {
+      "main": [
+        [
+          {
+            "node": "One row per product",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "meta": {
+    "description": "Screen up to 200 products per call against the MFDS cosmetic annexes and emit one row per product with every hit and its legal provision. Replace YOUR_RAPIDAPI_KEY and edit the products array."
+  }
+}

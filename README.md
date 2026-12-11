@@ -8,6 +8,7 @@ RapidAPI / Render / Fly.io 배포를 전제로 만들었고, 액터 코어는 `a
 
 ## Guides (English)
 
+- [MCP · n8n copy-paste examples](examples/mcp-n8n.md) — Claude Desktop / Cursor `mcpServers` JSON for this server's `/mcp` and for the official Apify MCP server (`@apify/actors-mcp-server`, real Actor IDs), n8n HTTP Request settings, and three importable workflows under [`examples/n8n/`](examples/n8n/).
 - [FDA aesthetic laser recall alerts with n8n](docs/guides/fda-aesthetic-laser-recall-alerts-n8n.md) — what the 2026 openFDA data shows for product code `GEX`, a free Python script, the one-call `/v1/fda/aesthetic-radar` version, and a daily n8n alert in about 15 minutes.
 
 ## 엔드포인트

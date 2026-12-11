@@ -1,0 +1,85 @@
+{
+  "name": "Korea company KYB — Apify Actor run (run-sync)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "d3a2e4c5-0001-4c01-9001-000000000021",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/inventorintp~korea-corporate-kyb-radar/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "YOUR_APIFY_TOKEN"
+            },
+            {
+              "name": "clean",
+              "value": "true"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"companies\": [\"삼성전자\", \"메리츠자산운용\"],\n  \"mode\": \"company_profile\"\n}",
+        "options": {
+          "timeout": 300000
+        }
+      },
+      "id": "d3a2e4c5-0002-4c02-9002-000000000022",
+      "name": "KYB Radar (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nif (!Array.isArray(data)) {\n  return [{ json: { error: data } }];\n}\nif (data.length === 0) {\n  return [{ json: { rows: 0, note: 'empty dataset — check the companies input' } }];\n}\nreturn data.map(function (row) {\n  return { json: row };\n});\n"
+      },
+      "id": "d3a2e4c5-0003-4c03-9003-000000000023",
+      "name": "One item per dataset row",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 0]
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "KYB Radar (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "KYB Radar (Apify)": {
+      "main": [
+        [
+          {
+            "node": "One item per dataset row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "meta": {
+    "description": "Run inventorintp/korea-corporate-kyb-radar and get the dataset rows in the same response. Replace YOUR_APIFY_TOKEN and edit the companies array. Billed per company-record event."
+  }
+}
