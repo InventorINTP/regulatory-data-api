@@ -47,7 +47,8 @@ RapidAPI / Render / Fly.io 배포를 전제로 만들었고, 액터 코어는 `a
 
 | kind | 도구 | 의미 |
 |---|---|---|
-| `english_names_unavailable_annex1` | mfds | 별표 1(사용금지)은 한글 원료명으로만 매칭됩니다. 영문 INCI만 보내면 `prohibited`가 나올 수 없음 |
+| `english_names_partial_annex1` | mfds | 별표 1(사용금지) 1,077개 중 영문명이 있는 항목은 635개(INCI 표시명 304개). 매칭되지 않은 영문 성분이 있어 '걸린 것 없음'을 그대로 믿기 어려움 — 한글 전성분을 함께 보내야 완전 대조 |
+| `english_names_unavailable_annex1` | mfds | (예전 상태) 별표 1에 영문명이 하나도 없을 때. 지금 표에는 해당 없음 |
 | `rule_table_superseded` | mfds | 내장 규칙표가 식약처 최신 고시 번호(`app/provenance.py`의 `CURRENT_NOTICES`)보다 오래됨 |
 | `partial_scan` / `total_unavailable` | kr/food | `since` 스캔이 중간에 끊겼거나 총건수를 못 읽음 — 짧은 목록이 "더 없음"이 아님 |
 | `query_failed` | fda | openFDA 일부 쿼리 실패(전부 실패하면 기존대로 502) |

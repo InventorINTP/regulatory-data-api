@@ -54,27 +54,59 @@ def test_clean_result_still_names_what_it_was_screened_against(client: TestClien
     assert {i["key"] for i in data["legal_basis"]} == {"cosmetic_safety_standard", "allergen_labelling"}
 
 
-def test_english_only_list_is_warned_that_annex_1_cannot_match(client: TestClient):
+def test_english_only_list_is_warned_that_annex_1_is_only_partly_covered(client: TestClient):
     data = client.post("/v1/mfds/compliance-check",
-                       json={"inciText": "Water, Hydroquinone, Glycerin"}).json()["data"]
-    assert data["results"][0]["prohibited_count"] == 0   # the limitation the warning is about
-    warn = next(e for e in data["sourceErrors"] if e["kind"] == "english_names_unavailable_annex1")
+                       json={"inciText": "Water, Glycerin, Sodium Hyaluronate"}).json()["data"]
+    assert data["results"][0]["verdict"] == "no_restriction_found"
+    warn = next(e for e in data["sourceErrors"] if e["kind"] == "english_names_partial_annex1")
     assert warn["severity"] == "warning"
     assert warn["affected_results"] == [0]
-    assert warn["annex1_english_names"] == 0
+    assert warn["annex1_entries"] == 1077
+    assert 0 < warn["annex1_english_names"] < warn["annex1_entries"]
+
+
+def test_english_banned_ingredient_is_flagged(client: TestClient):
+    data = client.post("/v1/mfds/compliance-check",
+                       json={"inciText": "Water, Hydroquinone, Glycerin"}).json()["data"]
+    row = data["results"][0]
+    assert row["verdict"] == "prohibited"
+    flag = row["prohibited_ingredients"][0]
+    assert flag["ingredient"] == "Hydroquinone"
+    assert flag["legal_basis"]["provision"] == "별표 1"
+    assert flag["reference"] == "MFDS 고시 제2026-19호 별표 1"
+    # the flag explains itself without the Korean list
+    assert "english_names_partial_annex1" not in _kinds(data)
+
+
+@pytest.mark.parametrize("name,kind", [
+    ("Hydroquinone", "prohibited"),          # CosIng INCI name
+    ("Lead acetate", "prohibited"),           # EU Annex II wording, joined on CAS
+    ("Naphthalene", "prohibited"),
+    ("Phenoxyethanol", "restricted"),         # CosIng INCI, Annex 2
+    ("DMDM Hydantoin", "restricted"),
+    ("Not A Real Ingredient", None),          # unknown: never guessed into a flag
+])
+def test_english_names_match_by_cas_evidence_only(client: TestClient, name, kind):
+    data = client.post("/v1/mfds/compliance-check", json={"inciText": name}).json()["data"]
+    row = data["results"][0]
+    if kind is None:
+        assert row["verdict"] == "no_restriction_found"
+        return
+    assert row["verdict"] == kind
 
 
 def test_korean_list_has_no_english_name_warning(client: TestClient):
     data = client.post("/v1/mfds/compliance-check",
                        json={"inciText": "정제수, 글리세린, 히드로퀴논"}).json()["data"]
+    assert "english_names_partial_annex1" not in _kinds(data)
     assert "english_names_unavailable_annex1" not in _kinds(data)
 
 
 def test_batch_marks_only_the_english_product(client: TestClient):
     data = client.post("/v1/mfds/compliance-check", json={"products": [
         {"name": "KO", "inci": "정제수, 글리세린"},
-        {"name": "EN", "inci": "Water, Glycerin"}]}).json()["data"]
-    warn = next(e for e in data["sourceErrors"] if e["kind"] == "english_names_unavailable_annex1")
+        {"name": "EN", "inci": "Water, Glycerin, Sodium Hyaluronate"}]}).json()["data"]
+    warn = next(e for e in data["sourceErrors"] if e["kind"] == "english_names_partial_annex1")
     assert warn["affected_results"] == [1]
 
 

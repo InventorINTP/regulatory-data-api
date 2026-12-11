@@ -39,12 +39,14 @@ TOOLS: tuple[ToolSpec, ...] = (
         path="/v1/mfds/compliance-check",
         description=(
             "Screen cosmetic INCI lists (or Korean ingredient names) against the annexes of Korea's "
-            "화장품 안전기준 등에 관한 규정 (MFDS Notice 2025-63). Returns a verdict per product, every "
+            "화장품 안전기준 등에 관한 규정 (MFDS Notice 2026-19). Returns a verdict per product, every "
             "Annex 1 (prohibited) and Annex 2 (restricted, with limit %) hit, the 26 fragrance "
             "allergens, and a coverage figure so a low match rate is not mistaken for a pass. "
+            "Korean and English ingredient names both match (English names are tied to each annex row "
+            "by CAS number; Annex 1 coverage is partial and the response says so). "
             "Every flag carries `legal_basis` (instrument, annex, parent article); `sourceErrors` "
-            "says when a clean result is less trustworthy than it looks (e.g. English names cannot "
-            "match Annex 1, or the table trails the current notice). "
+            "says when a clean result is less trustworthy than it looks (e.g. an unmatched English "
+            "name, or the table trailing the current notice). "
             "Offline rule table: no API key, no network, deterministic."
         ),
         model=MfdsRequest,
