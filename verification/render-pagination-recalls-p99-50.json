@@ -1,0 +1,35 @@
+{
+ "ok": true,
+ "tool": "kr.food_recalls",
+ "data": {
+  "dataset": "recalls",
+  "dataset_label": "회수·판매중지 (recalls and sales suspensions)",
+  "source": {
+   "publisher": "Ministry of Food and Drug Safety (식품의약품안전처)",
+   "portal": "식품안전나라 (Food Safety Korea)",
+   "page": "https://www.foodsafetykorea.go.kr/portal/fooddanger/suspension.do?menu_no=2713&menu_grp=MENU_NEW02",
+   "note": "Public enforcement listing, read from the portal's own JSON endpoint. No key or account is required. Values stay in Korean exactly as published; field names are English."
+  },
+  "query": {
+   "text": null,
+   "field": null
+  },
+  "paging": {
+   "page": 99,
+   "pageSize": 50,
+   "total": 398,
+   "returned": 0,
+   "scannedPages": 1,
+   "since": null
+  },
+  "items": []
+ },
+ "meta": {
+  "request_id": "768ac9ba30924529",
+  "elapsed_ms": 1297.2,
+  "units": 0,
+  "units_label": "records",
+  "tool": "kr.food_recalls",
+  "version": "1.0.0"
+ }
+}
