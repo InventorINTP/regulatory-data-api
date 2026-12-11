@@ -176,7 +176,12 @@ KR_ENFORCEMENT = [
 
 
 def kr_food_handler(request: httpx.Request) -> httpx.Response:
-    """Stand-in for the 식품안전나라 list endpoints (paging + search_type honoured)."""
+    """Stand-in for the 식품안전나라 list endpoints (search_type + page honouring).
+
+    The portal reads ``start_idx`` as a 1-based **page number** with ``show_cnt``
+    rows per page, not as a row offset (verified against the live portal
+    2026-12-11: ``start_idx=51`` is page 51 and comes back empty).
+    """
     from urllib.parse import parse_qsl
 
     form = dict(parse_qsl(request.content.decode()))
@@ -199,13 +204,14 @@ def kr_food_handler(request: httpx.Request) -> httpx.Response:
     if keyword:
         rows = [r for r in rows if field and keyword in str(r.get(field, ""))]
     total = len(rows)
-    start = int(form.get("start_idx") or 1)
+    page = max(1, int(form.get("start_idx") or 1))
     count = int(form.get("show_cnt") or 10)
+    start = (page - 1) * count
     if path.endswith("searchAdministMeasureList.do"):
-        page = rows[:count]                      # real endpoint ignores start_idx
-        return httpx.Response(200, json=page)
+        # bare list, and a page past the end is an empty list with no total
+        return httpx.Response(200, json=rows[start:start + count])
     return httpx.Response(200, json={"total_cnt": total,
-                                     "list": rows[start - 1:start - 1 + count]})
+                                     "list": rows[start:start + count]})
 
 
 @pytest.fixture()

@@ -60,6 +60,36 @@ def test_recalls_page_through_the_provider(client: TestClient):
     assert body["meta"]["units"] == 1
 
 
+def test_page_2_is_not_empty_and_continues_page_1(client: TestClient):
+    # regression: the portal reads start_idx as a page number, so a row offset
+    # (pageSize+1) made every page after the first come back empty.
+    first = _envelope(client.post("/v1/kr/food/recalls", json={"page": 1, "pageSize": 2}))
+    second = _envelope(client.post("/v1/kr/food/recalls", json={"page": 2, "pageSize": 2}))
+    assert [i["recall_id"] for i in first["data"]["items"]] == ["3000238495", "3000226614"]
+    assert [i["recall_id"] for i in second["data"]["items"]] == ["3000100001"]
+    assert second["data"]["paging"]["total"] == 3
+    assert second["data"]["paging"]["returned"] == 1
+
+
+def test_test_failures_page_3_at_one_row_per_page(client: TestClient):
+    body = _envelope(client.post("/v1/kr/food/test-failures", json={"page": 3, "pageSize": 1}))
+    assert [i["product_name"] for i in body["data"]["items"]] == ["도라지환"]
+    assert body["data"]["paging"]["total"] == 3
+
+
+def test_page_past_the_end_is_empty_but_reports_the_total(client: TestClient):
+    body = _envelope(client.post("/v1/kr/food/recalls", json={"page": 9, "pageSize": 2}))
+    assert body["data"]["items"] == []
+    assert body["data"]["paging"]["total"] == 3
+
+
+def test_since_walks_more_than_one_page(client: TestClient):
+    # regression: the since scan used a row offset too, so it stopped after page 1.
+    body = _envelope(client.post("/v1/kr/food/recalls", json={"since": "2024-01-01", "pageSize": 1}))
+    assert [i["published_on"] for i in body["data"]["items"]] == ["2026-12-09", "2026-05-29", "2024-03-02"]
+    assert body["data"]["paging"]["scannedPages"] == 4
+
+
 def test_since_returns_only_new_records(client: TestClient):
     body = _envelope(client.post("/v1/kr/food/recalls", json={"since": "2025-01-01"}))
     assert body["data"]["paging"]["since"] == "2025-01-01"
@@ -96,7 +126,7 @@ def test_test_failure_search_by_test_item(client: TestClient):
     assert [i["product_name"] for i in body["data"]["items"]] == ["함초환"]
 
 
-def test_enforcement_windows_from_the_top(client: TestClient):
+def test_enforcement_pages_through_the_provider(client: TestClient):
     body = _envelope(client.post("/v1/kr/food/enforcement", json={"page": 2, "pageSize": 2}))
     items = body["data"]["items"]
     assert [i["record_id"] for i in items] == ["4749000"]
@@ -106,6 +136,15 @@ def test_enforcement_windows_from_the_top(client: TestClient):
     first = _envelope(client.post("/v1/kr/food/enforcement", json={"pageSize": 10}))["data"]["items"][0]
     assert first["law"] == "식품 등의 표시·광고에 관한 법률 위반"
     assert first["representative"] == "이**"
+
+
+def test_enforcement_page_past_the_end_reports_the_total(client: TestClient):
+    # 행정처분 answers an out-of-range page with an empty bare list, so the total is
+    # re-read from page 1 instead of being reported as 0.
+    body = _envelope(client.post("/v1/kr/food/enforcement", json={"page": 5, "pageSize": 2}))
+    assert body["data"]["items"] == []
+    assert body["data"]["paging"]["total"] == 3
+    assert body["data"]["paging"]["scannedPages"] == 2
 
 
 def test_include_raw_adds_the_provider_row(client: TestClient):

@@ -14,9 +14,13 @@ listing endpoints answer the same records as JSON with no key, no login and a
 ``robots.txt`` that allows crawling, so this module reads those and normalises
 them to English field names.
 
-The upstream contract is form-encoded POST + JSON. Pagination differs per
-dataset (two of the three honour ``start_idx``; 행정처분 ignores it and returns
-from the top), so the paging strategy is a property of the dataset definition.
+The upstream contract is form-encoded POST + JSON, and all three datasets share
+one paging model: ``start_idx`` is a **1-based page number** (the portal's own
+list pager posts ``start_idx`` = the page the visitor clicked) and ``show_cnt``
+is the rows per page. ``start_idx`` is *not* a row offset: a row offset such as
+``51`` is read as "page 51" and comes back as an empty list, which is how
+``page > 1`` used to return nothing. So ``page`` maps straight onto
+``start_idx``, with ``pageSize`` as ``show_cnt``.
 """
 from __future__ import annotations
 
@@ -45,7 +49,6 @@ HDR_COMMON = {
     "X-Requested-With": "XMLHttpRequest",
     "Accept": "application/json, text/javascript, */*; q=0.01",
 }
-MAX_WINDOW = 500          # the portal serves at most this many rows per call
 DEFAULT_MIN_INTERVAL = 0.3
 
 
@@ -177,7 +180,6 @@ class Dataset:
     page_url: str
     referer: str
     fields: dict[str, str]          # searchField -> provider search_type code
-    paging: str                     # "offset" (honours start_idx) | "window" (slice from top)
     normalise: Callable[[dict], dict]
     date_keys: tuple[str, ...]      # which normalised dates `since` compares against
 
@@ -190,7 +192,6 @@ DATASETS: dict[str, Dataset] = {
         page_url=BASE_URL + "/portal/fooddanger/suspension.do?menu_no=2713&menu_grp=MENU_NEW02",
         referer=BASE_URL + "/portal/fooddanger/suspension.do?menu_no=2713&menu_grp=MENU_NEW02",
         fields={"product": "01", "company": "02", "reason": "03", "food_type": "04"},
-        paging="offset",
         normalise=_normalise_recall,
         date_keys=("published_on", "recall_ordered_on", "recorded_at"),
     ),
@@ -202,7 +203,6 @@ DATASETS: dict[str, Dataset] = {
         referer=BASE_URL + "/portal/fooddanger/testUnfitDom.do?menu_no=2710&menu_grp=MENU_NEW02",
         fields={"company": "01", "address": "02", "product": "03",
                 "institution": "04", "test_item": "05", "food_type": "06"},
-        paging="offset",
         normalise=_normalise_test_failure,
         date_keys=("published_on", "recorded_at"),
     ),
@@ -213,7 +213,6 @@ DATASETS: dict[str, Dataset] = {
         page_url=BASE_URL + "/portal/fooddanger/administMeasureList.do?menu_no=2714&menu_grp=MENU_NEW02",
         referer=BASE_URL + "/portal/fooddanger/administMeasureList.do?menu_no=2714&menu_grp=MENU_NEW02",
         fields={"company": "01", "representative": "02", "measure": "03"},
-        paging="window",
         normalise=_normalise_enforcement,
         date_keys=("measure_date",),
     ),
@@ -252,7 +251,8 @@ class FoodSafetyClient:
         self._last = time.monotonic()
 
     async def fetch(self, dataset: Dataset, *, field_code: str, keyword: str,
-                    start_idx: int, show_cnt: int) -> tuple[int, list[dict]]:
+                    start_idx: int, show_cnt: int) -> tuple[int | None, list[dict]]:
+        """Read one portal page. ``start_idx`` is the page number, ``show_cnt`` the page size."""
         assert self._client is not None, "use FoodSafetyClient as a context manager"
         form = {
             "menu_no": "",
@@ -298,12 +298,23 @@ class FoodSafetyClient:
                        f"foodsafetykorea.go.kr could not be reached for {dataset.key} ({last_error}).")
 
 
-def _read_payload(dataset: Dataset, payload) -> tuple[int, list[dict]]:
-    """Normalise the three shapes the portal uses into (total, rows)."""
+def _read_payload(dataset: Dataset, payload) -> tuple[int | None, list[dict]]:
+    """Normalise the three shapes the portal uses into (total, rows).
+
+    ``total`` is None when the payload does not carry one: 행정처분 answers with a
+    bare row list whose rows each repeat ``total_count``, and an out-of-range page
+    comes back as an empty list with no count at all.
+    """
     if isinstance(payload, list):                       # 행정처분: bare list
-        rows = payload
-        total = int(rows[0].get("total_count") or len(rows)) if rows else 0
-        return total, [r for r in rows if isinstance(r, dict)]
+        rows = [r for r in payload if isinstance(r, dict)]
+        total: int | None = None
+        for row in rows:
+            try:
+                total = int(row.get("total_count"))
+                break
+            except (TypeError, ValueError):
+                continue
+        return total, rows
     if isinstance(payload, dict):
         rows = payload.get("list")
         if isinstance(rows, list):
@@ -354,24 +365,16 @@ async def _collect(dataset: Dataset, payload, ctx: Ctx) -> dict:
     client = FoodSafetyClient(transport=ctx.kr_food_transport,
                               min_interval=getattr(ctx.settings, "kr_food_min_interval", None))
     rows: list[dict] = []
-    total = 0
+    total: int | None = None
     scanned = 0
     async with client:
-        if since and dataset.paging == "window":
-            # 행정처분 ignores start_idx, so read one window and filter it.
-            total, top = await client.fetch(dataset, field_code=field_code, keyword=keyword,
-                                            start_idx=1, show_cnt=MAX_WINDOW)
-            scanned = 1
-            rows = [r for r in top
-                    if (_row_date(dataset.normalise(r), *dataset.date_keys) or "") >= since]
-        elif since:
+        if since:
             # Newest first: walk pages until a page reaches past the cutoff.
             max_scan = 40
             upstream_page = 1
             while upstream_page <= max_scan and len(rows) < cap:
-                start = (upstream_page - 1) * page_size + 1
                 total, page_rows = await client.fetch(dataset, field_code=field_code, keyword=keyword,
-                                                      start_idx=start, show_cnt=page_size)
+                                                      start_idx=upstream_page, show_cnt=page_size)
                 scanned += 1
                 if not page_rows:
                     break
@@ -381,16 +384,17 @@ async def _collect(dataset: Dataset, payload, ctx: Ctx) -> dict:
                 if len(fresh) < len(page_rows):
                     break
                 upstream_page += 1
-        elif dataset.paging == "offset":
-            start = (page - 1) * page_size + 1
-            total, rows = await client.fetch(dataset, field_code=field_code, keyword=keyword,
-                                             start_idx=start, show_cnt=page_size)
         else:
-            # 행정처분 ignores start_idx: read a window from the top and slice it.
-            need = min(MAX_WINDOW, page * page_size)
-            total, top = await client.fetch(dataset, field_code=field_code, keyword=keyword,
-                                            start_idx=1, show_cnt=need)
-            rows = top[(page - 1) * page_size: page * page_size]
+            # start_idx is the upstream page number, so our `page` maps onto it directly.
+            total, rows = await client.fetch(dataset, field_code=field_code, keyword=keyword,
+                                             start_idx=page, show_cnt=page_size)
+            scanned = 1
+        if total is None:
+            # 행정처분 carries no total outside its rows, and a page past the end is an
+            # empty list, so read one row from page 1 to report the real total.
+            total, _ = await client.fetch(dataset, field_code=field_code, keyword=keyword,
+                                          start_idx=1, show_cnt=1)
+            scanned += 1
 
     items = []
     for row in rows[:cap]:
@@ -411,8 +415,9 @@ async def _collect(dataset: Dataset, payload, ctx: Ctx) -> dict:
                      "field names are English."),
         },
         "query": {"text": keyword or None, "field": payload.searchField},
-        "paging": {"page": page if not since else 1, "pageSize": page_size, "total": total,
-                   "returned": len(items), "scannedPages": scanned or 1, "since": since},
+        "paging": {"page": page if not since else 1, "pageSize": page_size,
+                   "total": total or 0, "returned": len(items), "scannedPages": scanned or 1,
+                   "since": since},
         "items": items,
     }
 
