@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>메디리플라이 가드</title>
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body>
+  <main class="app" id="app">
+    <header class="top">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" width="28" height="28">
+        <div>
+          <h1>메디리플라이 가드</h1>
+          <p class="sub">병원 리뷰 답글 도우미</p>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="engine" id="engine-badge" title="현재 답글 작성 엔진">스마트 템플릿</span>
+        <button type="button" class="icon-btn" id="btn-settings" aria-label="설정 열기" title="설정">⚙</button>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="h-review">
+      <div class="card-head">
+        <h2 id="h-review">1. 리뷰</h2>
+        <button type="button" class="link-btn" id="btn-capture" title="열려 있는 스마트플레이스 페이지에서 리뷰를 가져옵니다">페이지에서 가져오기</button>
+      </div>
+      <textarea id="review" rows="4" placeholder="리뷰 내용을 붙여넣거나, 스마트플레이스에서 리뷰 글을 드래그해 선택한 뒤 ‘페이지에서 가져오기’를 누르세요."></textarea>
+      <p class="hint" id="capture-hint" role="status"></p>
+      <div class="row">
+        <label class="field">
+          <span>별점</span>
+          <select id="rating">
+            <option value="">모름</option>
+            <option value="5">★★★★★ 5점</option>
+            <option value="4">★★★★☆ 4점</option>
+            <option value="3">★★★☆☆ 3점</option>
+            <option value="2">★★☆☆☆ 2점</option>
+            <option value="1">★☆☆☆☆ 1점</option>
+          </select>
+        </label>
+        <label class="field grow">
+          <span>리뷰어 닉네임(아이디) <em>(자동 인식 · 오프닝에 삽입)</em></span>
+          <input type="text" id="nick" autocomplete="off" placeholder="자동 인식 실패 시 직접 입력">
+        </label>
+      </div>
+      <p class="hint" id="nick-hint" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-tone">
+      <div class="card-head">
+        <h2 id="h-tone">2. 톤</h2>
+        <span class="hint inline" id="tone-suggest" role="status"></span>
+      </div>
+      <div class="tones" role="radiogroup" aria-labelledby="h-tone">
+        <label class="tone"><input type="radio" name="tone" value="formal" checked><span><b>① 정중·차분</b><small>원장/실장 톤</small></span></label>
+        <label class="tone"><input type="radio" name="tone" value="friendly"><span><b>② 밝고 친근</b><small>따뜻한 안부</small></span></label>
+        <label class="tone"><input type="radio" name="tone" value="complaint"><span><b>③ 불만 대응</b><small>사과·오프라인 안내</small></span></label>
+      </div>
+      <div class="row gen-row">
+        <button type="button" class="btn primary" id="btn-generate">답글 만들기</button>
+        <button type="button" class="btn" id="btn-regenerate" disabled>다시 만들기</button>
+      </div>
+      <p class="hint" id="gen-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-reply">
+      <div class="card-head">
+        <h2 id="h-reply">3. 답글 · 가드레일 점검</h2>
+        <span class="count" id="char-count">0자</span>
+      </div>
+      <textarea id="reply" rows="6" placeholder="여기에 답글이 만들어집니다. 직접 쓰거나 고쳐도 되며, 입력할 때마다 의료법·개인정보 점검이 실시간으로 실행됩니다."></textarea>
+
+      <div class="guard" id="guard" aria-live="polite">
+        <div class="guard-summary ok" id="guard-summary">답글을 입력하면 점검 결과가 표시됩니다.</div>
+        <ul class="findings" id="findings"></ul>
+        <div class="changes" id="changes" hidden></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn warn" id="btn-fix" disabled>자동 수정</button>
+        <button type="button" class="btn" id="btn-copy" disabled>복사</button>
+        <button type="button" class="btn primary" id="btn-insert" disabled>페이지에 삽입</button>
+      </div>
+      <label class="override" id="override-wrap" hidden>
+        <input type="checkbox" id="override">
+        <span>차단 항목을 확인했으며, 최종 책임은 병원에 있음을 이해하고 <b>그대로 사용</b>합니다.</span>
+      </label>
+      <p class="hint" id="action-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer class="foot">
+      본 도구는 작성 보조 장치이며 법률 자문이 아닙니다. 게시 전 내용을 직접 확인해 주세요.
+      삽입은 입력창에 채우기만 하며, ‘등록’ 버튼은 직접 눌러야 합니다.
+    </footer>
+  </main>
+
+  <script>
+    /* 데모 화면용 최소 shim — 실제 확장에서는 chrome.* API가 제공됩니다 */
+    window.chrome = {
+      storage: { local: { get: function (k, cb) { cb({}); }, set: function (o, cb) { cb && cb(); } }, onChanged: { addListener: function () {} } },
+      runtime: { openOptionsPage: function () {}, lastError: null }
+    };
+  </script>
+  <script src="src/lib/guard.js"></script>
+  <script src="src/lib/templates.js"></script>
+  <script src="src/lib/llm.js"></script>
+  <script src="src/lib/settings.js"></script>
+  <script src="src/popup.js"></script>
+</body>
+</html>

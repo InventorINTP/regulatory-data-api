@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>메디리플라이 가드 — 스토어 스크린샷 스테이지</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#dfe9ec; }
+  #stage {
+    position:relative; width:1280px; height:800px; overflow:hidden;
+    background:linear-gradient(152deg,#f4fafb 0%,#e8f2f4 55%,#dcebef 100%);
+    font:14px/1.5 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    color:#1b2a33;
+  }
+  .blob { position:absolute; border-radius:50%; filter:blur(2px); opacity:.55; }
+
+  /* ── 공통 캡션 ── */
+  .cap { position:absolute; }
+  .cap .kicker { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.4px; color:#0a5f67; background:#d9eef0; border-radius:999px; padding:4px 12px; }
+  .cap h1 { margin:12px 0 6px; font-size:30px; line-height:1.28; letter-spacing:-1.1px; font-weight:800; color:#12232c; }
+  .cap p { margin:0; font-size:14.5px; color:#4c5e69; letter-spacing:-.2px; }
+
+  /* ── 브라우저 목업 ── */
+  .window { position:absolute; background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 22px 54px rgba(16,52,60,.17), 0 2px 8px rgba(16,52,60,.07); border:1px solid rgba(14,124,134,.12); }
+  .titlebar { height:36px; background:#f2f6f7; border-bottom:1px solid #e2eaee; display:flex; align-items:center; gap:7px; padding:0 14px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#d6dee3; }
+  .urlbar { margin-left:10px; flex:1; height:22px; border-radius:11px; background:#fff; border:1px solid #e4ebef; color:#8b9aa3; font-size:11.5px; line-height:20px; padding:0 12px; display:flex; align-items:center; gap:7px; }
+  .lock { width:10px; height:10px; border-radius:2px; background:#9fc6c9; }
+
+  /* 네이버 스마트플레이스 목업 */
+  .sp { font-size:12.5px; color:#26313a; }
+  .sp-top { display:flex; align-items:center; gap:18px; padding:12px 22px; border-bottom:1px solid #eef2f4; }
+  .sp-logo { font-weight:800; font-size:16px; letter-spacing:-.5px; color:#03c75a; }
+  .sp-logo span { color:#5f6b76; font-weight:600; font-size:11px; letter-spacing:.2px; margin-left:5px; vertical-align:1px; }
+  .sp nav { display:flex; gap:15px; color:#5b6a75; font-size:12px; }
+  .sp nav b { color:#0f2c3a; }
+  .sp-user { margin-left:auto; font-size:11.5px; color:#7d8b95; }
+  .sp-head { display:flex; gap:14px; align-items:center; padding:16px 22px 14px; }
+  .sp-thumb { width:52px; height:52px; border-radius:12px; background:linear-gradient(160deg,#e6f6f7,#cbe9ec); border:1px solid #dcebed; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:800; color:#0e7c86; }
+  .sp-head h2 { margin:0; font-size:17px; letter-spacing:-.5px; }
+  .sp-head .meta-line { margin-top:3px; font-size:11.5px; color:#8795a0; }
+  .badge-open { display:inline-block; background:#e7f6ee; color:#1f7a4d; font-size:10.5px; font-weight:700; border-radius:4px; padding:1px 6px; margin-right:6px; }
+  .sp-tabs { display:flex; gap:22px; padding:0 22px; border-bottom:1px solid #eef2f4; font-size:13px; color:#67757f; }
+  .sp-tabs div { padding:10px 0; }
+  .sp-tabs .on { color:#0f2c3a; font-weight:700; border-bottom:2px solid #0f2c3a; }
+  .sp-body { padding:16px 22px 24px; }
+  .sp-body .sec { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .sp-body .sec h3 { margin:0; font-size:14px; letter-spacing:-.3px; }
+  .sp-body .sec .count { color:#0e7c86; font-weight:700; font-size:12.5px; }
+  .sp-body .sec .sort { margin-left:auto; font-size:11.5px; color:#7d8b95; }
+
+  .rev { position:relative; border:1px solid #e8eef1; border-radius:12px; padding:14px 15px 12px; margin-bottom:12px; background:#fff; }
+  .rev.active { border-color:#8fd3d9; box-shadow:0 6px 18px rgba(14,124,134,.13), 0 0 0 3px rgba(14,124,134,.10); }
+  .rev-top { display:flex; align-items:center; gap:9px; }
+  .avatar { width:30px; height:30px; border-radius:50%; background:#e5eef1; color:#5b7180; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .rev-who { font-size:11.5px; color:#7d8b95; }
+  .rev-who b { color:#22333d; font-size:12px; }
+  .stars { color:#f2a20c; font-size:12px; letter-spacing:1px; margin-left:auto; }
+  .rev-date { font-size:11px; color:#9aa7b0; margin-left:8px; }
+  .rev-body { margin:9px 0 0; font-size:12.5px; line-height:1.65; color:#33424d; }
+  .rev-actions { display:flex; gap:8px; align-items:center; margin-top:11px; }
+  .mrg-btn { display:inline-flex; align-items:center; gap:5px; border:1px solid #0e7c86; color:#0a5f67; background:#eaf6f7; border-radius:7px; padding:5px 11px; font-size:11.5px; font-weight:700; box-shadow:0 1px 2px rgba(14,124,134,.12); }
+  .mrg-btn .dotmark { width:7px; height:7px; border-radius:50%; background:#0e7c86; }
+  .ghost-btn { border:1px solid #e2eaee; color:#6c7a84; border-radius:7px; padding:5px 10px; font-size:11.5px; }
+  .owner { margin-top:11px; background:#f7fafb; border:1px dashed #d7e3e8; border-radius:9px; padding:9px 11px; }
+  .owner .oh { font-size:10.5px; font-weight:700; color:#0a5f67; display:flex; align-items:center; gap:6px; margin-bottom:5px; }
+  .owner .oh .pill { background:#e7f6ee; color:#1f7a4d; border-radius:999px; padding:1px 7px; font-size:10px; }
+  .owner p { margin:0; font-size:12px; line-height:1.6; color:#3c4b55; white-space:pre-line; }
+  .rev.dim { opacity:.55; }
+
+  /* ── 팝업 프레임 ── */
+  .popframe { position:absolute; border-radius:14px; background:#fff; box-shadow:0 26px 60px rgba(12,45,54,.26), 0 3px 10px rgba(12,45,54,.10); border:1px solid #cfdee3; overflow:hidden; }
+  .popframe .arrow { position:absolute; top:-9px; right:26px; width:18px; height:18px; background:#fff; border-left:1px solid #cfdee3; border-top:1px solid #cfdee3; transform:rotate(45deg); }
+  .popframe iframe { display:block; border:0; width:420px; background:#f5f8fa; }
+
+  /* ── 모드 2 ── */
+  .col { position:absolute; }
+  .col .label { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; margin-bottom:10px; letter-spacing:-.3px; }
+  .col .label .tag { font-size:11px; font-weight:800; border-radius:999px; padding:3px 10px; }
+  .tag.bad { background:#fdecea; color:#b33227; }
+  .tag.good { background:#e7f6ee; color:#1f7a4d; }
+  .col .label small { font-weight:500; color:#7c8b95; font-size:11.5px; }
+  .popframe.flat { position:relative; box-shadow:0 16px 38px rgba(12,45,54,.18); }
+  .steps { position:absolute; left:50%; top:300px; transform:translateX(-50%); font-size:26px; color:#9fc6c9; font-weight:800; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" style="left:-160px;top:-180px;width:520px;height:520px;background:#d6edf0"></div>
+  <div class="blob" style="right:-140px;bottom:-200px;width:560px;height:560px;background:#e8f4e9"></div>
+
+  <!-- ═════════ 모드 1: 리뷰 카드 버튼 + 팝업 ═════════ -->
+  <section data-mode="1" hidden>
+    <div class="cap" style="left:44px; top:26px; width:660px">
+      <span class="kicker">네이버 스마트플레이스 리뷰 답글</span>
+      <h1>리뷰 카드에서 바로,<br>게시 전에 한 번 걸러 냅니다</h1>
+      <p>리뷰 옆 <b>🛡 AI 답글</b> 버튼 → 병원 고정 양식에 맞춘 답글 초안 → 의료광고·개인정보 점검까지 한 번에.</p>
+    </div>
+
+    <div class="window" style="left:44px; top:196px; width:1192px; height:576px">
+      <div class="titlebar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="urlbar"><span class="lock"></span>smartplace.naver.com/my/business/review</span>
+      </div>
+      <div class="sp">
+        <div class="sp-top">
+          <div class="sp-logo">N<span>smartplace</span></div>
+          <nav><b>리뷰 관리</b><span>예약</span><span>통계</span><span>정보</span></nav>
+          <div class="sp-user">사업자 계정</div>
+        </div>
+        <div class="sp-head">
+          <div class="sp-thumb">○○</div>
+          <div>
+            <h2>○○ 피부과의원</h2>
+            <div class="meta-line"><span class="badge-open">영업 중</span>경기도 ○○시 ○○로 00 · 피부과</div>
+          </div>
+        </div>
+        <div class="sp-tabs"><div>홈</div><div class="on">리뷰</div><div>사진</div><div>예약</div><div>정보</div></div>
+        <div class="sp-body">
+          <div class="sec"><h3>리뷰</h3><span class="count">128</span><span class="sort">최신순 ▾</span></div>
+
+          <div class="rev active" style="width:700px">
+            <div class="rev-top">
+              <div class="avatar">fer</div>
+              <div class="rev-who"><b>fer****</b> · 리뷰 8 · 사진 4 · 41번째 방문</div>
+              <div class="stars">★★★★★</div><div class="rev-date">2026.12.09</div>
+            </div>
+            <p class="rev-body">상담할 때 설명을 자세히 해주셔서 좋았어요. 여드름 흉터 치료 받고 있는데 중간중간 경과도 꼼꼼히 봐주셔서 다음에 또 오려고요.</p>
+            <div class="rev-actions">
+              <span class="mrg-btn"><span class="dotmark"></span>🛡 AI 답글</span>
+              <span class="ghost-btn">답글 달기</span>
+            </div>
+            <div class="owner">
+              <div class="oh">사장님 답글 <span class="pill">가드 점검 통과</span></div>
+              <p>안녕하세요, ○○ 피부과의원입니다.
+fer****님, 소중한 후기 남겨주셔서 진심으로 감사합니다.
+
+상담과 경과 설명이 충분히 전달되었다니 큰 힘이 됩니다. 앞으로도 만족스러운 진료와 세심한 케어로 보답하겠습니다. 감사합니다.</p>
+            </div>
+          </div>
+
+          <div class="rev dim" style="width:700px">
+            <div class="rev-top">
+              <div class="avatar">min</div>
+              <div class="rev-who"><b>min****</b> · 리뷰 2 · 12번째 방문</div>
+              <div class="stars">★★★★☆</div><div class="rev-date">2026.12.08</div>
+            </div>
+            <p class="rev-body">주말이라 대기가 조금 길었지만 시술은 만족스러웠습니다.</p>
+            <div class="rev-actions"><span class="mrg-btn"><span class="dotmark"></span>🛡 AI 답글</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="popframe" style="left:806px; top:150px; width:420px">
+      <div class="arrow"></div>
+      <iframe id="f1" src="popup.html" height="620" title="메디리플라이 가드 팝업"></iframe>
+    </div>
+  </section>
+
+  <!-- ═════════ 모드 2: 차단 → 자동 수정 ═════════ -->
+  <section data-mode="2" hidden>
+    <div class="cap" style="left:0; right:0; top:26px; text-align:center">
+      <span class="kicker">의료광고 · 개인정보 가드레일</span>
+      <h1 style="font-size:29px">“최고·100%·전화번호”를 알아서 잡아 냅니다</h1>
+      <p>문제 표현을 찾으면 복사·삽입을 잠그고, <b>자동 수정</b> 한 번으로 안전한 표현으로 바꿔 줍니다.</p>
+    </div>
+
+    <div class="col" style="left:178px; top:172px">
+      <div class="label"><span class="tag bad">점검 전</span> 금지 표현·개인정보 <b>3건</b> <small>복사·삽입 잠김</small></div>
+      <div class="popframe flat">
+        <iframe id="f2" src="popup.html" height="600" title="차단 상태"></iframe>
+      </div>
+    </div>
+
+    <div class="steps">→</div>
+
+    <div class="col" style="left:690px; top:172px">
+      <div class="label"><span class="tag good">자동 수정 후</span> 점검 통과 <small>복사·삽입 가능</small></div>
+      <div class="popframe flat">
+        <iframe id="f3" src="popup.html" height="600" title="통과 상태"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ 모드 3: 설정 화면 ═════════ -->
+  <section data-mode="3" hidden>
+    <div class="cap" style="left:44px; top:26px; width:900px">
+      <span class="kicker">병원 고정 양식</span>
+      <h1>병원이 정한 오프닝·클로징은 그대로</h1>
+      <p>설정에서 병원명·업종·톤·고정 문구를 한 번만 저장하면, 모든 답글이 같은 목소리로 나갑니다.</p>
+    </div>
+
+    <div class="window" style="left:44px; top:190px; width:608px; height:582px">
+      <div class="titlebar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span class="urlbar"><span class="lock"></span>chrome-extension://…/options.html</span>
+      </div>
+      <iframe id="f4" src="options.html" style="width:100%; height:544px; border:0; display:block" title="설정 화면"></iframe>
+    </div>
+
+    <div class="popframe" style="left:722px; top:190px; width:420px">
+      <iframe id="f5" src="popup.html" height="620" title="스마트 템플릿 답글"></iframe>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    var m = (location.search.match(/mode=(\d)/) || [])[1] || '1';
+    document.querySelectorAll('section[data-mode]').forEach(function (s) {
+      s.hidden = s.getAttribute('data-mode') !== m;
+    });
+  })();
+</script>
+</body>
+</html>
