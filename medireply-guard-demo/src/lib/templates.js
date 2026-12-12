@@ -169,7 +169,6 @@
       var c = detectAspects(review, COMPLAINT_ASPECTS, 1)[0];
       s.push(c ? set.aspects[c] : pick(set.apology, seed));
       s.push(pick(set.offline, seed >> 2));
-      s.push(set.privacy);
     } else {
       var a = detectAspects(review, POSITIVE_ASPECTS, 2);
       if (a.length === 0) a = ['generic', 'result'];
