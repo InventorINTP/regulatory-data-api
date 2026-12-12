@@ -100,7 +100,7 @@
   <script>
     /* 데모 화면용 최소 shim — 실제 확장에서는 chrome.* API가 제공됩니다 */
     window.chrome = {
-      storage: { local: { get: function (k, cb) { cb({}); }, set: function (o, cb) { cb && cb(); } }, onChanged: { addListener: function () {} } },
+      storage: { local: { get: function (k, cb) { var o = {}; if (k === 'mrg_settings_v1') o[k] = { clinicName: '○○ 피부과의원' }; cb(o); }, set: function (o, cb) { cb && cb(); } }, onChanged: { addListener: function () {} } },
       runtime: { openOptionsPage: function () {}, lastError: null }
     };
   </script>
