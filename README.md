@@ -1,5 +1,7 @@
 # b2b-api-mcp-wrapper — 규제 데이터 API + MCP 서버
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/inventorintp/regulatory-data-api)
+
 세 개의 Apify 액터(`mfds-compliance`, `fda-aesthetic-maude`, `sec-edgar-form-d`)를
 **하나의 FastAPI 서비스**로 감싸 REST와 MCP 양쪽에서 호출할 수 있게 한 패키지입니다.
 여기에 **한국 식약처 식품안전 집행 데이터 3종**(키 없이 라이브)이 더해졌습니다.
