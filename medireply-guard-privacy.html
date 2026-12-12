@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 — 메디리플라이 가드 (MediReply Guard)</title>
+<meta name="description" content="메디리플라이 가드 크롬 확장 프로그램의 개인정보처리방침.">
+<link rel="icon" href="icon128.png">
+<style>
+  :root { --teal:#0f766e; --ink:#1f2933; --muted:#52606d; --line:#e4e7eb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; color:var(--ink); background:#f7f9fa; word-break:keep-all; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px 64px; }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:14px; padding:24px 0; }
+  .brand img { width:44px; height:44px; }
+  .brand h1 { font-size:20px; margin:0; letter-spacing:-.2px; }
+  .brand p { margin:2px 0 0; color:var(--muted); font-size:13px; }
+  main { padding-top: 30px; }
+  h2 { font-size:19px; margin:34px 0 10px; }
+  h3 { font-size:16px; margin:20px 0 6px; }
+  p, li { color:#2b3540; }
+  ul { padding-left: 20px; }
+  li { margin: 5px 0; }
+  a { color: var(--teal); }
+  .meta { color:var(--muted); font-size:14px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 18px; }
+  .meta div { margin:2px 0; }
+  strong { color:#16202a; }
+  code { background:#eef1f4; border-radius:4px; padding:1px 5px; font-size:14px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 4px; font-size:14.5px; background:#fff; }
+  th, td { border:1px solid var(--line); padding:9px 12px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f6; font-weight:700; }
+  .note { border-left:4px solid var(--teal); background:#eef7f6; border-radius:6px; padding:12px 16px; margin:18px 0; }
+  footer { border-top:1px solid var(--line); background:#fff; color:var(--muted); font-size:13px; padding:18px 0 36px; margin-top:36px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap brand">
+    <img src="icon128.png" alt="">
+    <div>
+      <h1>메디리플라이 가드 — 개인정보처리방침</h1>
+      <p>Chrome 확장 프로그램 · 게시자 ClearLabel Labs</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="meta">
+    <div><strong>시행일:</strong> 2026년 12월 12일 · 버전 1.0.2</div>
+    <div><strong>게시자:</strong> ClearLabel Labs</div>
+    <div><strong>문의:</strong> <a href="mailto:myyoon4@gmail.com">myyoon4@gmail.com</a></div>
+    <div><strong>적용 대상:</strong> 메디리플라이 가드(MediReply Guard) Chrome 확장 프로그램</div>
+  </div>
+
+  <p style="margin-top:22px">메디리플라이 가드(이하 "본 확장 프로그램")는 병원 관계자가 네이버 스마트플레이스 리뷰에 답글을 작성할 때 의료법·개인정보 관련 표현을 점검하도록 돕는 크롬 확장 프로그램입니다. <strong>개발자는 서버를 운영하지 않으며, 이용자의 어떤 정보도 개발자에게 수집·전송되지 않습니다.</strong></p>
+
+  <h2>1. 개발자가 수집하는 정보</h2>
+  <p>없음. 회원가입, 계정, 분석(Analytics), 광고, 원격 로그 수집이 없습니다.</p>
+
+  <h2>2. 이 브라우저 안에만 저장되는 정보 (chrome.storage.local)</h2>
+  <table>
+    <tr><th>항목</th><th>용도</th></tr>
+    <tr><td>병원명, 업종, 기본 톤, 오프닝·클로징 문구</td><td>답글 고정 양식 생성</td></tr>
+    <tr><td>(선택) OpenAI / Anthropic API 키, 모델명</td><td>이용자가 직접 입력한 키로 AI 초안 생성</td></tr>
+  </table>
+  <ul>
+    <li>위 정보는 이용자의 브라우저 저장소에만 보관되며 Google 계정 동기화(sync)에 포함되지 않습니다.</li>
+    <li><strong>API 키는 암호화 없이 저장됩니다.</strong> 공용 PC에서는 설정 화면의 "키 모두 삭제"를 사용하세요.</li>
+    <li>확장 프로그램을 제거하면 저장된 설정이 삭제됩니다.</li>
+  </ul>
+
+  <h2>3. 리뷰 내용의 처리</h2>
+  <ul>
+    <li>스마트플레이스 페이지에서 리뷰 본문·별점·리뷰어 닉네임(아이디)을 읽는 것은 <strong>이용자가 도우미 패널을 열었을 때 화면 안에서만</strong> 이루어지며, 읽은 내용은 패널 화면에 표시하는 용도로만 쓰입니다. 저장하지 않습니다.</li>
+    <li><strong>스마트 템플릿 모드</strong>(기본값): 모든 처리가 브라우저 안에서 이루어지며 외부로 아무것도 전송되지 않습니다.</li>
+    <li><strong>AI 모드(BYOK)</strong>: 이용자가 선택한 경우에 한해, 리뷰 본문을 이용자가 선택한 제공자(OpenAI 또는 Anthropic)의 공식 API(<code>api.openai.com</code>, <code>api.anthropic.com</code>)로 <strong>직접</strong> 전송합니다. 전송 전에 전화번호·이메일·생년월일·주민등록번호 형태와 리뷰어 이름·닉네임을 자동으로 가립니다(완벽함을 보장하지 않으므로 전송 전 리뷰 내용을 확인해 주세요). 전송된 내용의 처리는 해당 제공자의 약관·개인정보처리방침을 따르며 요금은 이용자 계정에 청구됩니다.</li>
+    <li>답글은 이용자가 "페이지에 삽입"을 눌렀을 때만 입력창에 채워지며, 본 확장 프로그램이 답글을 <strong>자동으로 등록·전송하지 않습니다.</strong></li>
+  </ul>
+
+  <h2>4. 권한 사용 목적</h2>
+  <table>
+    <tr><th>권한</th><th>목적</th></tr>
+    <tr><td>storage</td><td>설정 저장</td></tr>
+    <tr><td>activeTab</td><td>툴바 팝업에서 현재 탭의 리뷰 읽기/답글 삽입</td></tr>
+    <tr><td>clipboardWrite</td><td>답글 복사 버튼</td></tr>
+    <tr><td>smartplace.naver.com</td><td>리뷰 인식·답글 입력창 채우기 (콘텐츠 스크립트)</td></tr>
+    <tr><td>api.openai.com / api.anthropic.com</td><td>AI 모드에서만 사용하는 API 호출</td></tr>
+  </table>
+
+  <h2>5. 제3자 제공·판매</h2>
+  <p>하지 않습니다. 원격 코드를 내려받아 실행하지 않습니다.</p>
+
+  <h2>6. 법적 고지</h2>
+  <p>본 확장 프로그램의 점검 기능은 자주 문제되는 표현을 찾아 주는 보조 도구이며 <strong>법률 자문이 아닙니다.</strong> 모든 위반을 탐지한다고 보장하지 않으며, 게시된 답글의 의료광고·개인정보 관련 최종 책임은 해당 의료기관에 있습니다. 네이버·OpenAI·Anthropic과 제휴 관계가 없는 독립 도구입니다.</p>
+
+  <h2>7. 문의 및 변경</h2>
+  <p>문의: <a href="mailto:myyoon4@gmail.com">myyoon4@gmail.com</a> · 방침이 바뀌면 이 문서와 스토어 설명을 갱신하고 시행일을 고칩니다.</p>
+</main>
+
+<footer>
+  <div class="wrap">메디리플라이 가드(MediReply Guard) · 게시자 ClearLabel Labs · 시행일 2026-12-12</div>
+</footer>
+</body>
+</html>
