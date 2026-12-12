@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>메디리플라이 가드 설정</title>
+  <link rel="stylesheet" href="css/options.css">
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <img src="icons/icon48.png" alt="" width="40" height="40">
+      <div>
+        <h1>메디리플라이 가드 설정</h1>
+        <p>네이버 스마트플레이스 병원 전용 AI 리뷰 답글 도우미</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>답글 작성 엔진</h2>
+      <p class="desc">API 키가 없어도 <b>스마트 템플릿</b>으로 바로 쓸 수 있습니다. 더 자연스러운 문장이 필요하면 본인의 API 키(BYOK)를 연결하세요.</p>
+      <div class="radios" role="radiogroup" aria-label="답글 작성 엔진">
+        <label><input type="radio" name="provider" value="template"> <b>스마트 템플릿</b> <small>키 불필요 · 오프라인 · 데이터 전송 없음</small></label>
+        <label><input type="radio" name="provider" value="openai"> <b>OpenAI</b> <small>내 API 키 사용</small></label>
+        <label><input type="radio" name="provider" value="anthropic"> <b>Claude (Anthropic)</b> <small>내 API 키 사용</small></label>
+      </div>
+
+      <div class="grid">
+        <label>OpenAI API 키
+          <span class="pw"><input type="password" id="openaiKey" autocomplete="off" spellcheck="false" placeholder="sk-..."><button type="button" class="eye" data-for="openaiKey" aria-label="표시/숨김">👁</button></span>
+        </label>
+        <label>OpenAI 모델명
+          <input type="text" id="openaiModel" spellcheck="false">
+        </label>
+        <label>Anthropic API 키
+          <span class="pw"><input type="password" id="anthropicKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-..."><button type="button" class="eye" data-for="anthropicKey" aria-label="표시/숨김">👁</button></span>
+        </label>
+        <label>Claude 모델명
+          <input type="text" id="anthropicModel" spellcheck="false">
+        </label>
+      </div>
+      <div class="notice">
+        <b>키 보관 안내</b> — 키는 이 브라우저의 확장 프로그램 저장소(chrome.storage.local)에 <u>암호화 없이</u> 저장되며, 동기화되지 않습니다.
+        공용 PC에서는 사용 후 “키 삭제”를 눌러 주세요. 키는 OpenAI/Anthropic 공식 API 주소 외 어디로도 전송되지 않습니다.
+        AI 사용 시 리뷰 본문(전화번호·이메일·생년월일·이름은 마스킹)이 해당 사업자에게 전송되며, 요금은 본인 계정에 청구됩니다.
+      </div>
+      <div class="btns">
+        <button type="button" class="btn" id="btn-test">연결 테스트</button>
+        <button type="button" class="btn danger" id="btn-clear">키 모두 삭제</button>
+        <span id="test-status" class="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>병원 정보</h2>
+      <div class="grid">
+        <label>진료과/업종
+          <select id="clinicType">
+            <option value="skin">피부과</option>
+            <option value="plastic">성형외과</option>
+            <option value="dental">치과</option>
+            <option value="oriental">한의원</option>
+            <option value="clinic">의원(기타)</option>
+            <option value="other">기타 병원</option>
+          </select>
+        </label>
+        <label>기본 톤
+          <select id="defaultTone">
+            <option value="formal">① 정중·차분</option>
+            <option value="friendly">② 밝고 친근</option>
+            <option value="complaint">③ 불만 대응 (별점 낮을 때 자동 추천)</option>
+          </select>
+        </label>
+        <label class="full">병원명 <small>(오프닝·클로징의 <code>{병원명}</code> 변수에 들어갑니다 — 병원마다 직접 입력)</small>
+          <input type="text" id="clinicName" placeholder="OO클리닉">
+        </label>
+      </div>
+      <p class="desc" id="name-warn"></p>
+        </section>
+
+    <section class="card">
+      <h2>고정 양식 (오프닝 · 클로징)</h2>
+      <p class="desc">모든 답글의 맨 앞·맨 뒤에 고정으로 붙습니다. 중간 2~3문장만 리뷰 내용에 맞춰 새로 만들어지고, 그 부분에 의료법·개인정보 필터가 적용됩니다.<br>
+        사용 가능한 변수: <code>{병원명}</code> · <code>{리뷰어_닉네임}</code> (스마트플레이스에서 자동 인식, 인식 실패 시 “고객님”)</p>
+      <label class="block">오프닝
+        <textarea id="openingTemplate" rows="3" spellcheck="false"></textarea>
+      </label>
+      <label class="block">클로징
+        <textarea id="closingTemplate" rows="2" spellcheck="false"></textarea>
+      </label>
+      <div class="btns">
+        <button type="button" class="btn" id="btn-reset-frame">기본 양식으로 되돌리기</button>
+      </div>
+      <div class="preview" aria-live="polite">
+        <b>미리보기</b> <small>(닉네임 예시: 토끼맘)</small>
+        <pre id="frame-preview"></pre>
+        <div id="frame-warn" class="status"></div>
+      </div>
+    </section>
+
+    <div class="save-bar">
+      <button type="button" class="btn primary" id="btn-save">저장</button>
+      <span id="save-status" class="status" role="status" aria-live="polite"></span>
+    </div>
+
+    <p class="foot">본 도구는 작성 보조 장치이며 법률 자문이 아닙니다. 의료광고·개인정보 관련 최종 책임은 의료기관에 있습니다.</p>
+  </main>
+
+  <script>
+    /* 데모 화면용 최소 shim — 실제 확장에서는 chrome.* API가 제공됩니다 */
+    window.chrome = {
+      storage: { local: { get: function (k, cb) { cb({}); }, set: function (o, cb) { cb && cb(); } }, onChanged: { addListener: function () {} } },
+      runtime: { openOptionsPage: function () {}, lastError: null }
+    };
+  </script>
+  <script src="src/lib/guard.js"></script>
+  <script src="src/lib/templates.js"></script>
+  <script src="src/lib/llm.js"></script>
+  <script src="src/lib/settings.js"></script>
+  <script src="src/options.js"></script>
+</body>
+</html>
