@@ -139,6 +139,7 @@
 
   var NICK_SELECTOR = '[data-nickname], [class*="nick" i], [class*="author" i], [class*="reviewer" i], [class*="user_name" i], [class*="username" i], [class*="userName"]';
   var NICK_BAD = /^(\d+|더보기|신고|삭제|수정|답글|영수증|예약|방문|사진|별점|팔로우|팔로잉|리뷰\s?답글|리뷰\s?\d*|사진\s?\d*)/;
+  var NICK_CLINIC = /(?:의원|병원|클리닉|피부과|성형외과|한의원|치과|센터|지점|본점)$/;
   /* 사장님 답글 영역(리뷰 본문에서 제외) 후보 */
   var REPLY_REGION_SELECTOR = [
     '[class*="reply" i]', '[class*="comment" i]', '[class*="owner" i]', '[class*="answer" i]',
@@ -216,14 +217,21 @@
     return '';
   }
 
+  function isClinicNick(s) {
+    var t = String(s || '').replace(/\s+/g, ' ').trim();
+    if (!t || /\*{2,}/.test(t)) return false;
+    return NICK_CLINIC.test(t) || /(?:^|\s)(?:의원|병원|클리닉|피부과|성형외과|한의원|치과)(?:\s|$)/.test(t);
+  }
+
   function findNickname(node, reviewText, lines) {
     var cands = (node && node.querySelectorAll) ? node.querySelectorAll(NICK_SELECTOR) : [];
     for (var i = 0; i < cands.length && i < 20; i++) {
+      if (cands[i].closest && cands[i].closest(REPLY_REGION_SELECTOR)) continue;
       var raw = cands[i].getAttribute('data-nickname') || cands[i].textContent || '';
       var picked = pickNickname(raw);
-      if (picked) return picked;
+      if (picked && !isClinicNick(picked)) return picked;
       var t = raw.replace(/\s+/g, ' ').trim();
-      if (t.length >= 2 && t.length <= 20 && !NICK_BAD.test(t) && t !== reviewText) return t;
+      if (t.length >= 2 && t.length <= 20 && !NICK_BAD.test(t) && !isClinicNick(t) && t !== reviewText) return t;
     }
     // 휴리스틱: 리뷰 본문보다 앞쪽에 있는 짧은 첫 줄
     var list = lines || [];
@@ -231,10 +239,10 @@
       var line = String(list[j] || '').trim();
       if (line === reviewText) break;
       var picked2 = pickNickname(line);
-      if (picked2) return picked2;
+      if (picked2 && !isClinicNick(picked2)) return picked2;
       // 별점 표시(★★☆, "별점 2", "2점")가 같은 줄에 붙어 있어도 닉네임만 남긴다
       var l = line.replace(/[★☆]+|별점\s*[:：]?\s*\d(?:\.0)?|\d(?:\.0)?\s?점/g, '').replace(/\s+/g, ' ').trim();
-      if (l.length >= 2 && l.length <= 20 && !NICK_BAD.test(l) && !/\d{2,4}[.\-]\d{1,2}/.test(l) && !/[.!?]$/.test(l) && !/^\d+\s*\/\s*\d+/.test(l)) return l;
+      if (l.length >= 2 && l.length <= 20 && !NICK_BAD.test(l) && !isClinicNick(l) && !/\d{2,4}[.\-]\d{1,2}/.test(l) && !/[.!?]$/.test(l) && !/^\d+\s*\/\s*\d+/.test(l)) return l;
     }
     return '';
   }
@@ -244,6 +252,7 @@
     if (!t || t.length < 2 || t.length > 20) return false;
     if (/[.!?]$/.test(t)) return false;
     if (NICK_BAD.test(t)) return false;
+    if (isClinicNick(t)) return false;
     if (/\s/.test(t)) return false;
     if (/^\d+$/.test(t)) return false;
     return true;

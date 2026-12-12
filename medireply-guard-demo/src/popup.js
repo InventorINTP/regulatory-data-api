@@ -246,16 +246,26 @@
    * 페이지에서 리뷰 카드의 "🛡 AI 답글"을 눌렀을 때 — 그 카드의 리뷰·별점·닉네임을 1번 칸에 채운다.
    * 이미 채워져 있던 값도 새 카드 기준으로 덮어쓴다(다른 리뷰가 섞이는 사고 방지).
    */
+  function sanitizeCapturedNick(nick) {
+    var n = String(nick || '').replace(/\s+/g, ' ').trim();
+    if (!n) return '';
+    var cn = String((state.settings && state.settings.clinicName) || '').replace(/\s+/g, ' ').trim();
+    if (cn && (n === cn || cn.indexOf(n) !== -1 || n.indexOf(cn) !== -1)) return '';
+    if (/(?:의원|병원|클리닉|피부과|성형외과|한의원|치과|지점|본점)$/.test(n) && !/\*{2,}/.test(n)) return '';
+    return n;
+  }
+
   function applyCard(res) {
     if (!res) return;
     if (res.review) els.review.value = String(res.review);
-    els.nick.value = res.nickname ? String(res.nickname) : '';
+    var safeNick = sanitizeCapturedNick(res.nickname);
+    els.nick.value = safeNick;
     els.rating.value = res.rating ? String(res.rating) : '';
     refreshNickHint();
 
     if (res.review) {
       var bits = ['이 리뷰 카드의 내용을 가져왔습니다.' + (res.rating ? ' 별점 ' + res.rating + '점.' : '')];
-      bits.push(res.nickname ? '닉네임 ' + res.nickname + ' — 맞는지 확인해 주세요.' : '닉네임은 자동 인식하지 못했습니다(비워 두면 “고객님”).');
+      bits.push(safeNick ? '닉네임 ' + safeNick + ' — 맞는지 확인해 주세요.' : '닉네임은 자동 인식하지 못했습니다(비워 두면 “고객님”).');
       setHint(els.captureHint, bits.join(' '), 'good');
     } else {
       setHint(els.captureHint, '이 카드에서 리뷰 본문을 읽지 못했습니다. 리뷰 글을 드래그해 선택한 뒤 “페이지에서 가져오기”를 누르거나, 직접 붙여넣어 주세요.', 'error');
@@ -281,13 +291,14 @@
       return;
     }
     els.review.value = res.review;
-    if (res.nickname) { els.nick.value = res.nickname; refreshNickHint(); }
+    var safeNick = sanitizeCapturedNick(res.nickname);
+    if (safeNick) { els.nick.value = safeNick; refreshNickHint(); }
     if (res.rating && !els.rating.value) els.rating.value = String(res.rating);
     var how = res.how === 'selection' ? '선택한 텍스트를 가져왔습니다.'
       : res.how === 'card' ? '이 리뷰 카드에서 본문을 가져왔습니다.'
       : '답글 입력창 근처에서 리뷰를 인식했습니다.';
     setHint(els.captureHint,
-      how + (res.nickname ? ' 닉네임: ' + res.nickname + '.' : ' 닉네임은 자동 인식하지 못했습니다.') + ' 내용이 맞는지 확인해 주세요.',
+      how + (safeNick ? ' 닉네임: ' + safeNick + '.' : ' 닉네임은 자동 인식하지 못했습니다.') + ' 내용이 맞는지 확인해 주세요.',
       'good');
     refreshToneSuggestion();
   }
