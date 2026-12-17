@@ -1,6 +1,55 @@
-# b2b-api-mcp-wrapper — 규제 데이터 API + MCP 서버
+# Regulatory Data API — Korea MFDS · FDA · SEC (REST + MCP)
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/inventorintp/regulatory-data-api)
+
+[![RapidAPI — free tier 100 requests/month](https://img.shields.io/badge/RapidAPI-Try%20free%20%C2%B7%20100%20req%2Fmo-0072FF?logo=rapid&logoColor=white)](https://rapidapi.com/inventorintp/api/regulatory-data-api)
+
+**▶ Try it on RapidAPI — free tier 100 requests/month, hosted and key-managed by RapidAPI:** <https://rapidapi.com/inventorintp/api/regulatory-data-api>
+
+### 30-second quickstart (RapidAPI — no deploy)
+
+Subscribe to the free BASIC plan on [RapidAPI](https://rapidapi.com/inventorintp/api/regulatory-data-api), copy your `x-rapidapi-key`, then run:
+
+```bash
+curl -s -X POST "https://regulatory-data-api.p.rapidapi.com/v1/mfds/compliance-check" \
+  -H "content-type: application/json" \
+  -H "x-rapidapi-host": "regulatory-data-api.p.rapidapi.com" \
+  -H "x-rapidapi-key": "YOUR_RAPIDAPI_KEY" \
+  -d '{"productName":"Brightening serum","inciText":"Water, Glycerin, Hydroquinone, Phenoxyethanol, Limonene"}'
+```
+
+```python
+import requests
+
+response = requests.post(
+    "https://regulatory-data-api.p.rapidapi.com/v1/mfds/compliance-check",
+    headers={
+        "content-type": "application/json",
+        "x-rapidapi-host": "regulatory-data-api.p.rapidapi.com",
+        "x-rapidapi-key": "YOUR_RAPIDAPI_KEY",
+    },
+    json={
+        "productName": "Brightening serum",
+        "inciText": "Water, Glycerin, Hydroquinone, Phenoxyethanol, Limonene",
+    },
+    timeout=60,
+)
+print(response.json()["data"]["results"][0]["verdict"])   # "prohibited"
+# → "prohibited"
+```
+
+**Plans**
+
+| Plan | Price | Requests / month |
+|---|---|---|
+| BASIC | $0 | 100 |
+| PRO | $19 | 1,000 |
+| ULTRA | $79 | 10,000 |
+
+Quotas are enforced per month with no overage fee: a request beyond the quota is refused until the next period. The free-tier backend runs on a Render instance that may sleep when idle, so the first call after a quiet period can take ~15–30 s; later calls are fast.
+
+
+**Other endpoints on the same RapidAPI key:** `POST /v1/kr/food/recalls`, `/v1/kr/food/test-failures`, `/v1/kr/food/enforcement` (Korea MFDS food safety, no upstream key) · `POST /v1/fda/aesthetic-radar` (510(k) · PMA · MAUDE · recalls) · `POST /v1/sec/edgar` (Form D · filings · XBRL) · `POST /mcp` (MCP JSON-RPC 2.0).
 
 세 개의 Apify 액터(`mfds-compliance`, `fda-aesthetic-maude`, `sec-edgar-form-d`)를
 **하나의 FastAPI 서비스**로 감싸 REST와 MCP 양쪽에서 호출할 수 있게 한 패키지입니다.
@@ -153,3 +202,20 @@ definition은 502 `upstream_error`로 실패하고, 테스트가 잡도록 paylo
 1. `API_KEYS_FILE`/DB 기반 키·티어 조회(현재는 env 허용목록) — `app/auth.py` 한 곳만 교체.
 2. 호출 로그(키·units·상태) → 사용량 청구·대시보드.
 3. Cloudflare/RapidAPI 단에서 레이트리밋. 코드에는 의도적으로 없음(게이트웨이가 정답).
+
+---
+
+## More regulatory APIs from ClearLabel Labs
+
+| API | What it screens | RapidAPI |
+|---|---|---|
+| **Regulatory Data API** | Korea MFDS cosmetics + food recalls / inspection failures / enforcement, openFDA aesthetic devices, SEC EDGAR — REST + MCP | [Try free](https://rapidapi.com/inventorintp/api/regulatory-data-api) |
+| **Global Cosmetic Compliance API** | Cosmetic ingredients across US, EU CosIng and Korea MFDS Notice 2026-19 | [Try free](https://rapidapi.com/inventorintp/api/global-cosmetic-compliance-api) |
+| **Global Supplement Compliance API** | Supplement ingredients and disease claims (US FDA / EU / Korea) | [Try free](https://rapidapi.com/inventorintp/api/global-supplement-compliance-api) |
+| **FDA MedSpa Device Warning API** | 510(k) clearances, MAUDE adverse events, recalls, warning letters | [Try free](https://rapidapi.com/inventorintp/api/fda-medspa-device-warning-api) |
+| **US Healthcare HIPAA FTC Guard** | HIPAA PHI and FTC 16 CFR 465 pre-publication check for review replies and promotions | [Try free](https://rapidapi.com/inventorintp/api/us-healthcare-hipaa-ftc-guard) |
+| **Global Sanctions KYB Bridge** | OFAC SDN, EU list, GLEIF LEI, Korea NTS/FSC registry | [Try free](https://rapidapi.com/inventorintp/api/global-sanctions-kyb-bridge) |
+| **Korea Supplement Verify API** | 46,807 MFDS health-functional-food products | [Try free](https://rapidapi.com/inventorintp/api/korea-supplement-verify-api1) |
+| **Korea Business Verify API** | NTS business registration status, single + batch (100) | [Try free](https://rapidapi.com/inventorintp/api/korea-business-verify-api) |
+
+All are free to try (100 requests / month) and live on RapidAPI.
