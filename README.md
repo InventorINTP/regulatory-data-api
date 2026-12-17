@@ -1,6 +1,7 @@
 # Regulatory Data API — Korea MFDS · FDA · SEC (REST + MCP)
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/inventorintp/regulatory-data-api)
+[![Regulatory Data API MCP connector](https://glama.ai/mcp/connectors/io.github.InventorINTP/regulatory-data-api/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.InventorINTP/regulatory-data-api)
 
 [![RapidAPI — free tier 100 requests/month](https://img.shields.io/badge/RapidAPI-Try%20free%20%C2%B7%20100%20req%2Fmo-0072FF?logo=rapid&logoColor=white)](https://rapidapi.com/inventorintp/api/regulatory-data-api)
 
@@ -195,7 +196,7 @@ definition은 502 `upstream_error`로 실패하고, 테스트가 잡도록 paylo
 * **라이브**: <https://regulatory-data-api.onrender.com> (Render, `/healthz` · `/docs` · `/openapi.json`)
 * **Postman Public API Network**: [Regulatory Data API 워크스페이스](https://www.postman.com/myyoon4-9511581/regulatory-data-api/overview) ·
   [Quickstart 컬렉션](https://www.postman.com/myyoon4-9511581/regulatory-data-api/collection/uz5csg9/regulatory-data-api-quickstart) — `apiKey` 변수만 넣으면 바로 호출됩니다.
-* **MCP 디렉터리**: Glama에 호스팅 커넥터(`/mcp`)로 제출(검토 대기). 서버 카드는 `/.well-known/mcp/server-card.json`.
+* **MCP 디렉터리**: Glama 호스팅 커넥터로 등재(Healthy · uptime 100% · TDQS 3.5/5) — <https://glama.ai/mcp/connectors/io.github.InventorINTP/regulatory-data-api> · 공식 MCP Registry `io.github.InventorINTP/regulatory-data-api` · mcpservers.org 등재. 엔드포인트 `https://regulatory-data-api.onrender.com/mcp` · 서버 카드 `/.well-known/mcp/server-card.json`.
 
 ## 다음에 붙일 것
 
