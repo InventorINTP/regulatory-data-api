@@ -1,0 +1,252 @@
+{
+  "name": "FDA aesthetic laser recall watch — daily (RapidAPI MedSpa lookup)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## FDA aesthetic laser recall watch (daily)\n**1.** Subscribe to the free BASIC plan on RapidAPI (100 requests/month) and copy your `x-rapidapi-key`.\n**2.** Open **FDA MedSpa lookup** and replace `YOUR_RAPIDAPI_KEY` in the `x-rapidapi-key` header.\n**3.** Edit the brand list in **Watchlist** (one item per brand or device name).\n**4.** Connect Slack (or swap it for Gmail/Email).\n**5.** Press **Execute workflow** once to record the baseline, then activate the workflow.\n\nOnly recall event numbers not seen in an earlier run are alerted. The state lives in the workflow's static data.",
+        "height": 380,
+        "width": 560
+      },
+      "id": "a1f0c0d1-0001-4b01-8001-000000000001",
+      "name": "Note — start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        -320
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "a1f0c0d1-0002-4b02-8002-000000000002",
+      "name": "Every day at 08:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// One item per brand or device name. Edit this list.\nconst watch = ['Lutronic', 'Lumenis', 'Cutera'];\nreturn watch.map((q) => ({ json: { q } }));\n"
+      },
+      "id": "a1f0c0d1-0003-4b03-8003-000000000003",
+      "name": "Watchlist",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://fda-medspa-device-warning-api.p.rapidapi.com/v1/devices/lookup",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ $json.q }}"
+            },
+            {
+              "name": "limit",
+              "value": "50"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-rapidapi-key",
+              "value": "YOUR_RAPIDAPI_KEY"
+            },
+            {
+              "name": "x-rapidapi-host",
+              "value": "fda-medspa-device-warning-api.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "id": "a1f0c0d1-0004-4b04-8004-000000000004",
+      "name": "FDA MedSpa lookup (RapidAPI)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        0
+      ],
+      "notes": "Free tier sleeps when idle: the first call after a quiet period can take 15–30 s. Timeout is 60 s.",
+      "notesInFlow": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Keeps recall event numbers in the workflow's static data, so only unseen recalls alert.\nconst store = $getWorkflowStaticData('global');\nconst seen = store.seen_recall_ids || {};\nconst firstRun = Object.keys(seen).length === 0;\nconst now = new Date().toISOString();\nconst input = $input.all();\nconst watch = $('Watchlist').all();\n\nconst fresh = [];\nconst skipped = [];\n\nfor (let i = 0; i < input.length; i++) {\n  const res = input[i].json || {};\n  const brand = res.query || (watch[i] && watch[i].json && watch[i].json.q) || 'unknown';\n  const source = (res.sources || []).find((s) => /recalls/i.test(s.source || ''));\n\n  // A source that was not read is not \"zero recalls\".\n  if (!res.recalls || !source || source.status !== 'checked') {\n    skipped.push(brand + ': recall source ' + (res.error ? 'request failed' : (source ? source.status : 'missing')));\n    continue;\n  }\n\n  const returned = (res.recalls.records || []).length;\n  if (res.recalls.total > returned) {\n    skipped.push(brand + ': ' + returned + ' of ' + res.recalls.total + ' records returned — raise limit');\n  }\n\n  for (const r of res.recalls.records || []) {\n    const key = 'recall:' + r.res_event_number;\n    if (seen[key]) continue;\n    seen[key] = now;\n    fresh.push(Object.assign({ brand }, r));\n  }\n}\n\nstore.seen_recall_ids = seen;\n\nconst lines = fresh.map((r) => {\n  const desc = String(r.product_description || '').split('\\n')[0].slice(0, 90);\n  return '• ' + r.recalling_firm + ' — ' + desc + ' (' + r.event_date_initiated + ', '\n    + r.recall_status + ')\\n  #' + r.res_event_number + ': ' + String(r.reason_for_recall || '').slice(0, 140);\n});\n\nlet text = '';\nif (firstRun) {\n  text = 'FDA device recall watch — baseline: ' + fresh.length + ' recall event(s) recorded across '\n    + input.length + ' brand lookup(s). New recalls will alert from the next run.';\n} else if (fresh.length) {\n  text = 'FDA device recall watch — ' + fresh.length + ' new recall event(s)\\n' + lines.join('\\n');\n}\nif (skipped.length) {\n  text = (text ? text + '\\n' : '') + 'Notes: ' + skipped.join(' | ');\n}\n\ntext = text.trim();\nreturn [{\n  json: {\n    new_count: fresh.length,\n    first_run: firstRun,\n    notify: text ? 1 : 0,\n    text,\n    fresh,\n  },\n}];\n"
+      },
+      "id": "a1f0c0d1-0005-4b05-8005-000000000005",
+      "name": "New recall IDs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        700,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "a1f0c0d1-0006-4b06-8006-000000000006",
+              "leftValue": "={{ $json.notify }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1f0c0d1-0007-4b07-8007-000000000007",
+      "name": "Anything new?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        940,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0123456789",
+          "mode": "list"
+        },
+        "text": "={{ $json.text }}"
+      },
+      "id": "a1f0c0d1-0008-4b08-8008-000000000008",
+      "name": "Slack alert (pick credential + channel)",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1180,
+        -80
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "a1f0c0d1-0009-4b09-8009-000000000009",
+      "name": "Nothing new",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1180,
+        100
+      ],
+      "notes": "No unseen recall event numbers — nothing is posted.",
+      "notesInFlow": false
+    }
+  ],
+  "connections": {
+    "Every day at 08:00": {
+      "main": [
+        [
+          {
+            "node": "Watchlist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Watchlist": {
+      "main": [
+        [
+          {
+            "node": "FDA MedSpa lookup (RapidAPI)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FDA MedSpa lookup (RapidAPI)": {
+      "main": [
+        [
+          {
+            "node": "New recall IDs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New recall IDs": {
+      "main": [
+        [
+          {
+            "node": "Anything new?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything new?": {
+      "main": [
+        [
+          {
+            "node": "Slack alert (pick credential + channel)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Nothing new",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "description": "Daily FDA recall watch for aesthetic device brands. One RapidAPI call per brand (FDA MedSpa Device Warning API), dedupe on recalls[].res_event_number in workflow static data. Replace YOUR_RAPIDAPI_KEY and connect Slack."
+  }
+}
