@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample report — Amazon K-Beauty Listing Guard | ClearLabel Labs</title>
+<meta name="description" content="Sample INCI and claim screening report for an Amazon K-beauty listing, produced from the Global Cosmetic Compliance API.">
+<link rel="icon" href="icon128.png">
+<style>
+  :root { --teal:#0f766e; --deep:#0b3b36; --mint:#34d399; --ink:#1f2933; --muted:#52606d; --line:#e4e7eb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; color:var(--ink); background:#f7f9fa; }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+  header { background:var(--deep); color:#fff; padding:26px 0; }
+  header h1 { margin:0; font-size:24px; }
+  header p { margin:4px 0 0; color:#a7f3d0; font-size:13px; }
+  main { padding: 26px 0 56px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:14px 0; }
+  h2 { font-size:18px; margin:26px 0 8px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { text-align:left; border-bottom:1px solid var(--line); padding:8px 6px; vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; border-radius:4px; padding:1px 6px; }
+  .prohibited { background:#fee2e2; color:#991b1b; }
+  .restricted { background:#fef3c7; color:#92400e; }
+  .muted { color:var(--muted); font-size:12px; }
+  .verdict { display:inline-block; font-weight:800; font-size:16px; border-radius:8px; padding:4px 12px; background:#fee2e2; color:#991b1b; }
+  ul { padding-left:20px; }
+  footer { border-top:1px solid var(--line); background:#fff; padding:18px 0 34px; color:var(--muted); font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Amazon K-Beauty Listing Guard — sample report</h1>
+    <p>ClearLabel Labs · demo product · generated from the live Global Cosmetic Compliance API on 2026-12-18</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="card">
+    <strong>Product:</strong> Demo Serum (sample INCI: Hydroquinone, Phenoxyethanol, Niacinamide, Salicylic Acid, Water)<br>
+    <strong>Product type:</strong> leave-on &nbsp;·&nbsp; <strong>Ingredients checked:</strong> 5 &nbsp;·&nbsp; <strong>Verdict:</strong> <span class="verdict">flagged</span>
+  </div>
+
+  <h2>Ingredient findings (7)</h2>
+  <div class="card" style="padding:0; overflow-x:auto">
+  <table>
+    <tr><th>Ingredient</th><th>Jurisdiction</th><th>Severity</th><th>Rule reference</th><th>Conditions / limit</th></tr>
+    <tr>
+<td><strong>Hydroquinone</strong><br><span class="muted">matched: 1,4-Dihydroxybenzene (Hydroquinone), with the exception of entry 14 in Annex III</span></td>
+<td>EU</td>
+<td><span class="tag prohibited">prohibited</span></td>
+<td>Regulation (EC) 1223/2009 Annex II, ref 1339</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Hydroquinone</strong><br><span class="muted">matched: Hydroquinone</span></td>
+<td>EU</td>
+<td><span class="tag restricted">restricted</span></td>
+<td>Regulation (EC) 1223/2009 Annex III, ref 14</td>
+<td>product_type: Artificial nail systems · max_concentration: 0.02% (after mixing for use) · conditions: - For professional use only  - Avoid skin contact  - Read directions for use carefully</td>
+</tr>
+<tr>
+<td><strong>Hydroquinone</strong><br><span class="muted">matched: 히드로퀴논</span></td>
+<td>KR</td>
+<td><span class="tag prohibited">prohibited</span></td>
+<td>MFDS Notice No. 2026-19 (2026-03-18) Annex 1, item P1012</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Phenoxyethanol</strong><br><span class="muted">matched: 페녹시에탄올</span></td>
+<td>KR</td>
+<td><span class="tag restricted">restricted</span></td>
+<td>MFDS Notice No. 2026-19 (2026-03-18) Annex 2, item R0050</td>
+<td>limit: 1.0% · section: 보존제 성분</td>
+</tr>
+<tr>
+<td><strong>Salicylic Acid</strong><br><span class="muted">matched: Benzoic acid, 2-hydroxy-</span></td>
+<td>EU</td>
+<td><span class="tag restricted">restricted</span></td>
+<td>Regulation (EC) 1223/2009 Annex III, ref 98</td>
+<td>product_type: (a) Rinse-off hair products  (b) Other products except body lotion, eye shadow, mascara, eyeliner, lipstick, roll-on deodorant  (c) Body lotion, eye shadow, mascara, eyeliner, lipstick, roll-on deodorant · max_concentration: (a) 3.0%  (b) 2.0%  (c) 0.5% · conditions: (a) (b) (c)  Not to be used for children under 3 years of age*  * Solely for products which might be used for children under 3 years of age.</td>
+</tr>
+<tr>
+<td><strong>Salicylic Acid</strong><br><span class="muted">matched: 살리실릭애씨드 및 그 염류</span></td>
+<td>KR</td>
+<td><span class="tag restricted">restricted</span></td>
+<td>MFDS Notice No. 2026-19 (2026-03-18) Annex 2, item R0023</td>
+<td>limit: 살리실릭애씨드로서 0.5% · note: 영유아용 제품류 또는 만 13세 이하 어린이가 사용할 수 있음을 특정하여 표시하는 제품에는 사용금지(다만, 샴푸는 제외) · section: 보존제 성분</td>
+</tr>
+<tr>
+<td><strong>Salicylic Acid</strong><br><span class="muted">matched: 살리실릭애씨드 및 그 염류</span></td>
+<td>KR</td>
+<td><span class="tag restricted">restricted</span></td>
+<td>MFDS Notice No. 2026-19 (2026-03-18) Annex 2, item R0204</td>
+<td>limit: ․인체세정용 제품류에 살리실릭애씨드로서 2% ․사용 후 씻어내는 두발용 제품류에 살리실릭애씨드로서 3% · note: ․영유아용 제품류 또는 만 13세 이하 어린이가 사용할 수 있음을 특정하여 표시하는 제품에는 사용금지(다만, 샴푸는 제외) ․기능성화장품의 유효성분으로 사용하는 경우에 한하며 기타 제품에는 사용금지 · section: 기타</td>
+</tr>
+  </table>
+  </div>
+
+  <h2>Listing risk notes (claim wording — example)</h2>
+  <div class="card">
+    <p class="muted">Amazon title / bullets example: <em>"K-Beauty Glow Serum — Treats Acne &amp; Anti-Inflammatory, FDA-Approved, Medical-Grade"</em></p>
+    <ul>
+      <li><strong>"Treats acne"</strong> — disease claim. In the US this moves the product out of cosmetics into drug territory (21 CFR 101.93(g)). Remove or reword to a cosmetic claim such as "helps refine the look of pores".</li>
+      <li><strong>"Anti-inflammatory"</strong> — drug claim in the US and not an allowed cosmetic claim in the EU. Remove.</li>
+      <li><strong>"FDA-approved"</strong> — the FDA does not approve cosmetic products or ingredients. Remove.</li>
+      <li><strong>"Medical-grade"</strong> — unsupported cosmetic claim. Remove unless you hold substantiation.</li>
+    </ul>
+    <p class="muted">Claim notes are a wording checklist, not legal advice. Final wording sign-off stays with your regulatory team.</p>
+  </div>
+
+  <h2>Sources checked</h2>
+  <div class="card">
+    <ul>
+      <li><strong>US</strong> — FDA rules snapshot (21 CFR 700, 250.250, 74 subpart C) (checked): Curated snapshot; CI numbers other than four common dyes are not mapped.<br><span class='muted'>https://www.fda.gov/cosmetics/laws-regulations/prohibited-restricted-ingredients</span></li>
+<li><strong>EU</strong> — EU CosIng annex export (c) European Union (checked): Annex II: 13/11/2026; Annex III: 13/11/2026<br><span class='muted'>https://api.tech.ec.europa.eu/cosing20/1.0/api/annexes/II/export-csv</span></li>
+<li><strong>KR</strong> — MFDS 화장품 안전기준 등에 관한 규정 (고시 제2026-19호) 별표 1·2 (checked): built-in extract: 1077 prohibited + 248 restricted entries<br><span class='muted'>https://www.mfds.go.kr/brd/m_211/view.do?seq=14956</span></li>
+    </ul>
+  </div>
+
+  <h2>Scope &amp; limits</h2>
+  <div class="card">
+    <p><strong>Matching:</strong> exact name / CAS match; botanical synonyms and group entries may be missed</p>
+    <p><strong>Scope:</strong> EU Annex II and III only (Annex IV-VI colourants, preservatives and UV filters are not checked). Korea: Annex 1 and Annex 2 of Notice 2026-19 are built in; the data.go.kr 15111772 dataset is an optional refresh and is only queried when configured.</p>
+    <p class="muted"><strong>Disclaimer:</strong> This API provides automated screening / reference lookup only and does NOT constitute legal, regulatory, medical, or compliance advice. Absence of a match (&#x27;not found&#x27; / &#x27;pass&#x27;) does not guarantee legal compliance or absence of restrictions. Users are solely responsible for independent verification against official sources and qualified legal counsel.</p>
+  </div>
+</main>
+<footer>
+  <div class="wrap">ClearLabel Labs · <a href="amazon-kbeauty-listing-guard.html">Amazon K-Beauty Listing Guard</a> · data screening only, not legal advice · not affiliated with Amazon, the EU, the Korean MFDS or the US FDA.</div>
+</footer>
+</body>
+</html>
