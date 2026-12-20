@@ -2,6 +2,7 @@
 
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/inventorintp/regulatory-data-api)
 [![Regulatory Data API MCP connector](https://glama.ai/mcp/connectors/io.github.InventorINTP/regulatory-data-api/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.InventorINTP/regulatory-data-api)
+[![M8ven Score](https://m8ven.ai/badge/mcp/inventorintp-regulatory-data-api-he6gpz?v=8a2686a4bf3f832030e8fffc86168666)](https://m8ven.ai/mcp/inventorintp/regulatory-data-api-he6gpz?s=readme)
 
 [![RapidAPI — free tier 100 requests/month](https://img.shields.io/badge/RapidAPI-Try%20free%20%C2%B7%20100%20req%2Fmo-0072FF?logo=rapid&logoColor=white)](https://rapidapi.com/inventorintp/api/regulatory-data-api)
 
