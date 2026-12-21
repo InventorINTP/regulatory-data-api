@@ -1,19 +1,132 @@
 {
-  "name": "FDA aesthetic laser recall watch — daily (RapidAPI MedSpa lookup)",
+  "name": "Send daily FDA aesthetic device recall alerts with RapidAPI and Slack",
   "nodes": [
     {
       "parameters": {
-        "content": "## FDA aesthetic laser recall watch (daily)\n**1.** Subscribe to the free BASIC plan on RapidAPI (100 requests/month) and copy your `x-rapidapi-key`.\n**2.** Open **FDA MedSpa lookup** and replace `YOUR_RAPIDAPI_KEY` in the `x-rapidapi-key` header.\n**3.** Edit the brand list in **Watchlist** (one item per brand or device name).\n**4.** Connect Slack (or swap it for Gmail/Email).\n**5.** Press **Execute workflow** once to record the baseline, then activate the workflow.\n\nOnly recall event numbers not seen in an earlier run are alerted. The state lives in the workflow's static data.",
-        "height": 380,
-        "width": 560
+        "content": "## Daily FDA recall alerts for aesthetic device brands\n\n### How it works\nEvery day at 08:00 this workflow checks FDA device recalls for the brands in **Watchlist settings** (default: Lutronic, Lumenis, Cutera). It calls the FDA MedSpa Device Warning API on RapidAPI once per brand and keeps each recall event number and status in workflow static data. Only what is new is reported: unseen event numbers and status changes on known recalls. Each event gets a simple severity score (Critical, High or Routine) from keywords such as burn or spark, the recall status and its recency. One Slack message lists new events, worst first, with a link to the FDA record, and every reported event is appended to a Google Sheets audit log. If a lookup fails after three attempts, a separate Slack alert names the brands not checked. The first production run only records a baseline. Screening aid, not legal advice.\n\n### Setup\n1. Subscribe to the FDA MedSpa Device Warning API on RapidAPI (free BASIC plan) and copy your API key.\n2. Create a **Header Auth** credential (header `x-rapidapi-key`, value: your key) and select it in **Look up FDA records (RapidAPI)**.\n3. In **Watchlist settings**, edit `brand_list`, `max_records_per_brand` (1-50) and `recent_days`.\n4. Connect Slack and pick your credential and channel in **Send Slack alert** and **Send lookup failure alert**.\n5. Create a Google Sheet with the header row from the audit log note; connect Google Sheets and select it in **Append recalls to audit log**.\n6. Run **Execute workflow** to test, then activate. Static data saves only on production runs, so the first scheduled run records the baseline.\n\n### Customization\nEdit brands, schedule, score keywords in **Find new or changed recalls**, or swap Slack for email. Raise `max_records_per_brand` when a note says records were truncated.",
+        "height": 1240,
+        "width": 600,
+        "color": 1
       },
-      "id": "a1f0c0d1-0001-4b01-8001-000000000001",
-      "name": "Note — start here",
+      "id": "a1f0c0d1-1001-4b01-8001-000000001001",
+      "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -640,
-        -320
+        -720,
+        -400
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Settings and watchlist\nEdit **Watchlist settings** first: brands, records per brand and recency window. **Brand watchlist** splits the list into one item per brand for the lookup.",
+        "height": 560,
+        "width": 880,
+        "color": 7
+      },
+      "id": "a1f0c0d1-1010-4b10-8010-000000001010",
+      "name": "Section 1 — Settings and watchlist",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -340
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Look up and handle failures\nOne API call per brand, retried twice on error. A failed lookup leaves by the error output and posts a Slack warning, so a bad day never reads as zero recalls.",
+        "height": 1020,
+        "width": 880,
+        "color": 7
+      },
+      "id": "a1f0c0d1-1011-4b11-8011-000000001011",
+      "name": "Section 2 — Look up and handle failures",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        800,
+        -340
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Diff, score and route\nCompares event numbers and statuses with saved state, scores every new or changed recall, and sends one Slack message, worst first. Runs with nothing new end quietly.",
+        "height": 640,
+        "width": 540,
+        "color": 7
+      },
+      "id": "a1f0c0d1-1012-4b12-8012-000000001012",
+      "name": "Section 3 — Diff, score and route",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        -340
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. Keep an audit log\nEach reported event is appended as one row in Google Sheets for later review. Baseline and notes-only runs add nothing.",
+        "height": 560,
+        "width": 560,
+        "color": 7
+      },
+      "id": "a1f0c0d1-1013-4b13-8013-000000001013",
+      "name": "Section 4 — Audit log",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2220,
+        -340
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Add your RapidAPI key\nCreate a **Header Auth** credential (header `x-rapidapi-key`, value: your RapidAPI key) and select it in this node.",
+        "height": 368,
+        "width": 368,
+        "color": 3
+      },
+      "id": "a1f0c0d1-1014-4b14-8014-000000001014",
+      "name": "Warning — RapidAPI credential",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        800,
+        -190
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Pick a Slack channel\nReplace the placeholder channel, and choose the same credential and channel in both **Send Slack alert** and **Send lookup failure alert**.",
+        "height": 368,
+        "width": 336,
+        "color": 3
+      },
+      "id": "a1f0c0d1-1015-4b15-8015-000000001015",
+      "name": "Warning — Slack channel",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1856,
+        -180
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Prepare the audit sheet\nRow 1 headers: event_type, severity, score, brand, event_number, firm, product, reason, initiated, status, previous_status, fda_link, detected_at. Paste the sheet URL in this node.",
+        "height": 368,
+        "width": 340,
+        "color": 3
+      },
+      "id": "a1f0c0d1-1016-4b16-8016-000000001016",
+      "name": "Warning — Audit sheet headers",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2396,
+        -180
       ]
     },
     {
@@ -29,8 +142,8 @@
           ]
         }
       },
-      "id": "a1f0c0d1-0002-4b02-8002-000000000002",
-      "name": "Every day at 08:00",
+      "id": "a1f0c0d1-1002-4b02-8002-000000001002",
+      "name": "Run daily at 08:00",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
@@ -40,15 +153,52 @@
     },
     {
       "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "// One item per brand or device name. Edit this list.\nconst watch = ['Lutronic', 'Lumenis', 'Cutera'];\nreturn watch.map((q) => ({ json: { q } }));\n"
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1f0c0d1-1101-4b21-8021-000000001101",
+              "name": "brand_list",
+              "value": "Lutronic, Lumenis, Cutera",
+              "type": "string"
+            },
+            {
+              "id": "a1f0c0d1-1102-4b22-8022-000000001102",
+              "name": "max_records_per_brand",
+              "value": 25,
+              "type": "number"
+            },
+            {
+              "id": "a1f0c0d1-1103-4b23-8023-000000001103",
+              "name": "recent_days",
+              "value": 30,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
       },
-      "id": "a1f0c0d1-0003-4b03-8003-000000000003",
-      "name": "Watchlist",
+      "id": "a1f0c0d1-1003-4b03-8003-000000001003",
+      "name": "Watchlist settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        280,
+        0
+      ],
+      "notes": "Edit these values first: comma-separated brands, records per brand (1-50) and the recency window used by the severity score.",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Builds one lookup item per brand from the values in Watchlist settings.\nconst settings = $input.first().json;\nconst brands = String(settings.brand_list || '')\n  .split(/[\\n,;]+/)\n  .map((name) => name.trim())\n  .filter(Boolean);\n\nif (!brands.length) {\n  throw new Error('Watchlist settings has an empty brand_list — add at least one brand name.');\n}\n\nconst limit = Math.min(Math.max(Number(settings.max_records_per_brand) || 25, 1), 50);\nconst recentDays = Math.max(Number(settings.recent_days) || 30, 1);\nconst seen = new Set();\n\nreturn brands\n  .filter((brand) => {\n    const key = brand.toLowerCase();\n    if (seen.has(key)) return false;\n    seen.add(key);\n    return true;\n  })\n  .map((brand) => ({ json: { brand, q: brand, limit, recent_days: recentDays } }));\n"
+      },
+      "id": "a1f0c0d1-1004-4b04-8004-000000001004",
+      "name": "Brand watchlist",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        220,
+        560,
         0
       ]
     },
@@ -56,6 +206,8 @@
       "parameters": {
         "method": "GET",
         "url": "https://fda-medspa-device-warning-api.p.rapidapi.com/v1/devices/lookup",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
@@ -65,17 +217,13 @@
             },
             {
               "name": "limit",
-              "value": "50"
+              "value": "={{ $json.limit }}"
             }
           ]
         },
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            {
-              "name": "x-rapidapi-key",
-              "value": "YOUR_RAPIDAPI_KEY"
-            },
             {
               "name": "x-rapidapi-host",
               "value": "fda-medspa-device-warning-api.p.rapidapi.com"
@@ -86,29 +234,82 @@
           "timeout": 60000
         }
       },
-      "id": "a1f0c0d1-0004-4b04-8004-000000000004",
-      "name": "FDA MedSpa lookup (RapidAPI)",
+      "id": "a1f0c0d1-1005-4b05-8005-000000001005",
+      "name": "Look up FDA records (RapidAPI)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        460,
+        840,
         0
       ],
-      "notes": "Free tier sleeps when idle: the first call after a quiet period can take 15–30 s. Timeout is 60 s.",
+      "notes": "Free tier sleeps when idle: the first call after a quiet period can take 15-30 s. Timeout 60 s, 3 attempts with a 4 s pause; a failure leaves by the error output.",
       "notesInFlow": false,
-      "onError": "continueRegularOutput"
+      "onError": "continueErrorOutput",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 4000
     },
     {
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "// Keeps recall event numbers in the workflow's static data, so only unseen recalls alert.\nconst store = $getWorkflowStaticData('global');\nconst seen = store.seen_recall_ids || {};\nconst firstRun = Object.keys(seen).length === 0;\nconst now = new Date().toISOString();\nconst input = $input.all();\nconst watch = $('Watchlist').all();\n\nconst fresh = [];\nconst skipped = [];\n\nfor (let i = 0; i < input.length; i++) {\n  const res = input[i].json || {};\n  const brand = res.query || (watch[i] && watch[i].json && watch[i].json.q) || 'unknown';\n  const source = (res.sources || []).find((s) => /recalls/i.test(s.source || ''));\n\n  // A source that was not read is not \"zero recalls\".\n  if (!res.recalls || !source || source.status !== 'checked') {\n    skipped.push(brand + ': recall source ' + (res.error ? 'request failed' : (source ? source.status : 'missing')));\n    continue;\n  }\n\n  const returned = (res.recalls.records || []).length;\n  if (res.recalls.total > returned) {\n    skipped.push(brand + ': ' + returned + ' of ' + res.recalls.total + ' records returned — raise limit');\n  }\n\n  for (const r of res.recalls.records || []) {\n    const key = 'recall:' + r.res_event_number;\n    if (seen[key]) continue;\n    seen[key] = now;\n    fresh.push(Object.assign({ brand }, r));\n  }\n}\n\nstore.seen_recall_ids = seen;\n\nconst lines = fresh.map((r) => {\n  const desc = String(r.product_description || '').split('\\n')[0].slice(0, 90);\n  return '• ' + r.recalling_firm + ' — ' + desc + ' (' + r.event_date_initiated + ', '\n    + r.recall_status + ')\\n  #' + r.res_event_number + ': ' + String(r.reason_for_recall || '').slice(0, 140);\n});\n\nlet text = '';\nif (firstRun) {\n  text = 'FDA device recall watch — baseline: ' + fresh.length + ' recall event(s) recorded across '\n    + input.length + ' brand lookup(s). New recalls will alert from the next run.';\n} else if (fresh.length) {\n  text = 'FDA device recall watch — ' + fresh.length + ' new recall event(s)\\n' + lines.join('\\n');\n}\nif (skipped.length) {\n  text = (text ? text + '\\n' : '') + 'Notes: ' + skipped.join(' | ');\n}\n\ntext = text.trim();\nreturn [{\n  json: {\n    new_count: fresh.length,\n    first_run: firstRun,\n    notify: text ? 1 : 0,\n    text,\n    fresh,\n  },\n}];\n"
+        "jsCode": "// Runs only for brands whose RapidAPI lookup failed after the retries (error output of the HTTP node).\nconst watch = $('Brand watchlist').all();\nconst failures = $input.all();\n\nconst lines = failures.map((item, i) => {\n  const paired = item.pairedItem;\n  const index = paired && typeof paired === 'object' && typeof paired.item === 'number'\n    ? paired.item\n    : (typeof paired === 'number' ? paired : i);\n  const watchItem = watch[index] ? watch[index].json : {};\n  const brand = watchItem.brand || watchItem.q || ('lookup ' + (i + 1));\n  const raw = item.json ? item.json.error : '';\n  const message = typeof raw === 'string' ? raw : (raw && raw.message) ? raw.message : 'unknown error';\n  return '• ' + brand + ' — ' + String(message).replace(/\\s+/g, ' ').slice(0, 160);\n});\n\nconst allFailed = failures.length >= watch.length;\nconst text = [\n  'FDA device recall watch — lookup FAILED for ' + failures.length + ' of ' + watch.length + ' brand(s) after retries.',\n  allFailed\n    ? 'No brand was checked today, so nothing is known about new recalls.'\n    : 'These brands were NOT checked today:',\n  lines.join('\\n'),\n  'Check the RapidAPI key, the subscription quota and the API status, then run the workflow again.',\n].join('\\n');\n\nreturn [{ json: { text } }];\n"
       },
-      "id": "a1f0c0d1-0005-4b05-8005-000000000005",
-      "name": "New recall IDs",
+      "id": "a1f0c0d1-1006-4b06-8006-000000001006",
+      "name": "Build lookup failure alert",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        700,
+        1140,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0123456789",
+          "mode": "list"
+        },
+        "text": "={{ $json.text }}"
+      },
+      "id": "a1f0c0d1-1007-4b07-8007-000000001007",
+      "name": "Send lookup failure alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1400,
+        360
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Shapes each successful RapidAPI response into clean recall records plus notes about gaps.\nconst watch = $('Brand watchlist').all();\nconst responses = $input.all();\nconst out = [];\nconst handled = new Set();\n\nfor (let i = 0; i < responses.length; i++) {\n  const item = responses[i];\n  const res = item.json || {};\n  const paired = item.pairedItem;\n  let index = paired && typeof paired === 'object' && typeof paired.item === 'number'\n    ? paired.item\n    : (typeof paired === 'number' ? paired : i);\n  const brand = String(res.query || (watch[index] && watch[index].json.brand) || ('lookup ' + (i + 1))).trim();\n  if (!watch[index] || (watch[index].json.brand !== brand && watch[index].json.q !== res.query)) {\n    const found = watch.findIndex((w) => w.json.brand === brand || w.json.q === res.query);\n    if (found >= 0) index = found;\n  }\n  handled.add(index);\n\n  const notes = [];\n  const records = [];\n  const recallSource = (res.sources || []).find((s) => /recalls/i.test(s.source || ''));\n\n  if (!res.recalls || !recallSource || recallSource.status !== 'checked') {\n    notes.push(brand + ': recall source ' + (res.error ? 'request failed' : (recallSource ? recallSource.status : 'missing')));\n  } else {\n    const rows = res.recalls.records || [];\n    if (Number(res.recalls.total) > rows.length) {\n      notes.push(brand + ': ' + rows.length + ' of ' + res.recalls.total + ' recall records returned — raise max_records_per_brand');\n    }\n    for (const r of rows) {\n      if (!r || !r.res_event_number) continue;\n      records.push({\n        event_number: String(r.res_event_number),\n        brand,\n        firm: String(r.recalling_firm || 'Unknown firm').replace(/\\s+/g, ' ').trim(),\n        product: String(r.product_description || '').split('\\n')[0].replace(/\\s+/g, ' ').trim().slice(0, 160),\n        reason: String(r.reason_for_recall || '').replace(/\\s+/g, ' ').trim().slice(0, 400),\n        initiated: String(r.event_date_initiated || ''),\n        status: String(r.recall_status || ''),\n      });\n    }\n  }\n  out.push({ json: { brand, records, notes } });\n}\n\n// A brand whose HTTP lookup failed never reaches this node; note it so the digest never reads as \"zero recalls\".\nfor (let i = 0; i < watch.length; i++) {\n  if (handled.has(i)) continue;\n  const brand = watch[i].json.brand;\n  out.push({ json: { brand, records: [], notes: [brand + ': lookup failed'] } });\n}\n\nreturn out;\n"
+      },
+      "id": "a1f0c0d1-1008-4b08-8008-000000001008",
+      "name": "Normalize recall data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Compares today's records with recall event numbers and statuses stored in workflow static data.\n// New event numbers and status changes become alertable events, sorted by a simple severity score.\nconst store = $getWorkflowStaticData('global');\nconst seen = store.seen_recalls || {};\nconst firstRun = Object.keys(seen).length === 0;\nconst now = new Date();\nconst nowIso = now.toISOString();\nconst settings = $('Watchlist settings').first().json;\nconst recentDays = Math.max(Number(settings.recent_days) || 30, 1);\nconst input = $input.all();\n\nconst HIGH_RISK = /\\b(burn(s|ed|ing)?|fire|spark(s|ing)?|explosion|shock|electrocut\\w*|death|fatal\\w*|injur\\w*|harm\\w*|laceration\\w*|scar\\w*|vision|blindness|eye|radiation|overheat\\w*)\\b/i;\nconst MEDIUM_RISK = /\\b(malfunction\\w*|defect\\w*|error\\w*|fail(s|ed|ure)?|crack\\w*|leak\\w*|inaccura\\w*|incorrect\\w*|calibrat\\w*|software|alarm\\w*|label\\w*)\\b/i;\n\nfunction fdaLink(eventNumber) {\n  return 'https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRes/res.cfm?start_search=1&event_id='\n    + encodeURIComponent(eventNumber) + '&sortcolumn=cdd';\n}\n\nfunction scoreRecall(r) {\n  let score = 10;\n  const text = r.reason + ' ' + r.product;\n  if (HIGH_RISK.test(text)) score += 45;\n  if (MEDIUM_RISK.test(text)) score += 20;\n  if (/class\\s*i\\b/i.test(r.status + ' ' + r.reason)) score += 40;\n  else if (/class\\s*ii\\b/i.test(r.status + ' ' + r.reason)) score += 15;\n  if (/^open/i.test(r.status)) score += 15;\n  const t = r.initiated ? new Date(r.initiated).getTime() : NaN;\n  if (!isNaN(t) && now.getTime() - t <= recentDays * 86400000) score += 10;\n  return Math.min(score, 100);\n}\n\nfunction severityOf(score) {\n  return score >= 70 ? 'Critical' : score >= 40 ? 'High' : 'Routine';\n}\n\nconst notes = [];\nconst events = [];\nfor (const item of input) {\n  const data = item.json || {};\n  for (const note of data.notes || []) notes.push(note);\n  for (const r of data.records || []) {\n    const key = 'recall:' + r.event_number;\n    const prior = seen[key];\n    if (!prior) {\n      const score = scoreRecall(r);\n      seen[key] = { status: r.status, first_seen: nowIso, brand: r.brand };\n      if (!firstRun) {\n        events.push({\n          event_type: 'New recall',\n          severity: severityOf(score),\n          score,\n          brand: r.brand,\n          event_number: r.event_number,\n          firm: r.firm,\n          product: r.product,\n          reason: r.reason,\n          initiated: r.initiated,\n          status: r.status,\n          previous_status: '',\n          fda_link: fdaLink(r.event_number),\n          detected_at: nowIso,\n        });\n      }\n    } else if (prior.status !== r.status) {\n      const previous = prior.status || '';\n      prior.status = r.status;\n      prior.updated_at = nowIso;\n      const score = Math.min(scoreRecall(r) + 10, 100);\n      events.push({\n        event_type: 'Status change',\n        severity: severityOf(score),\n        score,\n        brand: r.brand || prior.brand || '',\n        event_number: r.event_number,\n        firm: r.firm,\n        product: r.product,\n        reason: r.reason,\n        initiated: r.initiated,\n        status: r.status,\n        previous_status: previous,\n        fda_link: fdaLink(r.event_number),\n        detected_at: nowIso,\n      });\n    }\n  }\n}\n\n// Keep static data small: keep the newest 4,000 event IDs and drop anything older than 400 days.\nconst keys = Object.keys(seen);\nif (keys.length > 4000) {\n  keys.sort((a, b) => String(seen[b].first_seen || '').localeCompare(String(seen[a].first_seen || '')));\n  for (const k of keys.slice(4000)) delete seen[k];\n}\nconst cutoff = now.getTime() - 400 * 86400000;\nfor (const k of Object.keys(seen)) {\n  const t = new Date(seen[k].first_seen || 0).getTime();\n  if (!isNaN(t) && t < cutoff) delete seen[k];\n}\n\nstore.seen_recalls = seen;\nstore.last_run = nowIso;\nstore.run_count = Number(store.run_count || 0) + 1;\n\nconst LEVEL_ORDER = { Critical: 0, High: 1, Routine: 2 };\nevents.sort((a, b) => (LEVEL_ORDER[a.severity] - LEVEL_ORDER[b.severity]) || String(b.initiated).localeCompare(String(a.initiated)));\n\nconst counts = { Critical: 0, High: 0, Routine: 0 };\nfor (const e of events) counts[e.severity] += 1;\n\nconst EMOJI = { Critical: ':rotating_light:', High: ':warning:', Routine: ':information_source:' };\nfunction clean(value) {\n  return String(value || '').replace(/[<>]/g, '').replace(/\\s+/g, ' ').trim();\n}\nfunction formatEvent(e) {\n  const status = e.event_type === 'Status change'\n    ? 'status ' + clean(e.previous_status) + ' → ' + clean(e.status)\n    : clean(e.status);\n  return EMOJI[e.severity] + ' *' + e.severity + '* · ' + e.event_type + ' · ' + clean(e.brand)\n    + '\\n• ' + clean(e.firm) + ' — ' + clean(e.product) + ' (' + clean(e.initiated) + ' | ' + status + ')'\n    + '\\n  #' + e.event_number + ': ' + clean(e.reason)\n    + '\\n  <' + e.fda_link + '|FDA recall record>';\n}\n\nconst MAX_LISTED = 20;\nlet text = '';\nif (firstRun) {\n  text = 'FDA device recall watch — baseline: ' + Object.keys(seen).length + ' recall event(s) recorded across '\n    + input.length + ' brand lookup(s). New recalls and status changes will alert from the next run.';\n} else if (events.length) {\n  const more = events.length > MAX_LISTED ? '\\n… and ' + (events.length - MAX_LISTED) + ' more — see the audit log sheet.' : '';\n  text = 'FDA device recall watch — ' + events.length + ' new or changed recall event(s): '\n    + counts.Critical + ' critical, ' + counts.High + ' high, ' + counts.Routine + ' routine\\n\\n'\n    + events.slice(0, MAX_LISTED).map(formatEvent).join('\\n\\n') + more;\n}\nif (notes.length) {\n  text = (text ? text + '\\n\\n' : '') + 'Notes: ' + notes.join(' | ');\n}\ntext = text.trim();\n\nreturn [{\n  json: {\n    notify: text ? 1 : 0,\n    first_run: firstRun,\n    new_count: events.filter((e) => e.event_type === 'New recall').length,\n    changed_count: events.filter((e) => e.event_type === 'Status change').length,\n    critical_count: counts.Critical,\n    text,\n    events,\n  },\n}];\n"
+      },
+      "id": "a1f0c0d1-1009-4b09-8009-000000001009",
+      "name": "Find new or changed recalls",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1400,
         0
       ]
     },
@@ -122,7 +323,7 @@
           },
           "conditions": [
             {
-              "id": "a1f0c0d1-0006-4b06-8006-000000000006",
+              "id": "a1f0c0d1-1201-4b31-8031-000000001201",
               "leftValue": "={{ $json.notify }}",
               "rightValue": 0,
               "operator": {
@@ -135,13 +336,13 @@
         },
         "options": {}
       },
-      "id": "a1f0c0d1-0007-4b07-8007-000000000007",
-      "name": "Anything new?",
+      "id": "a1f0c0d1-1017-4b17-8017-000000001017",
+      "name": "Events to report?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        940,
-        0
+        1680,
+        60
       ]
     },
     {
@@ -154,86 +355,197 @@
         },
         "text": "={{ $json.text }}"
       },
-      "id": "a1f0c0d1-0008-4b08-8008-000000000008",
-      "name": "Slack alert (pick credential + channel)",
+      "id": "a1f0c0d1-1018-4b18-8018-000000001018",
+      "name": "Send Slack alert",
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.3,
       "position": [
-        1180,
-        -80
+        1940,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// One item per alertable event so the audit log appends one row each.\n// Baseline and notes-only runs have no events, so this branch returns nothing.\nconst summary = $('Find new or changed recalls').first().json;\nreturn (summary.events || []).map((event) => ({ json: event }));\n"
+      },
+      "id": "a1f0c0d1-1019-4b19-8019-000000001019",
+      "name": "Flatten events for audit log",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2220,
+        0
       ]
     },
     {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_URL",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "a1f0c0d1-1020-4b20-8020-000000001020",
+      "name": "Append recalls to audit log",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2480,
+        0
+      ],
+      "notes": "Appends one row per reported event. Sheet header row: event_type, severity, score, brand, event_number, firm, product, reason, initiated, status, previous_status, fda_link, detected_at",
+      "notesInFlow": false
+    },
+    {
       "parameters": {},
-      "id": "a1f0c0d1-0009-4b09-8009-000000000009",
-      "name": "Nothing new",
+      "id": "a1f0c0d1-1021-4b21-8021-000000001021",
+      "name": "No new recalls",
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        1180,
-        100
+        1940,
+        220
       ],
-      "notes": "No unseen recall event numbers — nothing is posted.",
+      "notes": "Nothing new and nothing changed — Slack and the audit log stay quiet.",
       "notesInFlow": false
     }
   ],
   "connections": {
-    "Every day at 08:00": {
+    "Run daily at 08:00": {
       "main": [
         [
           {
-            "node": "Watchlist",
+            "node": "Watchlist settings",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Watchlist": {
+    "Watchlist settings": {
       "main": [
         [
           {
-            "node": "FDA MedSpa lookup (RapidAPI)",
+            "node": "Brand watchlist",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "FDA MedSpa lookup (RapidAPI)": {
+    "Brand watchlist": {
       "main": [
         [
           {
-            "node": "New recall IDs",
+            "node": "Look up FDA records (RapidAPI)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "New recall IDs": {
+    "Look up FDA records (RapidAPI)": {
       "main": [
         [
           {
-            "node": "Anything new?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Anything new?": {
-      "main": [
-        [
-          {
-            "node": "Slack alert (pick credential + channel)",
+            "node": "Normalize recall data",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Nothing new",
+            "node": "Build lookup failure alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build lookup failure alert": {
+      "main": [
+        [
+          {
+            "node": "Send lookup failure alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize recall data": {
+      "main": [
+        [
+          {
+            "node": "Find new or changed recalls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find new or changed recalls": {
+      "main": [
+        [
+          {
+            "node": "Events to report?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Events to report?": {
+      "main": [
+        [
+          {
+            "node": "Send Slack alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No new recalls",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Slack alert": {
+      "main": [
+        [
+          {
+            "node": "Flatten events for audit log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten events for audit log": {
+      "main": [
+        [
+          {
+            "node": "Append recalls to audit log",
             "type": "main",
             "index": 0
           }
@@ -247,6 +559,6 @@
   "pinData": {},
   "active": false,
   "meta": {
-    "description": "Daily FDA recall watch for aesthetic device brands. One RapidAPI call per brand (FDA MedSpa Device Warning API), dedupe on recalls[].res_event_number in workflow static data. Replace YOUR_RAPIDAPI_KEY and connect Slack."
+    "description": "Daily FDA recall watch for aesthetic device brands. One RapidAPI lookup per brand with retry and a failure alert branch; normalizes recall records; detects new recall event numbers and status changes with workflow static data; scores each event Critical/High/Routine; posts one sorted Slack digest with FDA links; appends every reported event to a Google Sheets audit log."
   }
 }
