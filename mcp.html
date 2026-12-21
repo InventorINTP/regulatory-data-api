@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulatory Data MCP server — ClearLabel Labs</title>
+<meta name="description" content="Remote MCP server (Streamable HTTP) for Korean MFDS cosmetic and food data, FDA aesthetic device radar and SEC EDGAR.">
+<link rel="icon" href="icon128.png">
+<style>
+  :root { --teal:#0f766e; --ink:#1f2933; --muted:#52606d; --line:#e4e7eb; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; color:var(--ink); background:#f7f9fa; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  header { background:#fff; border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:14px; padding:28px 0; }
+  .brand img { width:56px; height:56px; }
+  .brand h1 { font-size:24px; margin:0; letter-spacing:-.2px; }
+  .brand p { margin:2px 0 0; color:var(--muted); font-size:14px; }
+  main { padding: 36px 0 56px; }
+  h2 { font-size:19px; margin:34px 0 10px; }
+  p, li { color:#2b3540; }
+  .lead { font-size:18px; color:#33414f; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px 24px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  a { color: var(--teal); }
+  code { background:#eef1f4; border-radius:4px; padding:1px 5px; font-size:13px; }
+  pre { background:#1f2933; color:#e4e7eb; border-radius:8px; padding:14px 16px; overflow:auto; font-size:13px; }
+  footer { border-top:1px solid var(--line); background:#fff; padding:22px 0 40px; color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap brand">
+    <img src="icon128.png" alt="">
+    <div>
+      <h1>Regulatory Data — MCP server</h1>
+      <p>ClearLabel Labs · remote MCP server (Streamable HTTP)</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="lead">A remote Model Context Protocol server that gives AI agents six tools for Korean and US
+  regulatory data: Korea MFDS cosmetic ingredient annexes, Korea MFDS food safety records, FDA aesthetic device
+  clearances and recalls, and SEC EDGAR filings.</p>
+
+  <div class="card">
+    <p style="margin:0 0 8px"><strong>Endpoint</strong>: <code>https://regulatory-data-api.onrender.com/mcp</code></p>
+    <p style="margin:0 0 8px"><strong>Transport</strong>: Streamable HTTP · <strong>Auth</strong>: API key header <code>X-API-Key</code>
+    (a RapidAPI subscription key; the free BASIC plan is 100 requests/month, no card)</p>
+    <p style="margin:0"><a href="https://glama.ai/mcp/connectors/io.github.InventorINTP/regulatory-data-api">Regulatory Data on Glama</a> — browse the
+    tool definitions and quality score, or test the server on
+    <a href="https://glama.ai/mcp/inspector">MCP Inspector</a>.</p>
+    <p style="margin:10px 0 0"><a href="https://glama.ai/mcp/connectors/io.github.InventorINTP/regulatory-data-api"><img src="https://glama.ai/mcp/connectors/io.github.InventorINTP/regulatory-data-api/badges/score.svg" alt="Regulatory Data MCP connector"></a></p>
+  </div>
+
+  <h2>Tools</h2>
+  <div class="card">
+    <ul>
+      <li><code>mfds.compliance_check</code> — screen an INCI ingredient list against the Korea MFDS banned and restricted cosmetic ingredient annexes, with the notice reference for each hit</li>
+      <li><code>kr.food_recalls</code> — Korea MFDS food recall records</li>
+      <li><code>kr.food_test_failures</code> — Korea MFDS food inspection failures</li>
+      <li><code>kr.food_enforcement</code> — Korea MFDS administrative actions</li>
+      <li><code>fda.aesthetic_radar</code> — FDA 510(k), PMA, MAUDE and recalls for aesthetic devices</li>
+      <li><code>sec.edgar</code> — SEC EDGAR Form D, filings and XBRL</li>
+    </ul>
+  </div>
+
+  <h2>Connect</h2>
+  <div class="card">
+    <p style="margin:0 0 8px">MCP clients that accept a remote URL (Claude Code, Cursor, VS Code, Claude.ai connectors):</p>
+<pre>{
+  "mcpServers": {
+    "regulatory-data": {
+      "type": "http",
+      "url": "https://regulatory-data-api.onrender.com/mcp",
+      "headers": { "X-API-Key": "&lt;your RapidAPI key&gt;" }
+    }
+  }
+}</pre>
+    <p style="margin:8px 0 0">Listing and documentation: <a href="https://rapidapi.com/inventorintp/api/regulatory-data-api">Regulatory Data API on RapidAPI</a> ·
+    source: <a href="https://github.com/InventorINTP/regulatory-data-api">InventorINTP/regulatory-data-api</a> ·
+    registry: <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.InventorINTP/regulatory-data-api">MCP Registry entry</a></p>
+  </div>
+
+  <h2>What it is not</h2>
+  <div class="card">
+    <p style="margin:0">An informational data service, not legal, regulatory or medical advice. Counts from MAUDE and FDA
+    are report counts, not incidence. Always verify against the official source and your regulatory adviser.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Published by ClearLabel Labs · <a href="https://github.com/InventorINTP/regulatory-data-api/issues">issues on GitHub</a><br>
+    Not affiliated with, endorsed by or sponsored by the Korean Ministry of Food and Drug Safety (MFDS), the U.S. Food and
+    Drug Administration (FDA) or the U.S. Securities and Exchange Commission (SEC).
+  </div>
+</footer>
+</body>
+</html>
