@@ -216,7 +216,7 @@ definition은 502 `upstream_error`로 실패하고, 테스트가 잡도록 paylo
   <img src="docs/gumroad-regulatory-screen.png" alt="Regulatory Screen cover: two n8n workflows, 1,077 prohibited, 248 restricted, 26 allergens, 11 + 9 nodes" width="600">
 </p>
 
-Payment is by card at Gumroad checkout. PayPal is not connected yet, so a PayPal-only buyer should use another route or email first. Questions: medireply.team@gmail.com.
+Payment is by card or PayPal at Gumroad checkout. Questions: medireply.team@gmail.com.
 
 ---
 
