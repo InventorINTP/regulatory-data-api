@@ -207,6 +207,19 @@ definition은 502 `upstream_error`로 실패하고, 테스트가 잡도록 paylo
 
 ---
 
+## Templates and workbooks built on this API
+
+- **[Regulatory Screen](https://yooniverse418.gumroad.com/l/regulatory-screen)** (n8n + Make): two importable workflows that call this API every morning. Korean MFDS ingredient screening across a product list (1,077 prohibited, 248 restricted, 26 allergens, 200 products per call) and an FDA aesthetic-device radar that emails only new signals on Monday. Import the JSON, paste one key, get a digest before 9 a.m. Starter $19, Pro $39. **20% off with code `LAUNCH20` at Gumroad checkout.**
+- **[US ETF DCA & MDD Recovery Calculator](https://yooniverse418.gumroad.com/l/us-etf-dca-mdd-calculator)** (Google Sheets, $19): type a ticker, see the drawdown your monthly DCA would have survived, after-tax dividends and a FIRE target. Not this API's data, same studio. **20% off with `LAUNCH20`.**
+
+<p align="center">
+  <img src="docs/gumroad-regulatory-screen.png" alt="Regulatory Screen cover: two n8n workflows, 1,077 prohibited, 248 restricted, 26 allergens, 11 + 9 nodes" width="600">
+</p>
+
+Payment is by card at Gumroad checkout. PayPal is not connected yet, so a PayPal-only buyer should use another route or email first. Questions: medireply.team@gmail.com.
+
+---
+
 ## More regulatory APIs from ClearLabel Labs
 
 | API | What it screens | RapidAPI |
